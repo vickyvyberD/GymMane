@@ -1127,10 +1127,12 @@ class SettingsScreen extends StatelessWidget {
       _Category('needs', PhosphorIconsRegular.handHeart, t.needsTitle, [
         (t.needsTitle, PhosphorIconsRegular.handHeart),
         for (final page in kNeedPages) (needPageTitle(page), needPageIcon(page)),
-        (t.supportTitle, PhosphorIconsRegular.lifebuoy),
         (t.showStreaks, PhosphorIconsRegular.fire),
         for (final n in kNeeds)
           if (n.parent == null) (t.needLabel(n.id), needPageIcon(pageOfNeed(n))),
+      ]),
+      _Category('needs-support', PhosphorIconsRegular.lifebuoy, t.supportTitle, [
+        (t.supportTitle, PhosphorIconsRegular.lifebuoy),
       ]),
       _Category('training', PhosphorIconsRegular.barbell, _sectionTitle('training'), [
         (t.restTimer, PhosphorIconsRegular.timer),
@@ -1224,7 +1226,6 @@ class SettingsScreen extends StatelessWidget {
   static void open(String id) => _openCategory(id);
 
   static String _needsPageFor(String? row) {
-    if (row == t.supportTitle) return 'needs-support';
     for (final page in kNeedPages) {
       if (needPageTitle(page) == row) return 'needs-$page';
     }
@@ -3142,7 +3143,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
                               const SizedBox(height: 18),
                             ],
                             for (final (g, label) in [
-                              (const {'general', 'needs', 'training', 'alerts'}, t.settingsGroupApp),
+                              (const {'general', 'needs', 'needs-support', 'training', 'alerts'}, t.settingsGroupApp),
                               (const {'home', 'widgets', 'beta'}, t.settingsGroupHome),
                               (const {'data', 'support', 'about'}, t.settingsGroupData),
                             ]) ...[
@@ -3208,7 +3209,12 @@ class _SettingsHomeState extends State<_SettingsHome> {
                 Positioned(
                   left: 20,
                   top: pad + 12 - (kTapSize - _back) / 2,
-                  child: RoundBtn(icon: Ic.chevronLeft, label: t.a11yBack, onTap: fit.backFromPreferences),
+                  child: RoundBtn(
+                    icon: Ic.chevronLeft,
+                    label: t.a11yBack,
+                    align: Alignment.centerLeft,
+                    onTap: fit.backFromPreferences,
+                  ),
                 ),
                 Positioned(
                   left: 20 + (_back + 12) * p,
@@ -3260,12 +3266,16 @@ class _SettingsHomeState extends State<_SettingsHome> {
                         ),
                         if (p > 0.45)
                           Positioned.fill(
-                            child: GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTap: _openSearch,
-                              child: Opacity(
-                                opacity: ((p - 0.45) / 0.55).clamp(0.0, 1.0),
-                                child: Icon(PhosphorIconsRegular.magnifyingGlass, size: 16, color: gc.text),
+                            child: Semantics(
+                              button: true,
+                              label: t.settingsSearch,
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: _openSearch,
+                                child: Opacity(
+                                  opacity: ((p - 0.45) / 0.55).clamp(0.0, 1.0),
+                                  child: Icon(PhosphorIconsRegular.magnifyingGlass, size: 16, color: gc.text),
+                                ),
                               ),
                             ),
                           ),
@@ -3359,8 +3369,8 @@ class _SettingsHomeState extends State<_SettingsHome> {
                       style: AppTheme.f(16, weight: FontWeight.w600, color: gc.text)),
                   const SizedBox(height: 2),
                   Text(t.festiveSettingHint,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                      maxLines: bigText(context) ? null : 2,
+                      overflow: bigText(context) ? null : TextOverflow.ellipsis,
                       style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
                 ],
               ),
@@ -3382,7 +3392,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
   }
 
   Widget _bubbleBody(GymColors gc, _Category c, bool on) {
-    return Pressable(
+    return Semantics(button: true, child: Pressable(
       onTap: () => _go(c, null),
       scale: 0.975,
       child: AnimatedContainer(
@@ -3409,7 +3419,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
           ],
         ),
       ),
-    );
+    ));
   }
 
   void _goHelp(List<_Category> cats, HelpTopic h) {

@@ -7,8 +7,6 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-String needNames(Iterable<String> ids) => ids.map(t.needLabel).join(', ');
-
 String traitNames(Iterable<String> ids) => ids.map((id) => t.traitLabel(id).toLowerCase()).join(', ');
 
 IconData moveFitIcon(MoveFit fit) => switch (fit) {
@@ -64,7 +62,7 @@ class MoveNoteCard extends StatelessWidget {
                       style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text),
                     ),
                     const SizedBox(height: 3),
-                    Text(t.moveBecause(needNames(note.needs), traitNames(note.traits)), style: body),
+                    Text(t.moveBecause(traitNames(note.traits)), style: body),
                     if (note.fit == MoveFit.avoid) ...[
                       const SizedBox(height: 3),
                       Text(t.moveStillYours, style: body),

@@ -30,7 +30,7 @@ class SupportPage extends StatelessWidget {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
       );
-      return Column(
+      return EnglishPart(child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           block(first: true, [
@@ -64,7 +64,7 @@ class SupportPage extends StatelessWidget {
             const StreakSwitch(),
           ]),
         ],
-      );
+      ));
     },
   );
 }

@@ -188,38 +188,43 @@ class NeedSwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    void flip() {
+      HapticFeedback.selectionClick();
+      onTap();
+    }
+
     return MergeSemantics(
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          HapticFeedback.selectionClick();
-          onTap();
-        },
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 54),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 9),
-            child: Row(
-              children: [
-                if (icon != null) ...[
-                  Icon(icon, size: 19, color: gc.textSecondary),
-                  const SizedBox(width: 14),
-                ],
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        label,
-                        style: AppTheme.f(15, weight: FontWeight.w600, color: gc.text, height: 1.25),
-                      ),
-                      if (hint != null) ...[const SizedBox(height: 3), Text(hint!, style: _bodyStyle(gc))],
-                    ],
+      child: KeyTap(
+        onTap: flip,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: flip,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 54),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 9),
+              child: Row(
+                children: [
+                  if (icon != null) ...[
+                    Icon(icon, size: 19, color: gc.textSecondary),
+                    const SizedBox(width: 14),
+                  ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          label,
+                          style: AppTheme.f(15, weight: FontWeight.w600, color: gc.text, height: 1.25),
+                        ),
+                        if (hint != null) ...[const SizedBox(height: 3), Text(hint!, style: _bodyStyle(gc))],
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: 14),
-                TinySwitch(on: on),
-              ],
+                  const SizedBox(width: 14),
+                  TinySwitch(on: on),
+                ],
+              ),
             ),
           ),
         ),
@@ -256,46 +261,49 @@ class NeedLinkRow extends StatelessWidget {
       label: semantic,
       onTap: semantic == null ? null : onTap,
       excludeSemantics: semantic != null,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: KeyTap(
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: quiet ? kTapSize : 58),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Row(
-              children: [
-                if (icon != null) ...[
-                  Icon(icon, size: 20, color: gc.textSecondary),
-                  const SizedBox(width: 14),
-                ],
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        label,
-                        style: AppTheme.f(
-                          quiet ? 13.5 : 15,
-                          weight: quiet ? FontWeight.w700 : FontWeight.w600,
-                          color: quiet ? gc.accent : gc.text,
-                          height: 1.25,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: quiet ? kTapSize : 58),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  if (icon != null) ...[
+                    Icon(icon, size: 20, color: gc.textSecondary),
+                    const SizedBox(width: 14),
+                  ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          label,
+                          style: AppTheme.f(
+                            quiet ? 13.5 : 15,
+                            weight: quiet ? FontWeight.w700 : FontWeight.w600,
+                            color: quiet ? gc.accent : gc.text,
+                            height: 1.25,
+                          ),
                         ),
-                      ),
-                      if (hint != null) ...[const SizedBox(height: 2), Text(hint!, style: _bodyStyle(gc))],
-                    ],
+                        if (hint != null) ...[const SizedBox(height: 2), Text(hint!, style: _bodyStyle(gc))],
+                      ],
+                    ),
                   ),
-                ),
-                if (trailing != null) ...[
-                  const SizedBox(width: 10),
-                  Text(
-                    trailing!,
-                    style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text),
-                  ),
+                  if (trailing != null) ...[
+                    const SizedBox(width: 10),
+                    Text(
+                      trailing!,
+                      style: AppTheme.f(13, weight: FontWeight.w700, color: gc.text),
+                    ),
+                  ],
+                  const SizedBox(width: 8),
+                  Icon(PhosphorIconsRegular.caretRight, size: 15, color: quiet ? gc.accent : gc.textTertiary),
                 ],
-                const SizedBox(width: 8),
-                Icon(PhosphorIconsRegular.caretRight, size: 15, color: quiet ? gc.accent : gc.textTertiary),
-              ],
+              ),
             ),
           ),
         ),
@@ -328,7 +336,7 @@ class NeedTile extends StatelessWidget {
         children: [
           NeedSwitch(label: label, on: on, onTap: () => fit.setNeed(need.id, !on)),
           if (hint.isNotEmpty) Text(hint, style: _bodyStyle(gc)),
-          if (on && !child)
+          if (on && (!child || NeedNotes.of(need.id).any((n) => n.kind != 'hint')))
             NeedLinkRow(
               label: t.needsMore,
               semantic: t.needsMoreOf(label),
@@ -416,7 +424,7 @@ class _NeedsHomeState extends State<NeedsHome> {
     builder: (context) {
       final gc = context.gc;
       final query = _query.text.trim();
-      return Column(
+      return EnglishPart(child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
@@ -445,7 +453,7 @@ class _NeedsHomeState extends State<NeedsHome> {
           const SizedBox(height: 12),
           if (query.isEmpty) ..._pages(context, gc) else ..._found(gc, query),
         ],
-      );
+      ));
     },
   );
 
@@ -485,7 +493,7 @@ class _NeedsHomeState extends State<NeedsHome> {
     const SizedBox(height: 12),
     needBox(gc, [
       NeedLinkRow(
-        icon: PhosphorIconsRegular.handHeart,
+        icon: PhosphorIconsRegular.lifebuoy,
         label: t.supportTitle,
         hint: t.supportHint,
         onTap: () => SettingsScreen.open('needs-support'),
@@ -511,6 +519,33 @@ class _NeedsHomeState extends State<NeedsHome> {
   ];
 }
 
+class EnglishPart extends StatelessWidget {
+  const EnglishPart({super.key, required this.child, this.notice = true});
+
+  final Widget child;
+  final bool notice;
+
+  static bool get _backwards =>
+      isRtlLanguage && !RegExp('[\u0590-\u08FF]').hasMatch(t.needsTitle);
+
+  @override
+  Widget build(BuildContext context) {
+    final body = appLanguage == 'en' || !notice
+        ? child
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(6, 0, 6, 14),
+                child: Text(t.needsEnglishOnly, style: _bodyStyle(context.gc)),
+              ),
+              child,
+            ],
+          );
+    return _backwards ? Directionality(textDirection: TextDirection.ltr, child: body) : body;
+  }
+}
+
 class NeedsPage extends StatelessWidget {
   const NeedsPage({super.key, required this.page});
 
@@ -525,7 +560,7 @@ class NeedsPage extends StatelessWidget {
   Widget build(BuildContext context) => _WithNotes(
     builder: (context) {
       final gc = context.gc;
-      return Column(
+      return EnglishPart(child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (page == 'food') ...[
@@ -546,7 +581,7 @@ class NeedsPage extends StatelessWidget {
             child: Text(t.needsNotAdvice, style: _bodyStyle(gc)),
           ),
         ],
-      );
+      ));
     },
   );
 }
@@ -785,7 +820,7 @@ class _NeedSheet extends StatelessWidget {
         padding: sheetPad(context),
         decoration: sheetDecoration(gc),
         child: SheetScroll(
-          child: Column(
+          child: EnglishPart(notice: false, child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -793,6 +828,20 @@ class _NeedSheet extends StatelessWidget {
               const SizedBox(height: 18),
               SheetTitle(t.needLabel(need.id), subtitle: appLanguage == 'en' ? null : t.needsEnglishOnly),
               ..._stops(gc),
+              if (need.group == NeedGroup.mind) ...[
+                const SizedBox(height: 4),
+                needBox(gc, [
+                  NeedLinkRow(
+                    icon: PhosphorIconsRegular.lifebuoy,
+                    label: t.supportTitle,
+                    hint: t.supportHint,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      SettingsScreen.open('needs-support');
+                    },
+                  ),
+                ]),
+              ],
               ..._changes(gc),
               ..._tips(context, gc),
               ..._swaps(gc),
@@ -802,7 +851,7 @@ class _NeedSheet extends StatelessWidget {
                 child: Text(t.needsNotAdvice, style: _bodyStyle(gc)),
               ),
             ],
-          ),
+          )),
         ),
       );
     },

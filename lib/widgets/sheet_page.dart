@@ -259,7 +259,12 @@ class _SheetPageState extends State<SheetPage> {
                     Positioned(
                       left: _side,
                       top: pad.top + _backTop - 6,
-                      child: RoundBtn(icon: Ic.chevronLeft, label: t.a11yBack, onTap: widget.onBack),
+                      child: RoundBtn(
+                        icon: Ic.chevronLeft,
+                        label: t.a11yBack,
+                        align: Alignment.centerLeft,
+                        onTap: widget.onBack,
+                      ),
                     ),
                     Positioned(
                       left: _side + 48,

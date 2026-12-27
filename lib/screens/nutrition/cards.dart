@@ -21,7 +21,10 @@ class _HeroCard extends StatelessWidget {
               child: RollingText(value, style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, height: 1.2)),
             ),
             const SizedBox(height: 4),
-            Text(label, maxLines: 1, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label, maxLines: 1, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+            ),
           ]),
         );
     Widget macro(IconData icon, String label, double value, int goal, Color color) => Expanded(
@@ -639,7 +642,10 @@ class _Tile extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 12, 10, 16),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Expanded(child: _kicker(gc, title)),
+                Expanded(
+                  child: FitText(title,
+                      style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                ),
                 action,
               ]),
               const SizedBox(height: 6),
@@ -686,7 +692,7 @@ class _WaterTile extends StatelessWidget {
       glow: gc.water,
       action: _roundIcon(PhosphorIconsBold.dotsThree, gc.textSecondary, () => showWaterSheet(context),
           label: t.waterOptions),
-      vessel: Pressable(
+      vessel: Semantics(button: true, label: t.a11yAddWater(fit.waterLabel(goals.glassMl)), child: Pressable(
         onTap: () {
           HapticFeedback.lightImpact();
           fit.addWater();
@@ -703,7 +709,7 @@ class _WaterTile extends StatelessWidget {
           curve: 0.08,
           liquid: const Color(0xFF4FB4F2),
         ),
-      ),
+      )),
       value: decimalText(fit.waterValue(ml)),
       unit: '/ ${fit.waterLabel(goals.waterMl)}',
       hint: done ? t.waterDone : t.waterTapHint(fit.waterLabel(goals.glassMl)),
@@ -824,7 +830,7 @@ class _ShakeTile extends StatelessWidget {
       glow: gc.protein,
       action: _roundIcon(PhosphorIconsBold.dotsThree, gc.textSecondary, () => showShakePicker(context),
           label: t.shakePick),
-      vessel: Pressable(
+      vessel: Semantics(button: true, label: shake == null ? t.shakePick : t.a11yLogFood(shake.name), child: Pressable(
         onTap: () {
           if (shake == null) {
             showShakePicker(context);
@@ -846,7 +852,7 @@ class _ShakeTile extends StatelessWidget {
           liquid: shakeColor(shake),
           texture: 'assets/img/shake-texture.webp',
         ),
-      ),
+      )),
       value: '${protein.round()}',
       unit: '/ $goal g',
       hint: shake == null ? t.shakeEmpty : t.shakeTapHint(shake.name),
@@ -1121,8 +1127,8 @@ class _SupplementsCardState extends State<_SupplementsCard> {
         GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => showSupplementEditor(context),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: kTapSize),
             child: Row(children: [
               Icon(PhosphorIconsBold.plus, size: 13, color: gc.accent),
               const SizedBox(width: 6),
@@ -1815,7 +1821,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
       ]),
       const SizedBox(height: 8),
       SizedBox(
-        height: 36,
+        height: math.max(kTapSize, MediaQuery.textScalerOf(context).scale(12.5) * 1.36 + 18),
         child: ListView(key: const PageStorageKey('h-cards-1625'), scrollDirection: Axis.horizontal, clipBehavior: Clip.none, children: [
           for (final u in kSuppUnits) ...[
             _Chip(
@@ -2172,7 +2178,8 @@ class _Chip extends StatelessWidget {
       onTap: onTap,
       scale: 0.94,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+        constraints: const BoxConstraints(minHeight: kTapSize),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
         decoration: BoxDecoration(color: selected ? gc.ember : gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           if (icon != null) ...[

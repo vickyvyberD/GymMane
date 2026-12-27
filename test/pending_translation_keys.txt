@@ -675,3 +675,7 @@ activeDays
 foodCheckYours
 backupNoFoodNeeds
 resetOldCopies
+a11yBanner
+a11yAddWater
+a11yAddTo
+a11yLogFood

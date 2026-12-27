@@ -431,9 +431,9 @@ class _TrainScreenState extends State<TrainScreen> {
           fg: on ? gc.onEmber : gc.textSecondary,
           selected: on,
           onTap: () => setState(pick),
-          hPad: 12,
-          vPad: 6,
-          fontSize: 12,
+          hPad: 14,
+          vPad: 11,
+          fontSize: 13,
         ),
       );
 

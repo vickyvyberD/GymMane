@@ -519,6 +519,8 @@ class _TrendPainter extends CustomPainter {
       o.values != values || o.color != color || o.grid != grid || o.bounds != bounds;
 }
 
+double _gridLabel(BuildContext context) => 16 * math.max(1.0, MediaQuery.textScalerOf(context).scale(1));
+
 class Heatmap extends StatelessWidget {
   const Heatmap({
     super.key,
@@ -545,8 +547,9 @@ class Heatmap extends StatelessWidget {
     final cols = (levels.length / rows).ceil();
     final start = firstDay;
     final named = labels && start != null;
-    final side = named && weekdays ? 16.0 : 0.0;
-    final top = named ? 16.0 : 0.0;
+    final label = _gridLabel(context);
+    final side = named && weekdays ? label : 0.0;
+    final top = named ? label : 0.0;
     final labelStyle = AppTheme.f(9, weight: FontWeight.w600, color: gc.textTertiary);
     final yearStyle = AppTheme.f(9, weight: FontWeight.w800, color: gc.textSecondary);
     return Semantics(
@@ -648,11 +651,11 @@ class HeatmapYear extends StatelessWidget {
     return Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (weekdays)
         ExcludeSemantics(child: Padding(
-          padding: const EdgeInsets.only(top: 16),
+          padding: EdgeInsets.only(top: _gridLabel(context)),
           child: Column(children: [
             for (var r = 0; r < 7; r++)
               Container(
-                width: 16,
+                width: _gridLabel(context),
                 height: cell,
                 margin: EdgeInsets.only(top: r == 0 ? 0 : 4),
                 alignment: Alignment.centerLeft,

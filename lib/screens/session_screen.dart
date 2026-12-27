@@ -3391,9 +3391,17 @@ Widget _swapRow(BuildContext sheetCtx, GymColors gc, Exercise ex, VoidCallback o
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
           child: Row(children: [
-            GestureDetector(
-              onTap: () => showExercisePreview(sheetCtx, ex),
-              child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
+            Semantics(
+              container: true,
+              button: true,
+              label: '${sentenceCase(t.howTo)}: ${exerciseName(ex)}',
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showExercisePreview(sheetCtx, ex),
+                child: TapBox(
+                  child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
+                ),
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -3401,7 +3409,7 @@ Widget _swapRow(BuildContext sheetCtx, GymColors gc, Exercise ex, VoidCallback o
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(exerciseName(ex),
-                      maxLines: 1,
+                      maxLines: bigText(sheetCtx) ? 4 : 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text)),
                   const SizedBox(height: 2),
@@ -3447,9 +3455,17 @@ Widget _addRow(BuildContext sheetCtx, GymColors gc, Exercise ex) {
             borderRadius: BorderRadius.circular(16),
           ),
           child: Row(children: [
-            GestureDetector(
-              onTap: () => showExercisePreview(sheetCtx, ex),
-              child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
+            Semantics(
+              container: true,
+              button: true,
+              label: '${sentenceCase(t.howTo)}: ${exerciseName(ex)}',
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showExercisePreview(sheetCtx, ex),
+                child: TapBox(
+                  child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 10)),
+                ),
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -3457,7 +3473,7 @@ Widget _addRow(BuildContext sheetCtx, GymColors gc, Exercise ex) {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(exerciseName(ex),
-                      maxLines: 1,
+                      maxLines: bigText(sheetCtx) ? 4 : 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text)),
                   const SizedBox(height: 2),

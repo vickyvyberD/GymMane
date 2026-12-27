@@ -1132,38 +1132,42 @@ class _NavBarState extends State<_NavBar> {
       button: true,
       selected: selected,
       label: label,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: KeyTap(
         onTap: onTap,
-        onTapDown: (_) => setState(() => _pressed = index),
-        onTapUp: (_) => setState(() => _pressed = null),
-        onTapCancel: () => setState(() => _pressed = null),
-        onLongPressStart: (d) {
-          HapticFeedback.mediumImpact();
-          _dragTo(_slotX(index) + d.localPosition.dx);
-        },
-        onLongPressMoveUpdate: (d) => _dragTo(_slotX(index) + d.localPosition.dx),
-        onLongPressEnd: (_) => _dragEnd(),
-        onLongPressCancel: () {
-          if (_dragX != null) _dragEnd();
-        },
-        child: AnimatedScale(
-          scale: pressed ? 0.85 : (lifted ? 1.08 : 1),
-          duration: Duration(milliseconds: pressed ? 110 : 340),
-          curve: pressed ? Curves.easeOut : Curves.easeOutBack,
-          child: SizedBox(
-            width: _iw,
-            height: height,
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: selected ? 1 : 0, end: selected ? 1 : 0),
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeOut,
-              builder: (context, v, _) => Stack(
-                alignment: Alignment.center,
-                children: [
-                  Opacity(opacity: 0.7 * (1 - v), child: Icon(icon, size: 24, color: gc.text)),
-                  Opacity(opacity: v, child: Icon(iconFill, size: 24, color: gc.text)),
-                ],
+        radius: 24,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          onTapDown: (_) => setState(() => _pressed = index),
+          onTapUp: (_) => setState(() => _pressed = null),
+          onTapCancel: () => setState(() => _pressed = null),
+          onLongPressStart: (d) {
+            HapticFeedback.mediumImpact();
+            _dragTo(_slotX(index) + d.localPosition.dx);
+          },
+          onLongPressMoveUpdate: (d) => _dragTo(_slotX(index) + d.localPosition.dx),
+          onLongPressEnd: (_) => _dragEnd(),
+          onLongPressCancel: () {
+            if (_dragX != null) _dragEnd();
+          },
+          child: AnimatedScale(
+            scale: pressed ? 0.85 : (lifted ? 1.08 : 1),
+            duration: Duration(milliseconds: pressed ? 110 : 340),
+            curve: pressed ? Curves.easeOut : Curves.easeOutBack,
+            child: SizedBox(
+              width: _iw,
+              height: height,
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: selected ? 1 : 0, end: selected ? 1 : 0),
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOut,
+                builder: (context, v, _) => Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Opacity(opacity: 0.7 * (1 - v), child: Icon(icon, size: 24, color: gc.text)),
+                    Opacity(opacity: v, child: Icon(iconFill, size: 24, color: gc.text)),
+                  ],
+                ),
               ),
             ),
           ),
@@ -1180,24 +1184,28 @@ class _NavBarState extends State<_NavBar> {
       container: true,
       button: true,
       label: t.startTitle,
-      child: GestureDetector(
+      child: KeyTap(
         onTap: () => _play(context),
-        onLongPress: () => showStartSheet(context),
-        child: Container(
-          width: _fabW,
-          height: _fabW,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [gc.accent, gc.brass],
+        radius: _fabW / 2,
+        child: GestureDetector(
+          onTap: () => _play(context),
+          onLongPress: () => showStartSheet(context),
+          child: Container(
+            width: _fabW,
+            height: _fabW,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [gc.accent, gc.brass],
+              ),
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(color: gc.accent.withValues(alpha: 0.45), blurRadius: 18, offset: const Offset(0, 6)),
+              ],
             ),
-            shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(color: gc.accent.withValues(alpha: 0.45), blurRadius: 18, offset: const Offset(0, 6)),
-            ],
+            child: Icon(PhosphorIconsFill.play, size: 21, color: gc.bg),
           ),
-          child: Icon(PhosphorIconsFill.play, size: 21, color: gc.bg),
         ),
       ),
     );

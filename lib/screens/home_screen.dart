@@ -367,65 +367,68 @@ class HomeScreen extends StatelessWidget {
       );
 
   Widget _topBar(BuildContext context, GymColors gc) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
+    final date = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(_todayLabel().toUpperCase(),
-                  style: AppTheme.f(10.5,
-                      weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
-              const SizedBox(height: 3),
-              if (bigText(context))
-                Text(t.longDate(todayDate()),
-                    style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.4, height: 1.1))
-              else
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(t.longDate(todayDate()),
-                      maxLines: 1,
-                      style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
-                ),
-            ],
+        Text(_todayLabel().toUpperCase(),
+            style: AppTheme.f(10.5,
+                weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+        const SizedBox(height: 3),
+        if (bigText(context))
+          WholeWords(t.longDate(todayDate()),
+              style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.4, height: 1.1))
+        else
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(t.longDate(todayDate()),
+                maxLines: 1,
+                style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
           ),
-        ),
+      ],
+    );
+    final pills = [
+      if (yearPillYear() case final year?) ...[
+        YearPill(year: year),
         const SizedBox(width: 12),
-        if (yearPillYear() case final year?) ...[
-          YearPill(year: year),
-          const SizedBox(width: 12),
-        ],
-        if (fit.showStreaks)
-          Semantics(
-            container: true,
-            button: true,
-            label: firstUp(t.streakDays(fit.currentStreak)),
+      ],
+      if (fit.showStreaks)
+        Semantics(
+          container: true,
+          button: true,
+          label: firstUp(t.streakDays(fit.currentStreak)),
+          onTap: fit.goProgress,
+          excludeSemantics: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: fit.goProgress,
-            excludeSemantics: true,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: fit.goProgress,
-              child: TapBox(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SvgPathIcon(Ic.flame, size: 15, color: gc.accent),
-                      const SizedBox(width: 6),
-                      Text('${fit.currentStreak}',
-                          style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
-                    ],
-                  ),
+            child: TapBox(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SvgPathIcon(Ic.flame, size: 15, color: gc.accent),
+                    const SizedBox(width: 6),
+                    Text('${fit.currentStreak}',
+                        style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
+                  ],
                 ),
               ),
             ),
           ),
-      ],
-    );
+        ),
+    ];
+    return bigText(context)
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [date, if (pills.isNotEmpty) ...[const SizedBox(height: 8), Row(children: pills)]],
+          )
+        : Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [Expanded(child: date), const SizedBox(width: 12), ...pills],
+          );
   }
 
   String _todayLabel() {
@@ -521,6 +524,8 @@ class HomeScreen extends StatelessWidget {
             else if (today.length > 1)
               t.routineOfDay(today.indexOf(routine) + 1, today.length),
           ].join(' · ')
+        : focus.muscles.isEmpty
+        ? focus.subtitle
         : (fit.hasData
             ? '${focus.subtitle} · ${t.exerciseCount(fit.getFilteredExercises(focus.muscles).length)}'
             : t.firstSessionHint);
@@ -552,7 +557,7 @@ class HomeScreen extends StatelessWidget {
                 decoration: BoxDecoration(color: gc.emberSoft, shape: BoxShape.circle),
               ),
             ),
-            Positioned(
+            if (!bigText(context)) Positioned(
               right: 4,
               top: 12,
               bottom: 76,
@@ -590,16 +595,18 @@ class HomeScreen extends StatelessWidget {
                   ]),
                   const SizedBox(height: 9),
                   Padding(
-                    padding: const EdgeInsets.only(right: 96),
-                    child: Text(title,
-                        maxLines: bigText(context) ? 4 : 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTheme.f(30,
-                            weight: FontWeight.w800, color: gc.text, height: 1.1)),
+                    padding: EdgeInsets.only(right: bigText(context) ? 0 : 96),
+                    child: bigText(context)
+                        ? WholeWords(title, style: AppTheme.f(24, weight: FontWeight.w800, color: gc.text, height: 1.1))
+                        : Text(title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTheme.f(30,
+                                weight: FontWeight.w800, color: gc.text, height: 1.1)),
                   ),
                   const SizedBox(height: 7),
                   Padding(
-                    padding: EdgeInsets.only(right: isRoutine && rest == null ? 0 : 84),
+                    padding: EdgeInsets.only(right: bigText(context) || isRoutine && rest == null ? 0 : 84),
                     child: Row(children: [
                     if (isRoutine && rest == null && fit.showMiniBody) ...[
                       MiniBody(sets: fit.routineMuscleSets(routine), height: 38),
@@ -607,8 +614,8 @@ class HomeScreen extends StatelessWidget {
                     ],
                     Flexible(
                       child: Text(subtitle,
-                          maxLines: bigText(context) ? 5 : 2,
-                          overflow: TextOverflow.ellipsis,
+                          maxLines: bigText(context) ? null : 2,
+                          overflow: bigText(context) ? null : TextOverflow.ellipsis,
                           style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
                     ),
                     if (doneSession != null) ...[

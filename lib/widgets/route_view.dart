@@ -751,8 +751,8 @@ class RouteHeroCard extends StatelessWidget {
             builder: (context, _) => RouteArt(track: track, style: fit.routeStyle, color: routeLineColor(context.gc), top: 26),
           ),
           PositionedDirectional(
-            top: 12,
-            end: 12,
+            top: 6,
+            end: 6,
             child: RoundAction(
               label: t.routeLook,
               size: 36,

@@ -72,8 +72,8 @@ class DetailedTargetField extends StatelessWidget {
     final visible = targets.where((id) => !fit.isDetailedLabelDeleted(id)).toList();
     final value = Text(
       visible.isEmpty ? t.detailEmptySelection : visible.map((id) => detailedTargetLabel(id, names)).join(', '),
-      maxLines: 2,
-      overflow: TextOverflow.ellipsis,
+      maxLines: bigText(context) ? null : 2,
+      overflow: bigText(context) ? null : TextOverflow.ellipsis,
       style: AppTheme.f(14.5, weight: FontWeight.w600, color: visible.isEmpty ? gc.textTertiary : gc.text, height: 1.3),
     );
     final kicker = Text(

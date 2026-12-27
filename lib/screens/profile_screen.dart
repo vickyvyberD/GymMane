@@ -147,6 +147,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
           delegate: _ProfileHeader(
             gc: gc,
             top: top,
+            scale: MediaQuery.textScalerOf(context).scale(1),
             pull: _pull,
             reach: _reach,
             onBanner: _pickBanner,
@@ -490,12 +491,13 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
   Widget _seeAll(GymColors gc, VoidCallback onTap) => Pressable(
         onTap: onTap,
         scale: 0.94,
-        child: Container(
-          height: 28,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
-          child: Text(t.healthSeeAll, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text)),
+        child: TapBox(
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 28),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(14)),
+            child: Text(t.healthSeeAll, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text)),
+          ),
         ),
       );
 
@@ -716,6 +718,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
   _ProfileHeader({
     required this.gc,
     required this.top,
+    required this.scale,
     required this.pull,
     required this.reach,
     required this.onBanner,
@@ -724,6 +727,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
 
   final GymColors gc;
   final double top;
+  final double scale;
   final ValueNotifier<double> pull;
   final double reach;
   final VoidCallback onBanner;
@@ -735,7 +739,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
   double get _banner => top + 172;
 
   @override
-  double get maxExtent => _banner + 82;
+  double get maxExtent => _banner + 82 + 54 * math.max(0, scale - 1);
 
   @override
   double get minExtent => top + _bar;
@@ -787,7 +791,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
                 ),
               );
             },
-            child: GestureDetector(
+            child: Semantics(container: true, button: true, label: t.a11yBanner, child: GestureDetector(
               onTap: onBanner,
               child: Stack(
                 fit: StackFit.expand,
@@ -820,7 +824,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
                   ),
                 ],
               ),
-            ),
+            )),
           ),
         ),
         if (bar > 0)
@@ -833,9 +837,9 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
             ),
           ),
         Positioned(
-          top: top + 9,
-          right: 16,
-          child: _round(PhosphorIconsRegular.gearSix, fit.goPreferences),
+          top: top + 4,
+          right: 11,
+          child: _round(PhosphorIconsRegular.gearSix, titleCase(t.settings), fit.goPreferences),
         ),
         Positioned(
           left: 0,
@@ -867,7 +871,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
         ),
         Positioned(
           right: 20,
-          top: avatarTop + _avatar - 36,
+          top: avatarTop + _avatar - 47,
           child: Opacity(
             opacity: fade,
             child: IgnorePointer(ignoring: fade < 0.5, child: _editPill()),
@@ -895,25 +899,36 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
     );
   }
 
-  Widget _round(IconData icon, VoidCallback onTap) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Container(
-        width: 38,
-        height: 38,
-        decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.38), shape: BoxShape.circle),
-        child: Icon(icon, size: 18, color: Colors.white),
+  Widget _round(IconData icon, String label, VoidCallback onTap) {
+    return Semantics(
+      container: true,
+      button: true,
+      label: label,
+      child: KeyTap(
+        onTap: onTap,
+        radius: 24,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: TapBox(
+            child: Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.38), shape: BoxShape.circle),
+              child: Icon(icon, size: 18, color: Colors.white),
+            ),
+          ),
+        ),
       ),
     );
   }
 
   Widget _editPill() {
-    return Pressable(
+    return Semantics(button: true, child: Pressable(
       onTap: onEdit,
       scale: 0.94,
-      child: Container(
-        height: 26,
+      child: TapBox(child: Container(
+        constraints: const BoxConstraints(minHeight: 26),
         padding: const EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
           color: gc.text.withValues(alpha: 0.08),
@@ -925,8 +940,8 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
           const SizedBox(width: 5),
           Text(t.editProfile, style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.textSecondary)),
         ]),
-      ),
-    );
+      )),
+    ));
   }
 
   Widget _compact(Profile p) {

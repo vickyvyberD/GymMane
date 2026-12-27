@@ -320,7 +320,7 @@ class ProgressScreen extends StatelessWidget {
                 child: Semantics(
                   button: true,
                   label: t.heatToneTitle,
-                  child: Row(children: [
+                  child: TapBox(child: Row(mainAxisSize: MainAxisSize.min, children: [
                     for (final c in heatRamp(gc, fit.heatTone).skip(1))
                       Container(
                         width: 9,
@@ -331,12 +331,11 @@ class ProgressScreen extends StatelessWidget {
                       ),
                     const SizedBox(width: 7),
                     Icon(PhosphorIconsRegular.caretDown, size: 11, color: gc.textTertiary),
-                  ]),
+                  ])),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 14),
           if (fit.heatmapYear)
             HeatmapYear(
               levels: fit.heatmapShown,

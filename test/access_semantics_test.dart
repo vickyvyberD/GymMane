@@ -98,6 +98,8 @@ void main() {
       'preferences/needs-food',
       'preferences/needs-joints',
       'preferences/needs-support',
+      'settings',
+      'nutrition',
     ]) {
       fit.route = route;
       await show(tester);
@@ -109,6 +111,57 @@ void main() {
     await show(tester);
     await sound(tester, 'exercise detail');
     semantics.dispose();
+  });
+
+  testWidgets('Settings, the banner, the bottle, the shaker, the plate and the meals say what they are', (tester) async {
+    final semantics = tester.ensureSemantics();
+    fit.route = 'settings';
+    await show(tester);
+    for (final label in [titleCase(t.settings), t.a11yBanner, t.editProfile]) {
+      expect(find.semantics.byLabel(label), findsOne, reason: label);
+    }
+    await tester.pumpWidget(const SizedBox());
+    fit.setNutritionBeta(true);
+    fit.route = 'nutrition';
+    await show(tester);
+    final meal = fit.mealLabel(fit.openMeal);
+    expect(find.semantics.byLabel(t.a11yAddTo(meal)), findsOne);
+    for (final label in [t.a11yAddWater(fit.waterLabel(fit.activeGoals.glassMl)), t.shakePick]) {
+      final named = find.byWidgetPredicate((w) =>
+          w is Semantics && w.properties.label == label && w.properties.button == true && w.child is Pressable);
+      expect(named, findsAtLeastNWidgets(1), reason: label);
+    }
+    final tabs = [
+      for (final m in fit.mealsShown) _node(RegExp('^${RegExp.escape(fit.mealLabel(m))}\$')),
+    ];
+    expect(tabs.where((n) => n.flagsCollection.isSelected.toBoolOrNull() ?? false), hasLength(1));
+    for (final n in tabs) {
+      expect(n.rect.height, greaterThanOrEqualTo(48));
+    }
+    semantics.dispose();
+  });
+
+  testWidgets('a paused plan says why, with no count of zero exercises', (tester) async {
+    fit.setNeed('fatigue', true);
+    fit.route = 'home';
+    await show(tester);
+    expect(find.text(t.picksPausedHint), findsOneWidget);
+    expect(find.textContaining(t.exerciseCount(0)), findsNothing);
+  });
+
+  testWidgets('the back button sits in the same place in Arabic', (tester) async {
+    final at = <String, List<Rect>>{};
+    for (final language in ['en', 'ar']) {
+      setAppLanguage(language);
+      for (final route in ['preferences', 'preferences/needs']) {
+        fit.route = route;
+        await show(tester, height: 800);
+        final disc = find.descendant(of: find.byType(RoundBtn), matching: find.byType(Container)).first;
+        (at[language] ??= []).add(tester.getRect(disc));
+        await tester.pumpWidget(const SizedBox());
+      }
+    }
+    expect(at['ar'], at['en']);
   });
 
   testWidgets('Train: every muscle has its own button that says if it is picked', (tester) async {

@@ -40,6 +40,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
 
   static const _span = 110.0;
   static const _btn = 40.0;
+  static const _slack = (kTapSize - _btn) / 2;
 
   @override
   void initState() {
@@ -67,9 +68,10 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
     final list = fit.exercisesFiltered;
 
     final pad = MediaQuery.paddingOf(context).top;
-    final searchTop = pad + 12 + 50 + 14;
+    final scale = math.max(1.0, MediaQuery.textScalerOf(context).scale(1));
+    final searchTop = pad + 12 + 50 * scale + 14;
     final chipsTop = searchTop + 48 + 10;
-    final contentTop = chipsTop + 34 + 12;
+    final contentTop = chipsTop + 34 * scale + 12;
 
     return Stack(children: [
               if (DesktopScope.of(context) && list.isNotEmpty)
@@ -218,8 +220,13 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                         opacity: (1 - p * 2).clamp(0.0, 1.0),
                         child: Padding(
                           padding: const EdgeInsets.only(top: 4),
-                          child: Text(t.libraryCount(count),
-                              style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(t.libraryCount(count),
+                                maxLines: 1,
+                                style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
+                          ),
                         ),
                       ),
                     ],
@@ -227,8 +234,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                 ),
               ),
               Positioned(
-                left: plusX,
-                top: pad + 12,
+                left: plusX - _slack,
+                top: pad + 12 - _slack,
                 child: RoundAction(
                   size: _btn,
                   label: t.newExercise,
@@ -238,8 +245,8 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
               ),
               if (p > 0.4)
                 Positioned(
-                  left: filterX,
-                  top: pad + 12,
+                  left: filterX - _slack,
+                  top: pad + 12 - _slack,
                   child: Opacity(
                     opacity: ((p - 0.4) / 0.6).clamp(0.0, 1.0),
                     child: Transform.scale(
@@ -299,21 +306,33 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                           ),
                         ),
                       ),
-                      if (p > 0.45)
-                        Positioned.fill(
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: _openSearch,
-                            child: Opacity(
-                              opacity: ((p - 0.45) / 0.55).clamp(0.0, 1.0),
-                              child: Center(child: SvgPathIcon(Ic.search, size: 16, color: gc.text)),
-                            ),
-                          ),
-                        ),
                     ]),
                   ),
                 ),
               ),
+              if (p > 0.45)
+                Positioned(
+                  left: searchX - _slack,
+                  top: searchY - _slack,
+                  width: searchW + _slack * 2,
+                  height: searchH + _slack * 2,
+                  child: Semantics(
+                    button: true,
+                    label: t.searchExercises,
+                    child: KeyTap(
+                      radius: kTapSize / 2,
+                      onTap: _openSearch,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: _openSearch,
+                        child: Opacity(
+                          opacity: ((p - 0.45) / 0.55).clamp(0.0, 1.0),
+                          child: Center(child: SvgPathIcon(Ic.search, size: 16, color: gc.text)),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
             ],
           );
         },
@@ -504,7 +523,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
       ),
       child: Column(
         children: [
-          Pressable(
+          Semantics(container: true, button: true, child: Pressable(
             onTap: () => fit.openExercise(ex.id),
             scale: 0.985,
             child: Padding(
@@ -521,12 +540,12 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(exerciseName(ex),
-                            maxLines: 2,
+                            maxLines: bigText(context) ? 5 : 2,
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
                         const SizedBox(height: 4),
                         Text('${t.equipment(ex.equipment)} · ${t.difficulty(ex.difficulty)}',
-                            maxLines: 1,
+                            maxLines: bigText(context) ? 3 : 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.f(12,
                                 weight: FontWeight.w500, color: gc.textSecondary)),
@@ -548,7 +567,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                 ],
               ),
             ),
-          ),
+          )),
           if (!last)
             Container(
               margin: const EdgeInsetsDirectional.only(start: 77, end: 14),

@@ -124,7 +124,8 @@ void main() {
     for (final page in kNeedPages) {
       expect(rows, contains(('needs', needPageTitle(page))));
     }
-    expect(rows, contains(('needs', t.supportTitle)));
+    expect(rows, contains(('needs-support', t.supportTitle)));
+    expect(rows.map((r) => r.$2).where((r) => r.toLowerCase() == 'support'), isEmpty);
     expect(rows, contains(('needs', t.showStreaks)));
   });
 
@@ -283,7 +284,7 @@ void main() {
     testWidgets('says so when it can only speak English', (tester) async {
       setAppLanguage('es');
       await sheet(tester, 'kidney');
-      expect(find.text(t.needsEnglishOnly), findsOneWidget);
+      expect(find.text(t.needsEnglishOnly), findsNWidgets(2));
     });
   });
 
@@ -318,7 +319,8 @@ void main() {
         await card(tester, id);
         expect(find.text(title), findsOneWidget);
         expect(find.byIcon(moveFitIcon(want)), findsNWidgets(2));
-        expect(find.text(t.moveBecause(needNames(note.needs), traitNames(note.traits))), findsOneWidget);
+        expect(find.text(t.moveBecause(traitNames(note.traits))), findsOneWidget);
+        expect(find.textContaining(t.needLabel('heart')), findsNothing);
         expect(find.text(t.moveStillYours), want == MoveFit.avoid ? findsOneWidget : findsNothing);
       }
     });

@@ -19265,7 +19265,7 @@ abstract class AppLocalizations {
   /// No description provided for @traitSupported.
   ///
   /// In en, this message translates to:
-  /// **'supported'**
+  /// **'a bench or machine holds you'**
   String get traitSupported;
 
   /// No description provided for @traitAxial.
@@ -19337,7 +19337,7 @@ abstract class AppLocalizations {
   /// No description provided for @traitBrace.
   ///
   /// In en, this message translates to:
-  /// **'hard bracing'**
+  /// **'heavy straining'**
   String get traitBrace;
 
   /// No description provided for @traitVigorous.
@@ -19739,8 +19739,8 @@ abstract class AppLocalizations {
   /// No description provided for @moveBecause.
   ///
   /// In en, this message translates to:
-  /// **'You picked {needs}: {traits}.'**
-  String moveBecause(String needs, String traits);
+  /// **'Because of what you switched on: {traits}.'**
+  String moveBecause(String traits);
 
   /// No description provided for @moveStillYours.
   ///
@@ -19763,7 +19763,7 @@ abstract class AppLocalizations {
   /// No description provided for @picksPausedHint.
   ///
   /// In en, this message translates to:
-  /// **'With ME/CFS or long COVID crashes, a plan should come from your specialist team. You can still pick anything yourself.'**
+  /// **'With what you switched on, a plan should come from your specialist team. You can still pick anything yourself.'**
   String get picksPausedHint;
 
   /// No description provided for @picksEmpty.
@@ -19949,7 +19949,7 @@ abstract class AppLocalizations {
   /// No description provided for @supportTitle.
   ///
   /// In en, this message translates to:
-  /// **'Support'**
+  /// **'Helplines'**
   String get supportTitle;
 
   /// No description provided for @supportHint.
@@ -20101,6 +20101,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Older backups and synced copies are not deleted.'**
   String get resetOldCopies;
+
+  /// No description provided for @a11yBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the banner photo'**
+  String get a11yBanner;
+
+  /// No description provided for @a11yAddWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Add water, {amount}'**
+  String a11yAddWater(String amount);
+
+  /// No description provided for @a11yAddTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add food to {meal}'**
+  String a11yAddTo(String meal);
+
+  /// No description provided for @a11yLogFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {food}'**
+  String a11yLogFood(String food);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

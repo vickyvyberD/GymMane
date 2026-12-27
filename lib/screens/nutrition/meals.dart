@@ -323,14 +323,22 @@ class _MealTabsState extends State<_MealTabs> {
         clipBehavior: Clip.none,
         child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           for (final m in meals) ...[
-            GestureDetector(
+            Semantics(
               key: _keys.putIfAbsent(m, GlobalKey.new),
+              container: true,
+              button: true,
+              selected: m == meal,
+              child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {
                 HapticFeedback.selectionClick();
                 fit.pickMeal(m);
               },
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              child: Container(
+              constraints: const BoxConstraints(minHeight: kTapSize),
+              alignment: AlignmentDirectional.bottomStart,
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 AnimatedDefaultTextStyle(
                   duration: const Duration(milliseconds: 180),
                   style: m == meal
@@ -347,13 +355,13 @@ class _MealTabsState extends State<_MealTabs> {
                       decoration: BoxDecoration(color: gc.accent, shape: BoxShape.circle),
                     ),
                   ),
-              ]),
+              ]))),
             ),
             const SizedBox(width: 18),
           ],
         ]),
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: 6),
       _MealCard(meal: meal),
     ]);
   }
@@ -388,7 +396,7 @@ class _MealCard extends StatelessWidget {
             ]),
           ),
         Row(children: [
-          Pressable(
+          Semantics(button: true, label: t.a11yAddTo(mealName(meal)), excludeSemantics: true, onTap: () => showAddFoodSheet(context, meal), child: Pressable(
             onTap: () => showAddFoodSheet(context, meal),
             scale: 0.96,
             child: AnimatedSwitcher(
@@ -409,7 +417,7 @@ class _MealCard extends StatelessWidget {
                       size: plate,
                     ),
             ),
-          ),
+          )),
           SizedBox(width: compact ? 12 : 16),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

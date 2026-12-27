@@ -10836,7 +10836,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get traitLegs => 'uses the legs';
 
   @override
-  String get traitSupported => 'supported';
+  String get traitSupported => 'a bench or machine holds you';
 
   @override
   String get traitAxial => 'weight on the spine';
@@ -10872,7 +10872,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get traitGrip => 'hard grip';
 
   @override
-  String get traitBrace => 'hard bracing';
+  String get traitBrace => 'heavy straining';
 
   @override
   String get traitVigorous => 'very hard breathing';
@@ -11090,8 +11090,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get movePutFirst => 'A good fit';
 
   @override
-  String moveBecause(String needs, String traits) {
-    return 'You picked $needs: $traits.';
+  String moveBecause(String traits) {
+    return 'Because of what you switched on: $traits.';
   }
 
   @override
@@ -11105,7 +11105,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get picksPausedHint =>
-      'With ME/CFS or long COVID crashes, a plan should come from your specialist team. You can still pick anything yourself.';
+      'With what you switched on, a plan should come from your specialist team. You can still pick anything yourself.';
 
   @override
   String picksEmpty(String muscles) {
@@ -11218,7 +11218,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showStreaksHint => 'Days in a row, on Home, widgets, the watch and share cards';
 
   @override
-  String get supportTitle => 'Support';
+  String get supportTitle => 'Helplines';
 
   @override
   String get supportHint => 'If things feel heavy';
@@ -11315,4 +11315,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetOldCopies => 'Older backups and synced copies are not deleted.';
+
+  @override
+  String get a11yBanner => 'Change the banner photo';
+
+  @override
+  String a11yAddWater(String amount) {
+    return 'Add water, $amount';
+  }
+
+  @override
+  String a11yAddTo(String meal) {
+    return 'Add food to $meal';
+  }
+
+  @override
+  String a11yLogFood(String food) {
+    return 'Log $food';
+  }
 }

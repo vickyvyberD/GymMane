@@ -84,7 +84,6 @@ class CheckInRow extends StatelessWidget {
               style: AppTheme.f(12, weight: FontWeight.w600, color: v == null ? gc.textTertiary : color)),
         ),
       ]),
-      const SizedBox(height: 8),
       Row(children: [
         for (var i = 1; i <= 5; i++) ...[
           if (i > 1) const SizedBox(width: 6),
@@ -100,7 +99,7 @@ class CheckInRow extends StatelessWidget {
                   onPick(v == i ? null : i);
                 },
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  padding: const EdgeInsets.only(top: 14, bottom: (kTapSize - 24)),
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
                     curve: Curves.easeOutCubic,

@@ -476,13 +476,85 @@ class TinySwitch extends StatelessWidget {
   }
 }
 
+class _KeyNode extends FocusNode {
+  @override
+  bool get canRequestFocus =>
+      super.canRequestFocus && FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+}
+
+class KeyTap extends StatefulWidget {
+  const KeyTap({super.key, required this.onTap, required this.child, this.radius = 16});
+
+  final VoidCallback? onTap;
+  final Widget child;
+  final double radius;
+
+  @override
+  State<KeyTap> createState() => _KeyTapState();
+}
+
+class _KeyTapState extends State<KeyTap> {
+  final _node = _KeyNode();
+  bool _ring = false;
+
+  void _mode(FocusHighlightMode mode) => _show(_node.hasPrimaryFocus && mode == FocusHighlightMode.traditional);
+
+  void _show(bool v) {
+    if (_ring != v && mounted) setState(() => _ring = v);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _node.addListener(_moved);
+  }
+
+  void _moved() {
+    FocusManager.instance.removeHighlightModeListener(_mode);
+    if (_node.hasPrimaryFocus) FocusManager.instance.addHighlightModeListener(_mode);
+    _mode(FocusManager.instance.highlightMode);
+  }
+
+  @override
+  void dispose() {
+    FocusManager.instance.removeHighlightModeListener(_mode);
+    _node.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Actions(
+        actions: {
+          if (widget.onTap != null)
+            ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
+              widget.onTap?.call();
+              return null;
+            }),
+        },
+        child: Focus(
+          focusNode: _node,
+          skipTraversal: widget.onTap == null,
+          includeSemantics: false,
+          child: DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(widget.radius),
+              border: _ring ? Border.all(color: context.gc.text, width: 2.5) : null,
+            ),
+            child: widget.child,
+          ),
+        ),
+      );
+}
+
 class Pressable extends StatefulWidget {
-  const Pressable({super.key, required this.child, required this.onTap, this.scale = 0.965, this.onLongPress});
+  const Pressable({super.key, required this.child, required this.onTap, this.scale = 0.965, this.onLongPress, this.radius = 16});
 
   final Widget child;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final double scale;
+  final double radius;
 
   @override
   State<Pressable> createState() => _PressableState();
@@ -511,8 +583,9 @@ class _PressableState extends State<Pressable> {
         child: widget.child,
       ),
     );
-    if (!kIsWeb || widget.onTap == null) return tap;
-    return MouseRegion(cursor: SystemMouseCursors.click, child: tap);
+    if (widget.onTap == null) return tap;
+    final keyed = KeyTap(onTap: widget.onTap, radius: widget.radius, child: tap);
+    return kIsWeb ? MouseRegion(cursor: SystemMouseCursors.click, child: keyed) : keyed;
   }
 }
 
@@ -765,7 +838,10 @@ class _OptionRow extends StatelessWidget {
                 child: row,
               ),
             )
-          : GestureDetector(behavior: HitTestBehavior.opaque, onTap: o.onTap, child: row),
+          : KeyTap(
+              onTap: o.onTap,
+              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: o.onTap, child: row),
+            ),
     );
   }
 }
@@ -801,6 +877,7 @@ class RoundAction extends StatelessWidget {
       child: Pressable(
         onTap: onTap,
         scale: 0.9,
+        radius: box / 2,
         child: SizedBox(
           width: box,
           height: box,
@@ -959,6 +1036,34 @@ void reorderPicked(int _) => HapticFeedback.selectionClick();
 
 void reorderDropped(int _) => HapticFeedback.lightImpact();
 
+class WholeWords extends StatelessWidget {
+  const WholeWords(this.text, {super.key, required this.style, this.maxLines});
+
+  final String text;
+  final TextStyle style;
+  final int? maxLines;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+        final scaler = MediaQuery.textScalerOf(context);
+        var widest = 0.0;
+        for (final word in text.split(RegExp(r'\s+'))) {
+          final tp = TextPainter(
+            text: TextSpan(text: word, style: style),
+            textDirection: Directionality.of(context),
+            textScaler: scaler,
+          )..layout();
+          widest = math.max(widest, tp.width);
+          tp.dispose();
+        }
+        final fits = widest <= box.maxWidth || !box.hasBoundedWidth;
+        return Text(text,
+            maxLines: maxLines,
+            overflow: maxLines == null ? null : TextOverflow.ellipsis,
+            style: fits ? style : style.copyWith(fontSize: style.fontSize! * box.maxWidth / widest * 0.98));
+      });
+}
+
 class FitText extends StatelessWidget {
   const FitText(this.text, {super.key, required this.style});
 
@@ -1061,7 +1166,7 @@ class _MarqueeTextState extends State<MarqueeText> with SingleTickerProviderStat
   Widget build(BuildContext context) {
     if (bigText(context)) {
       _sync(0, true);
-      return Text(widget.text, maxLines: 2, overflow: TextOverflow.ellipsis, style: widget.style);
+      return WholeWords(widget.text, maxLines: 2, style: widget.style);
     }
     return LayoutBuilder(builder: (context, box) {
       final tp = TextPainter(
@@ -1531,6 +1636,7 @@ class PrimaryButton extends StatelessWidget {
       button: true,
       child: Pressable(
       onTap: onTap,
+      radius: math.min(height, 30),
       child: Container(
         width: double.infinity,
         constraints: BoxConstraints(minHeight: height),

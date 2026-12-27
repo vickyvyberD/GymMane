@@ -385,18 +385,24 @@ class _Heading extends StatelessWidget {
                 style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
           ),
           if (action != null)
-            Pressable(
-              onTap: onAction!,
-              scale: 0.94,
-              child: Container(
-                height: 30,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(15)),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(PhosphorIconsBold.plus, size: 12, color: gc.text),
-                  const SizedBox(width: 5),
-                  Text(action!, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text)),
-                ]),
+            Semantics(
+              container: true,
+              button: true,
+              child: Pressable(
+                onTap: onAction!,
+                scale: 0.94,
+                child: TapBox(
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 30),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                    decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(15)),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(PhosphorIconsBold.plus, size: 12, color: gc.text),
+                      const SizedBox(width: 5),
+                      Text(action!, style: AppTheme.f(12.5, weight: FontWeight.w700, color: gc.text)),
+                    ]),
+                  ),
+                ),
               ),
             ),
         ],
@@ -473,7 +479,7 @@ class _WeekStripState extends State<_WeekStrip> {
     });
     final last = shiftDays(_today, NutritionState.kNutritionDaysAhead);
     return SizedBox(
-      height: 62,
+      height: 45 + _WeekRow.labelHeight(context),
       child: ClipRect(
         clipper: const _SidesOnly(),
         child: NotificationListener<ScrollNotification>(
@@ -510,6 +516,9 @@ class _WeekRow extends StatelessWidget {
   final DateTime today;
   final DateTime last;
 
+  static double labelHeight(BuildContext context) =>
+      math.max(17, MediaQuery.textScalerOf(context).scale(12.5) * 1.36);
+
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
@@ -522,13 +531,16 @@ class _WeekRow extends StatelessWidget {
               onTap: d.isAfter(last) ? null : () => fit.setNutritionDay(d),
               child: Column(children: [
                 SizedBox(
-                  height: 17,
-                  child: Text(
-                    d == today ? t.nutritionToday : t.weekdayInitial(d.weekday),
-                    maxLines: 1,
-                    style: d == today
-                        ? AppTheme.f(12.5, weight: FontWeight.w800, color: gc.text)
-                        : AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.6),
+                  height: labelHeight(context),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      d == today ? t.nutritionToday : t.weekdayInitial(d.weekday),
+                      maxLines: 1,
+                      style: d == today
+                          ? AppTheme.f(12.5, weight: FontWeight.w800, color: gc.text)
+                          : AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.6),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 7),

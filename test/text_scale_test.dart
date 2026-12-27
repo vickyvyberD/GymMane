@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/app/gymmane_app.dart';
@@ -51,6 +52,26 @@ Future<void> _scrollThrough(WidgetTester tester) async {
     await tester.drag(list.first, const Offset(0, -520), warnIfMissed: false);
     await _wait(tester, 2);
   }
+}
+
+Set<String> _splitWords(WidgetTester tester) {
+  final split = <String>{};
+  void walk(RenderObject o) {
+    if (o is RenderParagraph && o.hasSize && o.size.width > 0) {
+      final text = o.text.toPlainText();
+      for (final m in RegExp('[A-Za-z]{3,}').allMatches(text)) {
+        final rows = {
+          for (final b in o.getBoxesForSelection(TextSelection(baseOffset: m.start, extentOffset: m.end)))
+            b.top.round(),
+        };
+        if (rows.length > 1) split.add('"${m[0]}" in "$text"');
+      }
+    }
+    o.visitChildren(walk);
+  }
+
+  walk(tester.binding.rootElement!.renderObject!);
+  return split;
 }
 
 void main() {
@@ -206,5 +227,46 @@ void main() {
       fit.saveAndExit();
       await tester.pumpWidget(const SizedBox());
     }
+  });
+
+  testWidgets('the split word check sees a split word, and a plain wrap is fine', (tester) async {
+    for (final (width, split) in [(60.0, true), (150.0, false)]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Center(
+            child: SizedBox(width: width, child: const Text('No workout planned', style: TextStyle(fontSize: 20))),
+          ),
+        ),
+      );
+      expect(_splitWords(tester).isNotEmpty, split, reason: '$width');
+    }
+  });
+
+  testWidgets('no word is broken over two lines at 200%', (tester) async {
+    fit.setNutritionBeta(true);
+    final all = <String>{};
+    for (final needs in [
+      <String>[],
+      ['pelvicfloor', 'fatigue', 'lowmood', 'milk'],
+    ]) {
+      for (final id in needs) {
+        fit.setNeed(id, true);
+      }
+      for (final route in ['home', 'nutrition', 'exercises', 'progress', 'settings', 'preferences']) {
+        fit.route = route;
+        await open(tester);
+        final split = {..._splitWords(tester)};
+        final list = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down);
+        for (var i = 0; i < 6 && list.evaluate().isNotEmpty; i++) {
+          await tester.drag(list.first, const Offset(0, -520), warnIfMissed: false);
+          await _wait(tester, 2);
+          split.addAll(_splitWords(tester));
+        }
+        if (split.isNotEmpty) debugPrint('SPLIT $route $needs $split');
+        all.addAll(split);
+        await tester.pumpWidget(const SizedBox());
+      }
+    }
+    expect(all, isEmpty);
   });
 }
