@@ -3955,5 +3955,8 @@
   "a11yActivity": "{count, plural, =1{1 active day} other{{count} active days}} in {weeks} weeks",
   "@a11yActivity": {"placeholders": {"count": {"type": "int"}, "weeks": {"type": "int"}}},
   "recoveryList": "Muscle by muscle",
-  "activeDays": "Active days"
+  "activeDays": "Active days",
+  "foodCheckYours": "if this suits you",
+  "backupNoFoodNeeds": "Backup restored. It had no food needs, so yours stay as they were. Check your list.",
+  "resetOldCopies": "Older backups and synced copies are not deleted."
 }

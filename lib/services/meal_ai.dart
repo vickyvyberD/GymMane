@@ -817,6 +817,23 @@ List<String> _variants(String raw) {
   return out;
 }
 
+bool namesWholeFood(LibraryFood food, String name) {
+  final known = {
+    for (final n in food.names.values)
+      for (final w in _tokens(foldText(n))) _singular(w),
+  };
+  return _tokens(foldText(name)).every((w) =>
+      _noiseWords.contains(w) ||
+      RegExp(r'^\d').hasMatch(w) ||
+      known.any((k) => k == _singular(w) || w.length >= 4 && k.startsWith(w)));
+}
+
+String _shownName(String raw) {
+  final name = raw.replaceAll(RegExp(r'\s+'), ' ').trim();
+  final shown = name.length > 60 ? name.substring(0, 60) : name;
+  return shown.isEmpty ? shown : '${shown[0].toUpperCase()}${shown.substring(1)}';
+}
+
 bool _isCooked(String name) => _tokens(foldText(name)).any(_cookedWords.contains);
 
 double _similarity(List<String> query, String candidate) {
@@ -994,7 +1011,7 @@ AiDraft _draft(AiFood f, Meal meal, String lang, List<FoodItem> own, DateTime no
         id: '',
         at: now,
         meal: meal,
-        name: item.name,
+        name: lib == null || namesWholeFood(lib, f.name) ? item.name : _shownName(f.name),
         foodId: item.id,
         servings: perGram / item.grams,
         grams: item.grams,
@@ -1030,13 +1047,11 @@ AiDraft _aiDraft(AiFood f, Meal meal, double? grams, DateTime now) {
   if (!f.hasMacros) flags.add(AiFlag.noValues);
   if (grams == null && !flags.contains(AiFlag.noValues)) flags.add(AiFlag.noAmount);
   final amount = grams ?? 0;
-  final name = f.name.replaceAll(RegExp(r'\s+'), ' ').trim();
-  final shown = name.length > 60 ? name.substring(0, 60) : name;
   final entry = FoodEntry(
     id: '',
     at: now,
     meal: meal,
-    name: shown.isEmpty ? shown : '${shown[0].toUpperCase()}${shown.substring(1)}',
+    name: _shownName(f.name),
     grams: amount,
     liquid: f.liquid,
     per: macros,

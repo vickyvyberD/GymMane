@@ -252,7 +252,10 @@ class _ShelfItem extends StatelessWidget {
             height: 80,
             decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(24)),
             alignment: Alignment.center,
-            child: FoodSticker(photo: food.photo, name: food.name, size: 62),
+            child: Stack(alignment: Alignment.center, children: [
+              FoodSticker(photo: food.photo, name: food.name, size: 62),
+              PositionedDirectional(top: 3, end: 3, child: FoodFlagBadge(hits: fit.foodHits([food.id]))),
+            ]),
           ),
           const SizedBox(height: 7),
           Text(food.name,

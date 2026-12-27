@@ -672,3 +672,6 @@ a11yChartRange
 a11yActivity
 recoveryList
 activeDays
+foodCheckYours
+backupNoFoodNeeds
+resetOldCopies

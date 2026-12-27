@@ -20083,6 +20083,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Active days'**
   String get activeDays;
+
+  /// No description provided for @foodCheckYours.
+  ///
+  /// In en, this message translates to:
+  /// **'if this suits you'**
+  String get foodCheckYours;
+
+  /// No description provided for @backupNoFoodNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored. It had no food needs, so yours stay as they were. Check your list.'**
+  String get backupNoFoodNeeds;
+
+  /// No description provided for @resetOldCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'Older backups and synced copies are not deleted.'**
+  String get resetOldCopies;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

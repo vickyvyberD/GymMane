@@ -38,6 +38,7 @@ import '../services/food_library.dart';
 import '../services/health_metrics.dart';
 import '../services/health_steps.dart';
 import '../services/local_store.dart';
+import '../services/meal_ai.dart' show namesWholeFood;
 import '../services/media_store.dart';
 import '../services/merged_ids.dart';
 import '../services/need_notes.dart';
@@ -1094,6 +1095,7 @@ class FitState extends FitCore
     heatTone = map['heatTone'] as String? ?? heatTone;
     if (map['exPins'] case final List pins) exPins = [...pins.whereType<String>()];
     _loadToggles(map);
+    backupHadFoodNeeds = map[NeedsState.foodNeedsKey] is Map;
     _takeFoodNeeds(map, replace: replaceFoodNeeds);
     onboarded = map['onboarded'] as bool? ?? onboarded;
     favorites

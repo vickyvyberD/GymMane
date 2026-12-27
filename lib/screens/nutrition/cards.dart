@@ -868,7 +868,10 @@ Future<void> showShakePicker(BuildContext context) => _sheet<void>(context, (con
               OptionItem(
                 f.name,
                 leading: FoodSticker(photo: f.photo, name: f.name, size: 32, tilt: false),
-                detail: '${_g(f.macros.protein)} g',
+                detail: [
+                  '${_g(f.macros.protein)} g',
+                  for (final l in foodFlagLines(fit.foodHits([f.id]), named: false)) l.text,
+                ].join(' · '),
                 selected: f.id == fit.shakeFoodId,
                 trailing: Semantics(
                   button: true,
@@ -2063,7 +2066,7 @@ class _WeightTile extends StatelessWidget {
     final lines = <String>[
       if (latest != null && trend.length > 1) t.weightLastLine(fit.weightLabel(latest.kg)),
       if (goal > 0) t.weightGoalLine(fit.weightLabel(goal)) else t.weightGoalNone,
-      if (goal > 0)
+      if (goal > 0 && !fit.hidesLoss)
         diff.abs() < 0.05
             ? t.weightGoalReached
             : diff < 0

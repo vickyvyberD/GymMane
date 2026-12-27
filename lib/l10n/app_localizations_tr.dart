@@ -11329,4 +11329,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get activeDays => 'Active days';
+
+  @override
+  String get foodCheckYours => 'if this suits you';
+
+  @override
+  String get backupNoFoodNeeds =>
+      'Backup restored. It had no food needs, so yours stay as they were. Check your list.';
+
+  @override
+  String get resetOldCopies => 'Older backups and synced copies are not deleted.';
 }

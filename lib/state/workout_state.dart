@@ -11,9 +11,11 @@ mixin WorkoutState on FitCore, NeedsState, SettingsState, LibraryState, PlacesSt
     notifyListeners();
   }
 
+  bool get canEase => session != null && !session!.complete && !session!.lightened;
+
   void easeSession() {
     final s = session;
-    if (s == null || s.complete) return;
+    if (s == null || !canEase) return;
     _lighten(s);
     persistNow();
     notifyListeners();
@@ -897,13 +899,13 @@ mixin WorkoutState on FitCore, NeedsState, SettingsState, LibraryState, PlacesSt
     for (final e in s.exercises) {
       final working = e.sets.where((st) => st.kind != SetKind.warmup).toList();
       if (working.isEmpty) continue;
-      final todo = working.where((st) => !st.done).toList();
+      final todo = working.where((st) => !st.done && !st.half).toList();
       final room = math.max(0, (working.length / 2).ceil() - (working.length - todo.length));
       final drop = Set.of(todo.skip(room));
       e.sets.removeWhere(drop.contains);
       if (modeOf(e.id).isNotEmpty || isRepsOnly(e.id)) continue;
       for (final st in e.sets) {
-        if (st.done || st.kind == SetKind.warmup || st.weight <= 0) continue;
+        if (st.done || st.half || st.kind == SetKind.warmup || st.weight <= 0) continue;
         final assisted = isAssisted(e.id);
         final light = st.weight * (assisted ? 1.1 : 0.9);
         st.weight = stackFor(e.id) == null
@@ -950,7 +952,6 @@ mixin WorkoutState on FitCore, NeedsState, SettingsState, LibraryState, PlacesSt
         return;
       }
       s.deload = false;
-      s.lightened = false;
     } else {
       s.deload = true;
     }
@@ -2719,7 +2720,7 @@ mixin WorkoutState on FitCore, NeedsState, SettingsState, LibraryState, PlacesSt
 
   List<({Exercise ex, String slot, int from, int to})> get _sessionSetChanges {
     final r = sessionRoutine;
-    if (r == null) return const [];
+    if (r == null || (session?.deload ?? false)) return const [];
     final out = <({Exercise ex, String slot, int from, int to})>[];
     final tuned = {for (final v in _votes.values) v.exId};
     for (final l in _routineLayout) {

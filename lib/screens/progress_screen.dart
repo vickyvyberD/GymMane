@@ -1278,7 +1278,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                     ),
                   ),
                 ]),
-                if (goal > 0 && kg > 0) ...[
+                if (goal > 0 && kg > 0 && !fit.hidesLoss) ...[
                   const SizedBox(height: 8),
                   Text(
                     diff.abs() < 0.05
@@ -1290,7 +1290,7 @@ class _BodyweightSheetState extends State<_BodyweightSheet> {
                     style: AppTheme.f(12.5, weight: FontWeight.w700, color: diff.abs() < 0.05 ? gc.sage : gc.textSecondary),
                   ),
                 ],
-                if (fit.weightPace != null) ...[
+                if (fit.weightPace != null && !fit.hidesLoss) ...[
                   _kicker(gc, t.paceTitle),
                   _paceCard(gc),
                 ],

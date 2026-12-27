@@ -84,7 +84,7 @@ class SessionScreen extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(auto ? t.deloadNow : t.lightSession,
+              Text(!auto ? t.lightSession : fit.deloadWeek ? t.deloadNow : t.easierToday,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(13.5, weight: FontWeight.w800, color: gc.text)),
@@ -634,7 +634,7 @@ class SessionScreen extends StatelessWidget {
                       Navigator.pop(sheet);
                       fit.toggleLightSession();
                     }),
-                OptionItem(t.easierRest, icon: PhosphorIconsRegular.windmill, onTap: () {
+                if (fit.canEase) OptionItem(t.easierRest, icon: PhosphorIconsRegular.windmill, onTap: () {
                   Navigator.pop(sheet);
                   _easeRest(context);
                 }),
@@ -3595,7 +3595,8 @@ void showSessionOverview(BuildContext context) {
                     detail: t.lightSessionHint,
                     trailing: TinySwitch(on: s.deload),
                     onTap: fit.toggleLightSession),
-                OptionItem(t.easierRest, icon: PhosphorIconsRegular.windmill, onTap: () => _easeRest(sheet)),
+                if (fit.canEase)
+                  OptionItem(t.easierRest, icon: PhosphorIconsRegular.windmill, onTap: () => _easeRest(sheet)),
               ]),
               const SizedBox(height: 10),
               Text(t.dragToReorder,

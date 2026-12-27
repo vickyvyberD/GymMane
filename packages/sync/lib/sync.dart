@@ -27,7 +27,9 @@ bool syncLocalOnly(String key) => _localOnly.contains(key);
 
 const Set<String> _unionLists = {'checkins', 'awardsSeen', 'trkKnown'};
 
-const Set<String> _unionPaths = {'.foodNeeds$_sep.on'};
+const String _foodNeeds = 'foodNeeds';
+
+const Set<String> _unionPaths = {'.$_foodNeeds$_sep.on'};
 
 const Set<String> mediaGroups = {'noteMedia', 'shotMedia', 'momentMedia', 'foodMedia', 'passMedia'};
 
@@ -267,6 +269,16 @@ SyncMerge mergeTracked(Map<String, dynamic> local, Map<String, dynamic> incoming
       continue;
     }
     if (mediaGroups.contains(k)) continue;
+    if (k == _foodNeeds && (local[k] is Map) != (incoming[k] is Map)) {
+      final mineHas = local[k] is Map;
+      out[k] = mineHas ? local[k] : incoming[k];
+      final from = mineHas ? m.myStamps : m.theirStamps;
+      m.stamps.addAll({
+        for (final e in from.entries)
+          if (e.key.startsWith('.$k$_sep')) e.key: e.value,
+      });
+      continue;
+    }
     if (k == detailedMusclesKey) {
       final l = normalizeDetailedMuscles(local[k]);
       final r = normalizeDetailedMuscles(incoming[k]);

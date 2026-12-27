@@ -9,6 +9,7 @@ mixin NeedsState on FitCore {
   final Map<String, MoveNote> _moveNotes = {};
   bool _foodNeedsKept = false;
   bool showStreaks = true;
+  bool backupHadFoodNeeds = true;
 
   Set<String> get needs => Set.unmodifiable({..._foodNeeds, ..._privateNeeds});
 

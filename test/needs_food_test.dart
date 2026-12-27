@@ -98,6 +98,17 @@ void main() {
   }
 
   group('what a flag says', () {
+    test('a list row never names a private need', () {
+      fit.setNeed('pregnancy', true);
+      for (final f in FoodLibrary.foods) {
+        for (final line in foodFlagLines(fit.foodHits([f.id]), named: false)) {
+          expect(line.text, isNot(contains(t.needLabel('pregnancy'))), reason: f.id);
+        }
+      }
+      expect(foodFlagLines(fit.foodHits(['a:red-wine']), named: false).first.text, t.foodContains(t.foodTagAlcohol));
+      expect(foodFlagLines(fit.foodHits(['a:brie'])).single.text, t.foodCheckFor(t.needLabel('pregnancy')));
+    });
+
     List<String> texts(Set<String> on, FoodTags? tags, {String id = 'a:x'}) => [
       for (final l in foodFlagLines(foodHitsFor(on, id, tags))) l.text,
     ];

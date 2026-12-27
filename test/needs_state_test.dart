@@ -13,6 +13,7 @@ import 'package:gymmane/models/report_doc.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/food_library.dart';
 import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/services/meal_ai.dart';
 import 'package:gymmane/services/need_notes.dart';
 import 'package:gymmane/services/needs_rules.dart';
 import 'package:gymmane/services/report_content.dart';
@@ -569,10 +570,57 @@ void main() {
       expect(left, hasLength(2));
       expect(left.first.weight, 100);
       expect(left.last.weight, 90);
+      expect(fit.canEase, isFalse);
+      fit.easeSession();
+      expect(fit.session!.exercises.first.sets, hasLength(2), reason: 'easing twice does not pile up');
+      expect(fit.session!.exercises.first.sets.last.weight, 90);
+      fit.toggleLightSession();
+      expect(fit.canEase, isFalse, reason: 'the sets are already lighter');
+    });
+
+    test('a set with one side done stays', () {
+      start();
+      final sets = fit.session!.exercises.first.sets;
+      sets[1].half = true;
+      sets[1].weight = 60;
+      fit.toggleSet(0, 0);
+      final kept = sets[1];
+      fit.easeSession();
+      expect(fit.session!.exercises.first.sets, contains(kept));
+      expect(kept.weight, 60);
     });
   });
 
   group('targets on the phone', () {
+    test('a very heavy adult gets macros that fit inside the calories', () {
+      for (final (sex, cm) in [('male', 180.0), ('female', 165.0)]) {
+        fit.profile
+          ..age = 40
+          ..sex = sex
+          ..heightCm = cm
+          ..weightKg = 160
+          ..activity = 1.2;
+        fit.setWeightGoal(100);
+        final g = fit.suggestedGoals;
+        expect(g.protein * 4 + g.fat * 9 + g.carbs * 4, closeTo(g.kcal, 12), reason: sex);
+        expect(g.carbs, greaterThan(100), reason: sex);
+        expect(g.waterMl, lessThanOrEqualTo(3500), reason: sex);
+      }
+    });
+
+    test('how much is left to lose is hidden with a need, not from an older adult who typed a goal', () {
+      fit.setWeightGoal(68);
+      expect(fit.hidesLoss, isFalse);
+      _turnOn(['eating']);
+      expect(fit.hidesLoss, isTrue);
+      fit.clearNeeds();
+      fit.profile.age = 70;
+      expect(fit.cutBlock, CutBlock.older);
+      expect(fit.hidesLoss, isFalse);
+      fit.profile.age = 15;
+      expect(fit.hidesLoss, isTrue);
+    });
+
     test('a need without a cut keeps the day whole and asks to look again at a typed low goal', () {
       fit.setWeightGoal(72);
       expect(fit.plannedCut, greaterThan(0));
@@ -694,6 +742,63 @@ void main() {
   });
 
   group('food on the phone', () {
+    test('a sauce or topping in the name is never lost, and the food says not checked', () {
+      _turnOn(['peanut', 'milk']);
+      for (final name in [
+        'Chicken breast (satay, peanut sauce)',
+        'Broccoli (cheese sauce)',
+        'Potato (mashed with butter)',
+        'Eggs, cheese',
+      ]) {
+        final options = resolveMealAi(
+            parseMealAi(jsonEncode({
+              'items': [
+                {'food': name, 'grams': 150}
+              ],
+            })),
+            lang: 'en',
+            meal: Meal.lunch,
+            slots: kDefaultMeals);
+        final entry = options.single.items.single.entry;
+        expect(entry.name, name);
+        expect(fit.foodHitsIn([entry]).map((h) => h.match), contains(FoodMatch.notChecked), reason: name);
+      }
+      final plain = resolveMealAi(
+              parseMealAi(jsonEncode({
+                'items': [
+                  {'food': 'Grilled chicken breast, skinless', 'grams': 150}
+                ],
+              })),
+              lang: 'en',
+              meal: Meal.lunch,
+              slots: kDefaultMeals)
+          .single
+          .items
+          .single
+          .entry;
+      expect(plain.name, 'Chicken Breast');
+      expect(fit.foodHitsIn([plain]), isEmpty);
+    });
+
+    test('a library food logged in any language is recognised as itself', () {
+      _turnOn(['peanut']);
+      for (final f in FoodLibrary.foods) {
+        for (final name in f.names.values) {
+          expect(namesWholeFood(f, name), isTrue, reason: '${f.id} $name');
+        }
+      }
+    });
+
+    test('a restored backup says whether it had food needs', () {
+      _turnOn(['peanut']);
+      final old = _saved()..remove('foodNeeds');
+      fit.applyBackup(old);
+      expect(fit.backupHadFoodNeeds, isFalse);
+      expect(fit.needs, {'peanut'});
+      fit.applyBackup(_saved());
+      expect(fit.backupHadFoodNeeds, isTrue);
+    });
+
     test('a recipe is checked by its ingredients, and an own food says not checked', () {
       _turnOn(['egg']);
       expect(fit.foodHits(['a:banana']), isEmpty);

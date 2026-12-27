@@ -1628,7 +1628,7 @@ class SettingsScreen extends StatelessWidget {
     final ok = await askConfirm(
       context,
       title: t.resetTitle,
-      body: t.resetBody,
+      body: '${t.resetBody}\n\n${t.resetOldCopies}',
       confirmLabel: t.resetConfirm,
       danger: true,
     );
@@ -1680,7 +1680,8 @@ class SettingsScreen extends StatelessWidget {
         : fit.importJson(utf8.decode(bytes, allowMalformed: true));
     if (success) AutoBackup.instance.forgetHistory();
     if (context.mounted) {
-      _snack(context, success ? t.backupImported : t.backupFailed);
+      final kept = success && !fit.backupHadFoodNeeds && fit.hasFoodNeeds;
+      _snack(context, kept ? t.backupNoFoodNeeds : success ? t.backupImported : t.backupFailed);
     }
   }
 

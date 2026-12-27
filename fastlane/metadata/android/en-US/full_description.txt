@@ -39,6 +39,8 @@ Yours, completely. No account, no ads, no subscription — and no Android INTERN
 • Dark and light themes, kg or lb, and 22 languages
 
 🔒 PRIVACY
-GymMane has no analytics, no advertising SDK and no network code. It never asks for the INTERNET permission, so there is no way for your data to leave the phone. The only outbound actions are links you tap yourself.
+GymMane has no analytics, no advertising SDK and no network code. It never asks for the INTERNET permission, so it cannot send your data anywhere by itself. Your data leaves the phone only through what you set up or tap: backups, sync files, shares and links. Food needs, such as allergies, are part of backups and sync. Body, health, mind and cycle answers stay on the phone.
+
+GymMane is not a medical device. It does not diagnose, treat, cure or prevent any medical condition. Talk to a health professional about your own situation.
 
 The permissions it does ask for, and why: notifications and exact alarms for the rest timer, vibration so the alarm buzzes and wake lock so it fires with the screen off.

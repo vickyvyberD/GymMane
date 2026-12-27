@@ -9,9 +9,9 @@ import '../theme/app_theme.dart';
 
 typedef FoodFlagLine = ({FoodMatch match, String text});
 
-List<FoodFlagLine> foodFlagLines(List<FoodHit> hits) {
+List<FoodFlagLine> foodFlagLines(List<FoodHit> hits, {bool named = true}) {
   bool diet(String id) => kNeedById[id]?.group == NeedGroup.diet;
-  final inside = <String>{}, offDiet = <String>[], traces = <String>{}, check = <String>[];
+  final inside = <String>{}, offDiet = <String>[], traces = <String>{}, check = <String>{};
   var unknown = false;
   for (final h in hits) {
     switch (h.match) {
@@ -24,7 +24,14 @@ List<FoodFlagLine> foodFlagLines(List<FoodHit> hits) {
       case FoodMatch.maybe:
         final own = kNeedById[h.need]?.contains ?? const <String>{};
         final found = h.tags.where(own.contains);
-        found.isEmpty ? check.add(h.need) : traces.addAll(found);
+        if (found.isNotEmpty) {
+          traces.addAll(found);
+        } else if (h.tags.isNotEmpty) {
+          check.addAll(h.tags.map(t.foodTagLabel));
+        } else {
+          final open = named || (kNeedById[h.need]?.isFood ?? true);
+          check.add(open ? t.needLabel(h.need) : t.foodCheckYours);
+        }
       case FoodMatch.notChecked:
         unknown = true;
       case FoodMatch.nothingFound:
@@ -38,7 +45,7 @@ List<FoodFlagLine> foodFlagLines(List<FoodHit> hits) {
     if (inside.isNotEmpty) (match: FoodMatch.contains, text: t.foodContains(tags(inside))),
     if (offDiet.isNotEmpty) (match: FoodMatch.contains, text: t.foodNotFor(needs(offDiet))),
     if (traces.isNotEmpty) (match: FoodMatch.maybe, text: t.foodMayContain(tags(traces))),
-    if (check.isNotEmpty) (match: FoodMatch.maybe, text: t.foodCheckFor(needs(check))),
+    if (check.isNotEmpty) (match: FoodMatch.maybe, text: t.foodCheckFor(check.join(', '))),
     if (unknown) (match: FoodMatch.notChecked, text: t.foodNotChecked),
   ];
 }
@@ -65,7 +72,7 @@ class FoodFlagRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lines = foodFlagLines(hits);
+    final lines = foodFlagLines(hits, named: false);
     if (lines.isEmpty) return const SizedBox.shrink();
     final gc = context.gc;
     final (icon, color) = _look(gc, lines.first.match);
@@ -86,6 +93,25 @@ class FoodFlagRow extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
       textAlign: center ? TextAlign.center : TextAlign.start,
       style: AppTheme.f(fontSize, weight: FontWeight.w700, color: gc.text, height: 1.2),
+    );
+  }
+}
+
+class FoodFlagBadge extends StatelessWidget {
+  const FoodFlagBadge({super.key, required this.hits});
+
+  final List<FoodHit> hits;
+
+  @override
+  Widget build(BuildContext context) {
+    final lines = foodFlagLines(hits, named: false);
+    if (lines.isEmpty) return const SizedBox.shrink();
+    final gc = context.gc;
+    final (icon, color) = _look(gc, lines.first.match);
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(color: gc.bg, shape: BoxShape.circle),
+      child: Icon(icon, size: 16, color: color, semanticLabel: [for (final l in lines) l.text].join(', ')),
     );
   }
 }

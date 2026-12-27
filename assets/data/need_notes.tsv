@@ -152,7 +152,7 @@ postpartum	stop	now	Chest pain or breathlessness at rest.
 postpartum	stop	now	Soaking a pad in an hour.		
 postpartum	stop	today	A severe headache or vision changes.		
 postpartum	stop	today	Calf pain or swelling, or severe tummy pain.		
-pelvicfloor	hint		For leaking, prolapse or heaviness. Leaves jumping out of suggestions, puts seated and supported moves first, and flags heavy straining.		
+pelvicfloor	hint		For leaking, prolapse or heaviness. Leaves jumping out of suggestions, puts seated and supported moves first, and flags sit-ups and heavy straining.		
 pelvicfloor	tip		Pelvic floor training is often recommended for leaking. A pelvic health physio can show you how.	Cochrane Database of Systematic Reviews, 2018	https://pubmed.ncbi.nlm.nih.gov/30288727/
 pelvicfloor	tip		General training doesn't strengthen the pelvic floor by itself. It needs its own exercises.	American Journal of Obstetrics & Gynecology, 2016	https://pubmed.ncbi.nlm.nih.gov/26899909/
 pelvicfloor	tip		Walking and swimming haven't been shown to make symptoms better or worse, so carry on if comfortable.	NICE, 2021	https://www.nice.org.uk/guidance/ng210/chapter/Recommendations

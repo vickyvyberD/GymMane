@@ -52,6 +52,32 @@ void main() {
     expect(on(mergeStates(state(['egg']), {}, incomingNewer: true)), ['egg']);
   });
 
+  test('an app version that knows nothing about food needs never deletes them', () {
+    final known = {
+      'units': 'kg',
+      'foodNeeds': {
+        'v': 1,
+        'on': ['milk', 'peanut'],
+      },
+    };
+    final old = {'units': 'lb'};
+    List<Object?> on(Map<String, dynamic> m) => (m['foodNeeds'] as Map)['on'] as List;
+    final kept = mergeEdits(base: known, local: known, remote: old);
+    expect(on(kept), ['milk', 'peanut']);
+    expect(kept['units'], 'lb');
+    expect(on(mergeEdits(base: known, local: old, remote: known)), ['milk', 'peanut']);
+
+    final mine = SyncLedger()..observe(known, 1000);
+    final theirs = SyncLedger()
+      ..observe(known, 1000)
+      ..observe(old, 9000);
+    for (final newer in [true, false]) {
+      final merged = mergeTracked(known, old, incomingNewer: newer, mine: mine, theirs: theirs);
+      expect(on(merged.state), ['milk', 'peanut']);
+      expect(merged.gone.keys.where((k) => k.startsWith('.foodNeeds')), isEmpty);
+    }
+  });
+
   test('merging twice changes nothing', () {
     final a = {
       'notes': [

@@ -73,6 +73,28 @@ void main() {
     });
   });
 
+  group('after the safety review', () {
+    MoveFit fitOf(String need, String id) => moveNoteFor({need}, kExerciseTraits[id]).fit;
+
+    test('sit-ups never come first for pelvic floor trouble', () {
+      kExerciseTraits.forEach((id, traits) {
+        if (!tagWords(traits).contains('flexion')) return;
+        expect(fitOf('pelvicfloor', id), isIn([MoveFit.avoid, MoveFit.caution]), reason: id);
+      });
+    });
+
+    test('a fast kettlebell pull is flagged in pregnancy and left out with a heart condition', () {
+      expect(fitOf('pregnancy', 'kettlebell-high-pull'), MoveFit.caution);
+      expect(fitOf('heart', 'kettlebell-high-pull'), MoveFit.avoid);
+    });
+
+    test('alcohol is named in pregnancy', () {
+      final hit = foodHitsFor({'pregnancy'}, 'a:red-wine', FoodLibrary.tagsOf('a:red-wine')).single;
+      expect(hit.match, FoodMatch.contains);
+      expect(hit.tags, ['alcohol']);
+    });
+  });
+
   group('food', () {
     const milky = FoodTags(contains: {'milk', 'lactose'}, maybe: {'soy'}, diet: {'vegetarian'});
 

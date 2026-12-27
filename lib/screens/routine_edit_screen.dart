@@ -21,6 +21,7 @@ import '../widgets/progression_sheet.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
+import '../widgets/need_note.dart';
 import '../widgets/ui_kit.dart';
 import 'circuit_screen.dart' show pickCircuitExercise;
 import 'exercises_screen.dart';
@@ -705,6 +706,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                   ]),
                 ),
               ),
+              MoveNoteLine(exerciseId: ex.id, top: 2),
               if (inChain) ...[
                 const SizedBox(height: 2),
                 Text((inJump ? t.jumpSet : t.superset).toUpperCase(),

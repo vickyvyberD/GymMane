@@ -354,7 +354,7 @@ const Map<String, String> kExerciseTraits = {
   'kettlebell-single-arm-row': 'standing hinge grip',
   'kettlebell-overhead-press': 'standing axial overhead',
   'kettlebell-push-press': 'standing legs axial overhead',
-  'kettlebell-high-pull': 'standing legs hinge shoulderend grip',
+  'kettlebell-high-pull': 'standing legs hinge shoulderend grip vigorous',
   'kettlebell-shrug': 'standing axial grip',
   'kettlebell-farmer-carry': 'standing legs axial grip',
   'kettlebell-overhead-tricep-extension': 'standing overhead',

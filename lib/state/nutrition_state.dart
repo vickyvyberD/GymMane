@@ -116,10 +116,12 @@ mixin NutritionState on FitCore, ToolsState, NeedsState, StatsState {
   NutritionGoals get suggestedGoals {
     final kg = _nutritionWeight;
     final (:kcal, :cut) = _energy;
-    final protein = (kg * (generalProtein ? 0.8 : cut > 0 ? 2.0 : 1.8)).round();
-    final fat = (kg * 0.8).round();
+    final cm = profile.heightCm;
+    final body = cm > 0 ? math.min(kg, 30 * cm * cm / 10000) : kg;
+    final protein = (body * (generalProtein ? 0.8 : cut > 0 ? 2.0 : 1.8)).round();
+    final fat = (body * 0.8).round();
     final carbs = math.max(0, ((kcal - protein * 4 - fat * 9) / 4).round());
-    final water = ((kg * 35) / 250).round() * 250;
+    final water = math.min(3500, ((kg * 35) / 250).round() * 250);
     return NutritionGoals(
       kcal: kcal,
       protein: protein,
@@ -282,6 +284,8 @@ mixin NutritionState on FitCore, ToolsState, NeedsState, StatsState {
   bool get _losingOff =>
       cutBlock != null &&
       (effectiveWeightAim == 'lose' || weightGoalKg > 0 && weightGoalKg < _nutritionWeight);
+
+  bool get hidesLoss => _losingOff && cutBlock != CutBlock.older;
 
   String? get weightPaceStatus {
     if (_losingOff) return null;
@@ -1450,8 +1454,16 @@ mixin NutritionState on FitCore, ToolsState, NeedsState, StatsState {
       ? const []
       : foodHits([
           for (final e in entries)
-            if (batchOfEntry(e) case final batch?) ...batch.items.map((i) => i.foodId) else e.foodId,
+            if (batchOfEntry(e) case final batch?)
+              for (final i in batch.items) ..._checkedIds(i)
+            else
+              ..._checkedIds(e),
         ]);
+
+  List<String> _checkedIds(FoodEntry e) => [
+        e.foodId,
+        if (FoodLibrary.byId(e.foodId) case final food? when !namesWholeFood(food, e.name)) '',
+      ];
 
   Batch? batchOfEntry(FoodEntry e) => e.foodId.startsWith('p') ? batchById(e.foodId) : null;
 
