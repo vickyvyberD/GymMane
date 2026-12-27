@@ -581,12 +581,16 @@ void main() {
 
     test('las calorías sugeridas siguen al objetivo de peso', () {
       fit.profile.weightKg = 80;
+      expect(fit.profileTdee, 2726);
       final base = fit.suggestedGoals.kcal;
+      expect(base, 2720);
       fit.setWeightGoal(74);
-      expect(fit.suggestedGoals.kcal, base - 500);
+      expect(fit.suggestedGoals.kcal, 2230);
+      expect(fit.plannedCut, 496);
       expect(fit.suggestedGoals.protein, 160);
       fit.setWeightGoal(86);
-      expect(fit.suggestedGoals.kcal, base + 300);
+      expect(fit.suggestedGoals.kcal, 2990);
+      expect(fit.plannedCut, 0);
       fit.setWeightGoal(80.3);
       expect(fit.suggestedGoals.kcal, base);
     });
@@ -1216,7 +1220,7 @@ void main() {
       expect(fit.trackerOn(Tracker.fasting), true);
     });
 
-    test('un ayuno terminado se guarda y cuenta para la racha', () {
+    test('un ayuno terminado se guarda, llegue o no a la meta', () {
       fit.setFastGoal(16);
       fit.startFast(at: DateTime.now().subtract(const Duration(hours: 17)));
       expect(fit.fasting, true);
@@ -1224,11 +1228,9 @@ void main() {
       fit.endFast();
       expect(fit.fasting, false);
       expect(fit.fasts.single.reached, true);
-      expect(fit.fastStreak, 1);
       fit.startFast(at: DateTime.now().subtract(const Duration(hours: 3)));
       fit.endFast();
       expect(fit.fasts.last.reached, false);
-      expect(fit.fastStreak, 0, reason: 'uno corto rompe la racha');
       expect(fit.fastWeek!.count, 2);
     });
 

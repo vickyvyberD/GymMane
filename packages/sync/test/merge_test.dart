@@ -41,6 +41,17 @@ void main() {
     expect(m.containsKey('noteMedia'), isFalse);
   });
 
+  test('food needs from two phones are joined, and one switched off stays off', () {
+    Map<String, dynamic> state(List<String> on) => {
+          'foodNeeds': {'v': 1, 'on': on},
+        };
+    List<Object?> on(Map<String, dynamic> m) => (m['foodNeeds'] as Map)['on'] as List;
+    expect(on(mergeEdits(base: state(['egg']), local: state(['egg', 'milk']), remote: state(['egg', 'peanut']))),
+        unorderedEquals(['egg', 'milk', 'peanut']));
+    expect(on(mergeEdits(base: state(['egg', 'milk']), local: state(['egg', 'milk']), remote: state(['egg']))), ['egg']);
+    expect(on(mergeStates(state(['egg']), {}, incomingNewer: true)), ['egg']);
+  });
+
   test('merging twice changes nothing', () {
     final a = {
       'notes': [

@@ -499,7 +499,7 @@ class _RecapScreenState extends State<RecapScreen> {
               if (_recap.year && _recap.months.fold(0, math.max) >= 2)
                 t.recapBestMonth(
                     t.monthInline(_recap.months.indexOf(_recap.months.fold(0, math.max)) + 1), _recap.months.fold(0, math.max)),
-              if (_extras.streak >= 2) t.recapStreak(_extras.streak),
+              if (fit.showStreaks && _extras.streak >= 2) t.recapStreak(_extras.streak),
               if (_extras.yearAgo > 0) t.recapYearAgo(_extras.yearAgo),
             ],
           ),

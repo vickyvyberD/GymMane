@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'rolling_text.dart';
+import 'ui_kit.dart' show kTapSize;
 
 String clockLabel(int seconds) {
   final s = seconds < 0 ? 0 : seconds;
@@ -60,27 +62,26 @@ class TimerPanel extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(
-              height: 40,
+            IntrinsicHeight(
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _nudge(gc, '−15', onMinus),
+                  _nudge(gc, '−15', '${t.a11yDecrease(t.restTimer)}, 15', onMinus),
                   Expanded(
                     child: Container(
-                      height: 40,
-                      margin: const EdgeInsets.symmetric(horizontal: 10),
-                      padding: const EdgeInsets.only(top: 9),
+                      margin: const EdgeInsets.fromLTRB(10, 8, 10, 0),
+                      padding: const EdgeInsets.fromLTRB(6, 9, 6, 8),
                       alignment: Alignment.topCenter,
                       decoration: BoxDecoration(
                         color: gc.bgRaised2,
                         borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
                       ),
                       child: Text(label.toUpperCase(),
+                          textAlign: TextAlign.center,
                           style: AppTheme.f(11, weight: FontWeight.w800, color: gc.text, letterSpacing: 2)),
                     ),
                   ),
-                  _nudge(gc, '+15', onPlus),
+                  _nudge(gc, '+15', '${t.a11yIncrease(t.restTimer)}, 15', onPlus),
                 ],
               ),
             ),
@@ -102,9 +103,15 @@ class TimerPanel extends StatelessWidget {
                       const SizedBox(width: 10),
                       Column(
                         children: [
-                          RollingText(clock ?? clockLabel(remaining),
-                              countsDown: clock == null,
-                              style: AppTheme.f(36, weight: FontWeight.w800, color: gc.text, height: 1.05)),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 150),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: RollingText(clock ?? clockLabel(remaining),
+                                  countsDown: clock == null,
+                                  style: AppTheme.f(36, weight: FontWeight.w800, color: gc.text, height: 1.05)),
+                            ),
+                          ),
                           const SizedBox(height: 4),
                           ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 150),
@@ -133,7 +140,10 @@ class TimerPanel extends StatelessWidget {
   Widget _stat(GymColors gc, String value, String caption, CrossAxisAlignment align) => Column(
         crossAxisAlignment: align,
         children: [
-          RollingText(value, style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, height: 1.1)),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: RollingText(value, style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text, height: 1.1)),
+          ),
           const SizedBox(height: 3),
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -144,11 +154,14 @@ class TimerPanel extends StatelessWidget {
         ],
       );
 
-  Widget _nudge(GymColors gc, String glyph, VoidCallback? onTap) {
-    if (onTap == null) return const SizedBox(width: 56);
+  Widget _nudge(GymColors gc, String glyph, String label, VoidCallback? onTap) {
+    if (onTap == null) return const SizedBox(width: 56, height: kTapSize);
     return Semantics(
+      container: true,
       button: true,
-      label: glyph,
+      label: label,
+      onTap: onTap,
+      excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {
@@ -157,11 +170,18 @@ class TimerPanel extends StatelessWidget {
         },
         child: Container(
           width: 56,
-          height: 32,
-          margin: const EdgeInsets.only(bottom: 4),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
-          child: Text(glyph, style: AppTheme.f(12.5, weight: FontWeight.w800, color: gc.textSecondary)),
+          constraints: const BoxConstraints(minHeight: kTapSize),
+          alignment: Alignment.bottomCenter,
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 32),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(glyph, style: AppTheme.f(12.5, weight: FontWeight.w800, color: gc.textSecondary)),
+            ),
+          ),
         ),
       ),
     );

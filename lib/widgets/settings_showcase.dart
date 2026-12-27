@@ -157,7 +157,7 @@ class ShowcaseFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      RepaintBoundary(child: SizedBox(height: height, child: child));
+      ExcludeSemantics(child: RepaintBoundary(child: SizedBox(height: height, child: MediaQuery.withNoTextScaling(child: child))));
 }
 
 Widget _lift(Widget child, {double radius = 24}) => DecoratedBox(

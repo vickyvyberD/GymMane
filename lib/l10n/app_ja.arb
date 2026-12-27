@@ -1972,7 +1972,6 @@
   "fastDoneLabel": "目標達成",
   "fastIdle": "最後の食事のあとに始めましょう",
   "fastLast": "前回のファスティング：{time}",
-  "fastStreak": "{n} 回連続",
   "fastReached": "目標より {time} 長く",
   "fastEndsAt": "{time} に終了",
   "fastSince": "{time} から",

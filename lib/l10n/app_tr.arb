@@ -1972,7 +1972,6 @@
   "fastDoneLabel": "Hedefe ulaşıldı",
   "fastIdle": "Son öğününden sonra başlat",
   "fastLast": "Son oruç: {time}",
-  "fastStreak": "Üst üste {n}",
   "fastReached": "Hedefini {time} geçtin",
   "fastEndsAt": "{time} saatinde bitiyor",
   "fastSince": "{time} saatinden beri",

@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 
 import '../models/nutrition.dart';
+import 'need_notes.dart';
+import 'needs_rules.dart';
 
 class LibraryFood {
   const LibraryFood({
@@ -75,6 +77,7 @@ class FoodLibrary {
   static final List<ReadyDish> dishes = [];
   static final Map<String, LibraryFood> _byId = {};
   static final Map<String, List<(String, String)>> _folded = {};
+  static final Map<String, FoodTags> _tags = {};
   static Future<void>? _loading;
 
   static bool get ready => foods.isNotEmpty;
@@ -82,7 +85,20 @@ class FoodLibrary {
   static Future<void> load() => _loading ??= Future.wait([
         rootBundle.loadString('assets/data/foods.tsv').then(parse),
         rootBundle.loadString('assets/data/dishes.tsv').then(parseDishes),
+        rootBundle.loadString('assets/data/food_tags.tsv').then(parseTags),
+        rootBundle.loadString('assets/data/need_notes.tsv').then(NeedNotes.parse),
       ]);
+
+  static void parseTags(String tsv) {
+    _tags.clear();
+    for (final line in tsv.split('\n').skip(1)) {
+      final c = line.replaceAll('\r', '').split('\t');
+      if (c.length < 4 || c[0].isEmpty) continue;
+      _tags[c[0]] = FoodTags(contains: tagWords(c[1]), maybe: tagWords(c[2]), diet: tagWords(c[3]));
+    }
+  }
+
+  static FoodTags? tagsOf(String id) => _tags[id];
 
   static void parseDishes(String tsv) {
     final lines = tsv.split('\n').where((l) => l.trim().isNotEmpty).toList();

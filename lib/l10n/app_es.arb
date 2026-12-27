@@ -2063,7 +2063,6 @@
   "fastDoneLabel": "Objetivo cumplido",
   "fastIdle": "Empiézalo después de tu última comida",
   "fastLast": "Último ayuno: {time}",
-  "fastStreak": "{n} seguidos",
   "fastReached": "{time} más de tu objetivo",
   "fastEndsAt": "Termina a las {time}",
   "fastSince": "Desde las {time}",

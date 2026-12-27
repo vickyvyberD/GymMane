@@ -686,8 +686,7 @@ class _NfcSheetState extends State<_NfcSheet> with WidgetsBindingObserver {
       const SizedBox(height: 12),
       AnimatedBuilder(
         animation: fit,
-        builder: (context, _) => Semantics(
-          toggled: fit.nfcTag,
+        builder: (context, _) => MergeSemantics(
           child: Pressable(
             onTap: () {
               HapticFeedback.selectionClick();

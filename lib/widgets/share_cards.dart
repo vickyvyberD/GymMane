@@ -195,7 +195,7 @@ class ShareCard extends StatelessWidget {
         _stats([
           (t.shareSessionsLabel, '${fit.sessionsThisWeek}', null),
           (t.allTimeSets, '${fit.weekSetCount}', null),
-          (t.shareStreakLabel, '${fit.currentStreak}', null),
+          if (fit.showStreaks) (t.shareStreakLabel, '${fit.currentStreak}', null),
         ]),
         const SizedBox(height: 20),
       ],

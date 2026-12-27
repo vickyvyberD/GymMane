@@ -179,7 +179,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
   void _remoteChanged(String text, {required bool conflict, required bool fromPhone}) {
     final data = Store.decodeState(text);
     if (data.isEmpty || fit.isSessionActive) return;
-    fit.applyBackup(data);
+    fit.applyBackup(data, replaceFoodNeeds: true);
     if (!mounted) return;
     showNotchToast(context, fromPhone ? t.webSyncedPhone : t.webSynced, icon: PhosphorIconsFill.arrowsClockwise, accent: context.gc.sage);
   }
@@ -1176,24 +1176,29 @@ class _NavBarState extends State<_NavBar> {
 
   Widget _fab(BuildContext context) {
     final gc = context.gc;
-    return GestureDetector(
-      onTap: () => _play(context),
-      onLongPress: () => showStartSheet(context),
-      child: Container(
-        width: _fabW,
-        height: _fabW,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [gc.accent, gc.brass],
+    return Semantics(
+      container: true,
+      button: true,
+      label: t.startTitle,
+      child: GestureDetector(
+        onTap: () => _play(context),
+        onLongPress: () => showStartSheet(context),
+        child: Container(
+          width: _fabW,
+          height: _fabW,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [gc.accent, gc.brass],
+            ),
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(color: gc.accent.withValues(alpha: 0.45), blurRadius: 18, offset: const Offset(0, 6)),
+            ],
           ),
-          shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(color: gc.accent.withValues(alpha: 0.45), blurRadius: 18, offset: const Offset(0, 6)),
-          ],
+          child: Icon(PhosphorIconsFill.play, size: 21, color: gc.bg),
         ),
-        child: Icon(PhosphorIconsFill.play, size: 21, color: gc.bg),
       ),
     );
   }

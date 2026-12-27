@@ -6959,11 +6959,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String fastStreak(int n) {
-    return '$n seguidos';
-  }
-
-  @override
   String fastReached(String time) {
     return '$time más de tu objetivo';
   }
@@ -10688,4 +10683,673 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get widgetHintMonth => 'Los días que has entrenado este mes';
+
+  @override
+  String get needEgg => 'Egg allergy';
+
+  @override
+  String get needFish => 'Fish allergy';
+
+  @override
+  String get needMilk => 'Milk allergy';
+
+  @override
+  String get needPeanut => 'Peanut allergy';
+
+  @override
+  String get needSesame => 'Sesame allergy';
+
+  @override
+  String get needShellfish => 'Shellfish allergy, all types';
+
+  @override
+  String get needCrustacean => 'Crustacean allergy (prawn, crab)';
+
+  @override
+  String get needMollusc => 'Mollusc allergy (mussel, squid)';
+
+  @override
+  String get needSoy => 'Soy allergy';
+
+  @override
+  String get needTreenut => 'Tree nut allergy';
+
+  @override
+  String get needWheat => 'Wheat or cereal allergy';
+
+  @override
+  String get needCelery => 'Celery allergy';
+
+  @override
+  String get needLupin => 'Lupin allergy';
+
+  @override
+  String get needMustard => 'Mustard allergy';
+
+  @override
+  String get needSulphite => 'Sulphite sensitivity';
+
+  @override
+  String get needCoeliac => 'Coeliac disease';
+
+  @override
+  String get needGlutensens => 'Gluten sensitivity';
+
+  @override
+  String get needLactose => 'Lactose intolerance';
+
+  @override
+  String get needCaffeine => 'Avoiding caffeine';
+
+  @override
+  String get needVegetarian => 'Vegetarian';
+
+  @override
+  String get needVegan => 'Vegan';
+
+  @override
+  String get needPescatarian => 'Pescatarian';
+
+  @override
+  String get needHalal => 'Halal';
+
+  @override
+  String get needKosher => 'Kosher';
+
+  @override
+  String get needNobeef => 'No beef';
+
+  @override
+  String get needNoalcohol => 'No alcohol';
+
+  @override
+  String get needShoulder => 'Shoulder pain';
+
+  @override
+  String get needWrist => 'Wrist or hand pain, or a weak grip';
+
+  @override
+  String get needLowback => 'Low back pain';
+
+  @override
+  String get needHip => 'Hip pain';
+
+  @override
+  String get needKnee => 'Knee pain or knee arthritis';
+
+  @override
+  String get needArthritis => 'Inflammatory arthritis';
+
+  @override
+  String get needHypermobile => 'Hypermobility or Ehlers-Danlos';
+
+  @override
+  String get needBone => 'Osteoporosis or low bone density';
+
+  @override
+  String get needSpinefracture => 'I have had a spine fracture, or I am not sure';
+
+  @override
+  String get needAsthma => 'Asthma';
+
+  @override
+  String get needBloodpressure => 'High blood pressure';
+
+  @override
+  String get needDiabetes => 'Diabetes';
+
+  @override
+  String get needHeart => 'Heart condition';
+
+  @override
+  String get needKidney => 'Kidney disease';
+
+  @override
+  String get needFatigue => 'ME/CFS, or long COVID with crashes';
+
+  @override
+  String get needWheelchair => 'Wheelchair user or limited leg use';
+
+  @override
+  String get needWheelchairlegs => 'Include seated leg exercises';
+
+  @override
+  String get needBalance => 'Balance problems or fall risk';
+
+  @override
+  String get needNeuro => 'Parkinson\'s, MS or after a stroke';
+
+  @override
+  String get needLowvision => 'Blind or low vision';
+
+  @override
+  String get needPeriods => 'Painful or heavy periods';
+
+  @override
+  String get needMissedperiods => 'Periods stopped for 3 months or more';
+
+  @override
+  String get needPregnancy => 'Pregnant';
+
+  @override
+  String get needPostpartum => 'First year after having a baby';
+
+  @override
+  String get needPelvicfloor => 'Leaking, prolapse or pelvic heaviness';
+
+  @override
+  String get needMenopause => 'Perimenopause or menopause';
+
+  @override
+  String get needAnxiety => 'Anxiety or panic attacks';
+
+  @override
+  String get needLowmood => 'Low mood or depression';
+
+  @override
+  String get needStress => 'Stress, burnout or poor sleep';
+
+  @override
+  String get needAdhd => 'ADHD';
+
+  @override
+  String get needEating => 'A hard time with food, or an eating disorder';
+
+  @override
+  String get traitSupine => 'lying on your back';
+
+  @override
+  String get traitProne => 'lying face down';
+
+  @override
+  String get traitSeated => 'seated';
+
+  @override
+  String get traitStanding => 'standing';
+
+  @override
+  String get traitKneeling => 'kneeling';
+
+  @override
+  String get traitHanging => 'hanging';
+
+  @override
+  String get traitInverted => 'head down';
+
+  @override
+  String get traitFloor => 'getting down to the floor';
+
+  @override
+  String get traitLegs => 'uses the legs';
+
+  @override
+  String get traitSupported => 'supported';
+
+  @override
+  String get traitAxial => 'weight on the spine';
+
+  @override
+  String get traitHinge => 'bending at the hips';
+
+  @override
+  String get traitFlexion => 'rounding the back';
+
+  @override
+  String get traitTwist => 'twisting';
+
+  @override
+  String get traitOverhead => 'arms overhead';
+
+  @override
+  String get traitShoulderend => 'deep shoulder stretch';
+
+  @override
+  String get traitDeepknee => 'deep knee bend';
+
+  @override
+  String get traitImpact => 'jumping or impact';
+
+  @override
+  String get traitBalance => 'balance';
+
+  @override
+  String get traitWrist => 'weight on bent wrists';
+
+  @override
+  String get traitGrip => 'hard grip';
+
+  @override
+  String get traitBrace => 'hard bracing';
+
+  @override
+  String get traitVigorous => 'very hard breathing';
+
+  @override
+  String get traitChairok => 'works from a chair';
+
+  @override
+  String get foodTagGluten => 'gluten';
+
+  @override
+  String get foodTagMilk => 'milk';
+
+  @override
+  String get foodTagEgg => 'egg';
+
+  @override
+  String get foodTagFish => 'fish';
+
+  @override
+  String get foodTagCrustacean => 'crustaceans';
+
+  @override
+  String get foodTagMollusc => 'molluscs';
+
+  @override
+  String get foodTagPeanut => 'peanut';
+
+  @override
+  String get foodTagTreenut => 'tree nuts';
+
+  @override
+  String get foodTagSoy => 'soy';
+
+  @override
+  String get foodTagSesame => 'sesame';
+
+  @override
+  String get foodTagMustard => 'mustard';
+
+  @override
+  String get foodTagCelery => 'celery';
+
+  @override
+  String get foodTagLupin => 'lupin';
+
+  @override
+  String get foodTagSulphite => 'sulphites';
+
+  @override
+  String get foodTagLactose => 'lactose';
+
+  @override
+  String get foodTagAlcohol => 'alcohol';
+
+  @override
+  String get foodTagCaffeine => 'caffeine';
+
+  @override
+  String get foodTagPork => 'pork';
+
+  @override
+  String get foodTagBeef => 'beef';
+
+  @override
+  String get foodTagGelatine => 'gelatine';
+
+  @override
+  String get needsTitle => 'Your needs';
+
+  @override
+  String get needsHint => 'Allergies, pain, health, pregnancy, mind';
+
+  @override
+  String get needsIntro =>
+      'Pick what applies to you. The app changes what it suggests, and nothing is ever locked or hidden.';
+
+  @override
+  String get needsPrivacy =>
+      'Your body, health and mind answers stay on this phone only. Food choices are also saved in backups and sync, so your allergies come with you.';
+
+  @override
+  String get needsSearch => 'Search, for example knee or milk';
+
+  @override
+  String needsNoMatch(String query) {
+    return 'Nothing here matches “$query”. Try a simpler word.';
+  }
+
+  @override
+  String needsOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count on', one: '1 on');
+    return '$_temp0';
+  }
+
+  @override
+  String get needsGroupFood => 'Food';
+
+  @override
+  String get needsGroupFoodHint => 'Allergies, sensitivities, how you eat';
+
+  @override
+  String get needsGroupJoints => 'Pain and joints';
+
+  @override
+  String get needsGroupHealth => 'Health conditions';
+
+  @override
+  String get needsGroupMoving => 'Moving, seeing, balance';
+
+  @override
+  String get needsGroupCycle => 'Periods, pregnancy, pelvic health';
+
+  @override
+  String get needsGroupMind => 'Mind';
+
+  @override
+  String get needsFoodAllergies => 'Allergies';
+
+  @override
+  String get needsFoodSensitive => 'Sensitivities';
+
+  @override
+  String get needsFoodDiet => 'How I eat';
+
+  @override
+  String get needsFoodCheck =>
+      'Labels come from a general food list, not your packet. Always read the packet.';
+
+  @override
+  String get needsNotAdvice =>
+      'General information, not medical advice. Your own care team knows more about you.';
+
+  @override
+  String get needsEnglishOnly =>
+      'This part is in English for now, so nothing about your health gets lost in translation.';
+
+  @override
+  String get needsClear => 'Clear all my answers';
+
+  @override
+  String get needsClearHint =>
+      'Removes them from this phone. Food choices in older backups stay in those backups.';
+
+  @override
+  String get needsClearAsk => 'Clear all your answers?';
+
+  @override
+  String get needsCleared => 'Answers cleared';
+
+  @override
+  String get needsMore => 'Tips and when to stop';
+
+  @override
+  String needsMoreOf(String need) {
+    return 'Tips and when to stop: $need';
+  }
+
+  @override
+  String get needChanges => 'What changes';
+
+  @override
+  String get needLeftOut => 'Left out of suggestions';
+
+  @override
+  String get needFlagged => 'Flagged, still suggested';
+
+  @override
+  String get needPutFirst => 'Suggested first';
+
+  @override
+  String needMarksFood(String tags) {
+    return 'Marks foods with $tags.';
+  }
+
+  @override
+  String get needMarksDiet => 'Marks foods that do not fit.';
+
+  @override
+  String get needAskFirst => 'Talk to your care team before you train with this.';
+
+  @override
+  String get needTips => 'Tips';
+
+  @override
+  String get needSwaps => 'Easy swaps';
+
+  @override
+  String get needSwapsHint => 'Foods that clash with your other choices are left out.';
+
+  @override
+  String needSource(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get needStop => 'When to stop';
+
+  @override
+  String get needStopNow => 'Call emergency services now';
+
+  @override
+  String get needStopToday => 'Get medical help today';
+
+  @override
+  String get needStopSoon => 'Book a check-up soon';
+
+  @override
+  String get moveLeftOut => 'Left out of suggestions';
+
+  @override
+  String get moveCareful => 'Go carefully';
+
+  @override
+  String get movePutFirst => 'A good fit';
+
+  @override
+  String moveBecause(String needs, String traits) {
+    return 'You picked $needs: $traits.';
+  }
+
+  @override
+  String get moveStillYours => 'You can still add it. Your choice comes first.';
+
+  @override
+  String get moveNotChecked => 'You made this one, so it is not checked against your needs.';
+
+  @override
+  String get picksPaused => 'No workout is planned for you';
+
+  @override
+  String get picksPausedHint =>
+      'With ME/CFS or long COVID crashes, a plan should come from your specialist team. You can still pick anything yourself.';
+
+  @override
+  String picksEmpty(String muscles) {
+    return 'Nothing fits for $muscles';
+  }
+
+  @override
+  String get picksEmptyHint =>
+      'Your needs leave these out of suggestions. Every exercise is still in the list, so you can add one yourself.';
+
+  @override
+  String foodContains(String tags) {
+    return 'Contains $tags';
+  }
+
+  @override
+  String foodMayContain(String tags) {
+    return 'May contain $tags. Check the packet';
+  }
+
+  @override
+  String foodNotFor(String needs) {
+    return 'Does not fit: $needs';
+  }
+
+  @override
+  String foodCheckFor(String needs) {
+    return 'Check: $needs';
+  }
+
+  @override
+  String get foodNotChecked => 'Not checked. Read the packet';
+
+  @override
+  String get foodNotCheckedHint => 'This food has no allergy information in the app.';
+
+  @override
+  String goalCutNote(String energy) {
+    return 'Includes a cut of $energy a day towards your goal weight.';
+  }
+
+  @override
+  String get goalNoCutAge =>
+      'These numbers were worked out for adults, so they only aim to keep you steady. A doctor or dietitian can give you better ones.';
+
+  @override
+  String get goalNoCutOlder =>
+      'Losing weight can also cost muscle after 65, so no calorie cut is planned. You can type your own number.';
+
+  @override
+  String get goalNoCutLowWeight => 'Your weight is low for your height, so no calorie cut is planned.';
+
+  @override
+  String get goalNoCutLowGoal =>
+      'That goal weight is below the usual healthy range for your height, so no calorie cut is planned.';
+
+  @override
+  String get goalNoCutNeed =>
+      'No calorie cut is planned because of what you picked in Your needs. You can type your own number.';
+
+  @override
+  String get goalGeneralProtein =>
+      'This is a general adult protein amount. Use the number your care team gave you.';
+
+  @override
+  String get goalGeneralWater =>
+      'This is a general drinking amount. If your care team gave you a fluid limit, use that.';
+
+  @override
+  String get goalReview => 'Your saved target is below what keeps your weight steady.';
+
+  @override
+  String get goalReviewUse => 'Use steady numbers';
+
+  @override
+  String get fastingOff => 'Fasting is off';
+
+  @override
+  String get fastingOffNeed => 'Going without food is not a good fit with what you picked in Your needs.';
+
+  @override
+  String get fastingOffAge => 'Fasting plans here are made for adults.';
+
+  @override
+  String get fastingOffLowWeight => 'Your weight is low for your height, so no fast is offered.';
+
+  @override
+  String get bmiNote => 'A rough measure made for groups of people. It is not a verdict on you.';
+
+  @override
+  String get bmiNoteTeen => 'Adult ranges do not fit people under 18, so no range is shown.';
+
+  @override
+  String get easierToday => 'Easier today';
+
+  @override
+  String get easierTodayHint =>
+      'Half the sets and a little less weight, for this workout only. Rough day, sore, tired or short on time: it all counts.';
+
+  @override
+  String get easierRest => 'Make the rest easier';
+
+  @override
+  String get easierRestDone => 'The rest is lighter now';
+
+  @override
+  String get showStreaks => 'Show streaks';
+
+  @override
+  String get showStreaksHint => 'Days in a row, on Home, widgets, the watch and share cards';
+
+  @override
+  String get supportTitle => 'Support';
+
+  @override
+  String get supportHint => 'If things feel heavy';
+
+  @override
+  String get supportNowTitle => 'In danger, or might hurt yourself?';
+
+  @override
+  String get supportNow => 'Call your local emergency number now, or go to the nearest emergency department.';
+
+  @override
+  String get supportTalkTitle => 'Need to talk?';
+
+  @override
+  String get supportTalk => 'Free helplines, by country: findahelpline.com';
+
+  @override
+  String get supportOpen => 'Open findahelpline.com';
+
+  @override
+  String get supportTrust =>
+      'Tell someone you trust how you are doing. A doctor is a good first step too. You do not need the right words.';
+
+  @override
+  String get supportAppTitle => 'What you can change here';
+
+  @override
+  String get supportApp =>
+      'A missed day changes nothing. You can turn off streaks, make any workout easier, or not log at all.';
+
+  @override
+  String get a11yBack => 'Back';
+
+  @override
+  String a11yRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get a11yMusclePicker => 'Muscles';
+
+  @override
+  String get a11yPrevExercise => 'Previous exercise';
+
+  @override
+  String get a11yNextExercise => 'Next exercise';
+
+  @override
+  String a11yIncrease(String name) {
+    return 'Increase $name';
+  }
+
+  @override
+  String a11yDecrease(String name) {
+    return 'Decrease $name';
+  }
+
+  @override
+  String a11yRestStarted(String time) {
+    return 'Rest started, $time';
+  }
+
+  @override
+  String get a11yRestOver => 'Rest is over';
+
+  @override
+  String a11yChartRange(String name, String first, String last, String low, String high) {
+    return '$name: from $first to $last. Lowest $low, highest $high.';
+  }
+
+  @override
+  String a11yActivity(int count, int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active days',
+      one: '1 active day',
+    );
+    return '$_temp0 in $weeks weeks';
+  }
+
+  @override
+  String get recoveryList => 'Muscle by muscle';
+
+  @override
+  String get activeDays => 'Active days';
 }

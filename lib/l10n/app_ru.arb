@@ -2038,7 +2038,6 @@
   "fastDoneLabel": "Цель достигнута",
   "fastIdle": "Запусти после последнего приёма пищи",
   "fastLast": "Последнее голодание: {time}",
-  "fastStreak": "{n} подряд",
   "fastReached": "{time} сверх цели",
   "fastEndsAt": "Закончится в {time}",
   "fastSince": "С {time}",

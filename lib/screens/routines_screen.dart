@@ -32,23 +32,17 @@ class RoutinesScreen extends StatelessWidget {
         title: t.routines,
         onBack: fit.backFromRoutines,
         actions: [
-          Semantics(
-            button: true,
+          RoundAction(
             label: t.importRoutines,
-            child: RoundAction(
-              onTap: () => showPlanImportSheet(context),
-              child: Icon(PhosphorIconsRegular.downloadSimple, size: 17, color: gc.text),
-            ),
+            onTap: () => showPlanImportSheet(context),
+            child: Icon(PhosphorIconsRegular.downloadSimple, size: 17, color: gc.text),
           ),
           if (fit.activeRoutines.isNotEmpty) ...[
             const SizedBox(width: 8),
-            Semantics(
-              button: true,
+            RoundAction(
               label: t.shareWeek,
-              child: RoundAction(
-                onTap: () => _shareMenu(context),
-                child: Icon(PhosphorIconsRegular.shareNetwork, size: 17, color: gc.text),
-              ),
+              onTap: () => _shareMenu(context),
+              child: Icon(PhosphorIconsRegular.shareNetwork, size: 17, color: gc.text),
             ),
           ],
         ],

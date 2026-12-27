@@ -167,7 +167,7 @@ class BodyHeatMap extends StatelessWidget {
 
 Color recoveryColor(GymColors gc, double recovered) {
   final v = recovered.clamp(0.0, 1.0);
-  final fresh = Color.lerp(idleMuscle(gc), gc.sage, 0.62)!;
+  final fresh = Color.lerp(idleMuscle(gc), gc.info, 0.7)!;
   if (v < 0.5) return Color.lerp(gc.danger, gc.warn, v / 0.5)!;
   return Color.lerp(gc.warn, fresh, (v - 0.5) / 0.5)!;
 }
@@ -222,7 +222,7 @@ class _BodyCanvas extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
+    return ExcludeSemantics(child: LayoutBuilder(builder: (context, c) {
       final w = c.maxWidth;
       final scale = w / bodyViewW;
       return TapRegion(
@@ -239,7 +239,7 @@ class _BodyCanvas extends StatelessWidget {
           child: CustomPaint(size: Size(w, w * kBodyAspect), painter: painter),
         ),
       );
-    });
+    }));
   }
 }
 
@@ -307,7 +307,7 @@ Color untrainedColor(GymColors gc, int? days) {
   if (days == null || days >= 14) return gc.danger;
   if (days >= 7) return Color.lerp(gc.warn, gc.danger, (days - 7) / 7)!;
   if (days >= 4) return Color.lerp(idle, gc.warn, 0.35 + (days - 4) * 0.2)!;
-  return Color.lerp(idle, gc.sage, 0.35)!;
+  return Color.lerp(idle, gc.info, 0.35)!;
 }
 
 class BodyUntrainedMap extends StatelessWidget {

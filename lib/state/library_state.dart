@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-mixin LibraryState on FitCore {
+mixin LibraryState on FitCore, NeedsState {
   String exSearch = '';
   String? exMuscleFilter;
   String? exZoneFilter;
@@ -228,10 +228,9 @@ mixin LibraryState on FitCore {
 
   List<Exercise> similarExercises(Exercise ex, int n) {
     final all = allExercises;
-    return [...all.skip(kExercises.length).toList().reversed, ...all.take(kExercises.length)]
-        .where((e) => e.id != ex.id && e.primary == ex.primary && !isArchived(e.id))
-        .take(n)
-        .toList();
+    final pool = [...all.skip(kExercises.length).toList().reversed, ...all.take(kExercises.length)].where((e) =>
+        e.id != ex.id && e.primary == ex.primary && !isArchived(e.id) && moveNote(e.id).fit != MoveFit.avoid);
+    return _byFit(pool).take(n).toList();
   }
 
   String addCustomExercise({

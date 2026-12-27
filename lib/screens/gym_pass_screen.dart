@@ -664,8 +664,7 @@ class _PassEditorState extends State<_PassEditor> {
                 animation: fit,
                 builder: (context, _) {
                   final on = fit.quickPass?.id == widget.pass!.id;
-                  return Semantics(
-                    toggled: on,
+                  return MergeSemantics(
                     child: Pressable(
                       onTap: () {
                         HapticFeedback.selectionClick();

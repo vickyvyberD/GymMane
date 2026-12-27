@@ -1883,7 +1883,6 @@
   "fastDoneLabel": "ہدف پورا",
   "fastIdle": "اپنے آخری کھانے کے بعد شروع کرو",
   "fastLast": "آخری روزہ: {time}",
-  "fastStreak": "لگاتار {n}",
   "fastReached": "ہدف سے {time} زیادہ",
   "fastEndsAt": "{time} پر ختم",
   "fastSince": "{time} سے",

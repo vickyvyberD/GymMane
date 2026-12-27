@@ -7,11 +7,13 @@ import 'package:video_player/video_player.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../services/media_store.dart';
+import '../services/needs_rules.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'exercise_media.dart';
 import 'glass.dart';
+import 'need_note.dart';
 import 'shimmer.dart';
 import 'svg_icon.dart';
 import 'ui_kit.dart';
@@ -116,28 +118,30 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
                             ? ExerciseMedia(ex: ex, height: 250, radius: 20, live: true, bordered: false)
                             : _VideoStage(controller: video),
                         Positioned(
-                          top: 14,
-                          left: widget.onAdd == null ? null : 14,
-                          right: widget.onAdd == null ? 14 : null,
+                          top: 7,
+                          left: widget.onAdd == null ? null : 7,
+                          right: widget.onAdd == null ? 7 : null,
                           child: Semantics(
                             button: true,
                             label: MaterialLocalizations.of(context).closeButtonLabel,
                             child: Pressable(
                               onTap: () => Navigator.of(context).pop(),
                               scale: 0.9,
-                              child: Container(
-                                width: 34,
-                                height: 34,
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withValues(alpha: 0.45),
-                                  shape: BoxShape.circle,
+                              child: TapBox(
+                                child: Container(
+                                  width: 34,
+                                  height: 34,
+                                  decoration: BoxDecoration(
+                                    color: Colors.black.withValues(alpha: 0.6),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(PhosphorIconsBold.x, size: 14, color: Colors.white),
                                 ),
-                                child: const Icon(PhosphorIconsBold.x, size: 14, color: Colors.white),
                               ),
                             ),
                           ),
                         ),
-                        if (widget.onAdd != null) Positioned(top: 14, right: 14, child: _addButton(gc)),
+                        if (widget.onAdd != null) Positioned(top: 7, right: 7, child: _addButton(gc)),
                       ]),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(8, 20, 8, 0),
@@ -146,6 +150,11 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
                           children: [
                             Text(exerciseName(ex),
                                 style: AppTheme.f(24, weight: FontWeight.w800, color: gc.text, height: 1.1)),
+                            if (fit.moveNote(ex.id).fit != MoveFit.neutral)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 12),
+                                child: MoveNoteCard(exerciseId: ex.id, color: gc.bgRaised2),
+                              ),
                             const SizedBox(height: 16),
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -205,7 +214,8 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
     );
   }
 
-  Widget _suggestRow(GymColors gc) => GestureDetector(
+  Widget _suggestRow(GymColors gc) => MergeSemantics(
+        child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => fit.toggleSuggest(ex.id),
         child: Container(
@@ -219,6 +229,7 @@ class _ExercisePreviewState extends State<_ExercisePreview> {
             ),
             TinySwitch(on: fit.suggests(ex.id)),
           ]),
+        ),
         ),
       );
 

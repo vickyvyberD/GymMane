@@ -1890,7 +1890,6 @@
   "fastDoneLabel": "Target tercapai",
   "fastIdle": "Mulai setelah makan terakhirmu",
   "fastLast": "Puasa terakhir: {time}",
-  "fastStreak": "{n} berturut-turut",
   "fastReached": "{time} melewati targetmu",
   "fastEndsAt": "Berakhir pukul {time}",
   "fastSince": "Sejak {time}",

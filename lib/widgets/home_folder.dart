@@ -32,6 +32,7 @@ class HomeFolder extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final dark = gc.bg.computeLuminance() < 0.5;
+    final big = bigText(context);
     return Semantics(
       button: true,
       label: '$title, $detail',
@@ -39,7 +40,7 @@ class HomeFolder extends StatelessWidget {
         onTap: onTap,
         scale: 0.96,
         child: SizedBox(
-          height: height,
+          height: big ? height + 60 : height,
           child: Stack(
             clipBehavior: Clip.none,
             children: [
@@ -49,7 +50,7 @@ class HomeFolder extends StatelessWidget {
                   painter: _BackPainter(Color.lerp(gc.bgRaised, gc.bg, dark ? 0.45 : 0.6)!),
                 ),
               ),
-              Positioned(left: 10, right: 10, top: 22, height: _front + 6, child: peek),
+              Positioned(left: 10, right: 10, top: 22, height: _front + 6, child: MediaQuery.withNoTextScaling(child: peek)),
               Positioned.fill(
                 top: _front,
                 child: CustomPaint(
@@ -68,7 +69,7 @@ class HomeFolder extends StatelessWidget {
                           Flexible(
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerLeft,
+                              alignment: AlignmentDirectional.centerStart,
                               child: Text(title,
                                   maxLines: 1,
                                   style: AppTheme.f(15.5, weight: FontWeight.w800, color: gc.text)),
@@ -79,7 +80,7 @@ class HomeFolder extends StatelessWidget {
                         const Spacer(),
                         FittedBox(
                           fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           child: Text.rich(
                             TextSpan(children: [
                               for (final (i, part) in detail.split('☆').indexed) ...[

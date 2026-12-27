@@ -39,7 +39,29 @@ void main() {
       expect(contrast(bg, GymColors.light.text), greaterThan(7), reason: 'principal, AAA');
       expect(contrast(bg, GymColors.light.textSecondary), greaterThan(4.5), reason: 'secundario, AA');
 
-      expect(contrast(bg, GymColors.light.textTertiary), greaterThan(3), reason: 'terciario');
+      expect(contrast(bg, GymColors.light.textTertiary), greaterThanOrEqualTo(4.5), reason: 'terciario, AA');
+    });
+
+    test('small text and status colours read on every surface of every theme', () {
+      for (final (name, c) in [('dark', GymColors.dark), ('amoled', GymColors.amoled), ('light', GymColors.light)]) {
+        for (final (where, bg) in [('bg', c.bg), ('bgRaised', c.bgRaised), ('bgRaised2', c.bgRaised2)]) {
+          for (final (what, ink) in [
+            ('text', c.text),
+            ('textSecondary', c.textSecondary),
+            ('textTertiary', c.textTertiary),
+            ('accent', c.accent),
+            ('brass', c.brass),
+            ('sage', c.sage),
+            ('info', c.info),
+            ('warn', c.warn),
+            ('danger', c.danger),
+          ]) {
+            expect(contrast(bg, ink), greaterThanOrEqualTo(4.5), reason: '$name: $what on $where');
+          }
+          expect(contrast(bg, c.textSecondary), greaterThan(contrast(bg, c.textTertiary) * 1.2),
+              reason: '$name: secondary stays stronger than tertiary on $where');
+        }
+      }
     });
 
     test('the light accent reads on bone', () {

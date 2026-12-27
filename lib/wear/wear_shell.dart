@@ -486,15 +486,15 @@ class WearHome extends StatelessWidget {
     final canStart = planned != null && planned.exerciseIds.isNotEmpty;
     return WearPage(children: [
       Center(child: _WeekRing(gc: gc, done: fit.daysDoneThisWeek, goal: fit.weeklyTarget)),
-      if (fit.currentStreak > 0) ...[
+      if (fit.shownStreak > 0) ...[
         const SizedBox(height: 8),
         Center(
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(PhosphorIconsFill.fire, size: 14, color: gc.accent),
             const SizedBox(width: 4),
-            Text('${fit.currentStreak}', style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
+            Text('${fit.shownStreak}', style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text)),
             const SizedBox(width: 4),
-            Text(t.daysUnit(fit.currentStreak),
+            Text(t.daysUnit(fit.shownStreak),
                 style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
           ]),
         ),
@@ -1463,7 +1463,7 @@ class WearSession extends StatelessWidget {
       ),
       const SizedBox(height: 6),
       Center(
-        child: Text(t.finishHeadline(prs: prs, streak: fit.currentStreak, goalHit: fit.goalPct >= 100),
+        child: Text(t.finishHeadline(prs: prs, streak: fit.shownStreak, goalHit: fit.goalPct >= 100),
             textAlign: TextAlign.center,
             style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text, height: 1.15)),
       ),

@@ -81,7 +81,7 @@ class _FoodShelf extends StatelessWidget {
       );
     }
     return SizedBox(
-      height: 112,
+      height: 96 + MediaQuery.textScalerOf(context).scale(16),
       child: ListView.separated(
         key: const PageStorageKey('h-meals-86'),
         scrollDirection: Axis.horizontal,
@@ -156,7 +156,7 @@ Future<void> showFavoritesSheet(BuildContext context) => _sheet<void>(context, (
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 padding: EdgeInsets.zero,
-                gridDelegate: _FoodTileGrid(MediaQuery.textScalerOf(context).scale(42) + 10),
+                gridDelegate: _FoodTileGrid(_tileCaption(context)),
                 itemCount: favs.length,
                 itemBuilder: (_, i) => _FoodTile(
                   food: favs[i],
@@ -190,6 +190,7 @@ Future<void> showSavedMealsSheet(BuildContext context) => _sheet<void>(context, 
             leading: FoodPlate(items: _plateOf(r.items), size: 40, photo: r.photo),
             title: r.name,
             detail: '${_energy(r.total.kcal)} · ${t.recipeItems(r.items.length)}',
+            hits: fit.foodHitsIn(r.items),
             onTap: () async {
               final done = await showRecipeSheet(context, r, fit.defaultMeal);
               if (done == true && context.mounted) Navigator.of(context).pop();
@@ -409,12 +410,16 @@ class _MealCard extends StatelessWidget {
           SizedBox(width: compact ? 12 : 16),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-                RollingText('${fit.energyOf(total.kcal)}',
-                    style: AppTheme.f(compact ? 24 : 30, weight: FontWeight.w800, color: gc.text, height: 1.2)),
-                const SizedBox(width: 5),
-                Text(fit.energyUnit, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
-              ])),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+                  RollingText('${fit.energyOf(total.kcal)}',
+                      style: AppTheme.f(compact ? 24 : 30, weight: FontWeight.w800, color: gc.text, height: 1.2)),
+                  const SizedBox(width: 5),
+                  Text(fit.energyUnit, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.textSecondary)),
+                ])),
+              ),
               const SizedBox(height: 4),
               Text(
                 shown.isEmpty ? t.nothingLogged : t.recipeItems(shown.length),
@@ -725,6 +730,7 @@ class _RecipeSheetState extends State<_RecipeSheet> {
       ),
       const SizedBox(height: 14),
       SheetTitle(r.name, subtitle: t.recipeItems(items.length)),
+      FoodFlagCard(hits: fit.foodHitsIn(items), margin: const EdgeInsets.only(top: 14)),
       const SizedBox(height: 18),
       _macroSummary(context, total * _factor),
       const SizedBox(height: 12),
@@ -752,6 +758,7 @@ class _RecipeSheetState extends State<_RecipeSheet> {
                     ].where((x) => x.isNotEmpty).join(' · '),
                     style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary),
                   ),
+                  FoodFlagRow(hits: fit.foodHitsIn([items[i]]), maxLines: 2),
                 ]),
               ),
               if (items.length > 1)
@@ -769,6 +776,7 @@ class _RecipeSheetState extends State<_RecipeSheet> {
       ToolRow(
         label: t.servingsLabel,
         control: StepperControl(
+          label: t.servingsLabel,
           value: fmt(_factor),
           onDec: () => setState(() => _factor = (_factor - 0.5).clamp(0.25, 10)),
           onInc: () => setState(() => _factor = _factor < 0.5 ? 0.5 : (_factor + 0.5).clamp(0.25, 10)),
@@ -862,9 +870,10 @@ class _MacroPill extends StatelessWidget {
 }
 
 class _EntryRow extends StatelessWidget {
-  const _EntryRow({required this.entry});
+  const _EntryRow({required this.entry, required this.height});
 
   final FoodEntry entry;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
@@ -900,7 +909,7 @@ class _EntryRow extends StatelessWidget {
         onTap: () => showEntrySheet(context, entry),
         scale: 0.98,
         child: Container(
-          height: _EntryList.rowHeight,
+          height: height,
           padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
           decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
           child: Row(children: [
@@ -938,6 +947,7 @@ class _EntryRow extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary),
                 ),
+                if (fit.checksFood) FoodFlagRow(hits: fit.foodHitsIn([entry])),
               ]),
             ),
             const SizedBox(width: 8),
@@ -958,15 +968,23 @@ class _EntryList extends StatelessWidget {
   static const gap = 6.0;
   static const maxRows = 8;
 
+  static double heightOf(BuildContext context, List<FoodEntry> entries) {
+    final text = MediaQuery.textScalerOf(context);
+    return rowHeight + math.max(0, text.scale(34) - 34) + (fit.foodHitsIn(entries).isEmpty ? 0 : text.scale(15));
+  }
+
   @override
-  Widget build(BuildContext context) => _CappedList(
-        count: entries.length,
-        itemBuilder: (_, i) => _EntryRow(entry: entries[i]),
-        rowHeight: rowHeight,
-        gap: gap,
-        maxRows: maxRows,
-        fade: context.gc.bgRaised,
-      );
+  Widget build(BuildContext context) {
+    final height = heightOf(context, entries);
+    return _CappedList(
+      count: entries.length,
+      itemBuilder: (_, i) => _EntryRow(entry: entries[i], height: height),
+      rowHeight: height,
+      gap: gap,
+      maxRows: maxRows,
+      fade: context.gc.bgRaised,
+    );
+  }
 }
 
 class _MealPicker extends StatelessWidget {

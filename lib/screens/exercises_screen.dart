@@ -22,6 +22,7 @@ import '../widgets/dialogs.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/glass.dart';
 import '../widgets/svg_icon.dart';
+import '../widgets/need_note.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/local_image.dart';
 
@@ -520,7 +521,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(exerciseName(ex),
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
                         const SizedBox(height: 4),
@@ -529,15 +530,19 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.f(12,
                                 weight: FontWeight.w500, color: gc.textSecondary)),
+                        MoveNoteLine(exerciseId: ex.id),
                       ],
                     ),
                   ),
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => fit.toggleFavorite(ex.id),
-                    child: Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: _star(gc, fav),
+                  Semantics(
+                    container: true,
+                    button: true,
+                    selected: fav,
+                    label: '${t.favouritesOnly}, ${exerciseName(ex)}',
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => fit.toggleFavorite(ex.id),
+                      child: TapBox(child: _star(gc, fav)),
                     ),
                   ),
                 ],

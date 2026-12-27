@@ -791,7 +791,7 @@ abstract class AppLocalizations {
   /// No description provided for @finishBodyStreak.
   ///
   /// In en, this message translates to:
-  /// **'{streak} days in a row. The hard part is not stopping.'**
+  /// **'{streak} days in a row. Logged, and that is enough for today.'**
   String finishBodyStreak(int streak);
 
   /// No description provided for @finishBodyDefault.
@@ -1073,7 +1073,7 @@ abstract class AppLocalizations {
   /// No description provided for @muscleMapBehind.
   ///
   /// In en, this message translates to:
-  /// **'Falling behind: {names}'**
+  /// **'Trained less lately: {names}'**
   String muscleMapBehind(String names);
 
   /// No description provided for @ofTarget.
@@ -10037,7 +10037,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifTrainAgainBody.
   ///
   /// In en, this message translates to:
-  /// **'There’s still time to train today.'**
+  /// **'Training is there if you want it.'**
   String get notifTrainAgainBody;
 
   /// No description provided for @nextDeload.
@@ -12361,12 +12361,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last fast: {time}'**
   String fastLast(String time);
-
-  /// No description provided for @fastStreak.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} in a row'**
-  String fastStreak(int n);
 
   /// No description provided for @fastReached.
   ///
@@ -18871,6 +18865,1224 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The days you trained this month'**
   String get widgetHintMonth;
+
+  /// No description provided for @needEgg.
+  ///
+  /// In en, this message translates to:
+  /// **'Egg allergy'**
+  String get needEgg;
+
+  /// No description provided for @needFish.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish allergy'**
+  String get needFish;
+
+  /// No description provided for @needMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk allergy'**
+  String get needMilk;
+
+  /// No description provided for @needPeanut.
+  ///
+  /// In en, this message translates to:
+  /// **'Peanut allergy'**
+  String get needPeanut;
+
+  /// No description provided for @needSesame.
+  ///
+  /// In en, this message translates to:
+  /// **'Sesame allergy'**
+  String get needSesame;
+
+  /// No description provided for @needShellfish.
+  ///
+  /// In en, this message translates to:
+  /// **'Shellfish allergy, all types'**
+  String get needShellfish;
+
+  /// No description provided for @needCrustacean.
+  ///
+  /// In en, this message translates to:
+  /// **'Crustacean allergy (prawn, crab)'**
+  String get needCrustacean;
+
+  /// No description provided for @needMollusc.
+  ///
+  /// In en, this message translates to:
+  /// **'Mollusc allergy (mussel, squid)'**
+  String get needMollusc;
+
+  /// No description provided for @needSoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Soy allergy'**
+  String get needSoy;
+
+  /// No description provided for @needTreenut.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree nut allergy'**
+  String get needTreenut;
+
+  /// No description provided for @needWheat.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat or cereal allergy'**
+  String get needWheat;
+
+  /// No description provided for @needCelery.
+  ///
+  /// In en, this message translates to:
+  /// **'Celery allergy'**
+  String get needCelery;
+
+  /// No description provided for @needLupin.
+  ///
+  /// In en, this message translates to:
+  /// **'Lupin allergy'**
+  String get needLupin;
+
+  /// No description provided for @needMustard.
+  ///
+  /// In en, this message translates to:
+  /// **'Mustard allergy'**
+  String get needMustard;
+
+  /// No description provided for @needSulphite.
+  ///
+  /// In en, this message translates to:
+  /// **'Sulphite sensitivity'**
+  String get needSulphite;
+
+  /// No description provided for @needCoeliac.
+  ///
+  /// In en, this message translates to:
+  /// **'Coeliac disease'**
+  String get needCoeliac;
+
+  /// No description provided for @needGlutensens.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluten sensitivity'**
+  String get needGlutensens;
+
+  /// No description provided for @needLactose.
+  ///
+  /// In en, this message translates to:
+  /// **'Lactose intolerance'**
+  String get needLactose;
+
+  /// No description provided for @needCaffeine.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoiding caffeine'**
+  String get needCaffeine;
+
+  /// No description provided for @needVegetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get needVegetarian;
+
+  /// No description provided for @needVegan.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegan'**
+  String get needVegan;
+
+  /// No description provided for @needPescatarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Pescatarian'**
+  String get needPescatarian;
+
+  /// No description provided for @needHalal.
+  ///
+  /// In en, this message translates to:
+  /// **'Halal'**
+  String get needHalal;
+
+  /// No description provided for @needKosher.
+  ///
+  /// In en, this message translates to:
+  /// **'Kosher'**
+  String get needKosher;
+
+  /// No description provided for @needNobeef.
+  ///
+  /// In en, this message translates to:
+  /// **'No beef'**
+  String get needNobeef;
+
+  /// No description provided for @needNoalcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'No alcohol'**
+  String get needNoalcohol;
+
+  /// No description provided for @needShoulder.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoulder pain'**
+  String get needShoulder;
+
+  /// No description provided for @needWrist.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrist or hand pain, or a weak grip'**
+  String get needWrist;
+
+  /// No description provided for @needLowback.
+  ///
+  /// In en, this message translates to:
+  /// **'Low back pain'**
+  String get needLowback;
+
+  /// No description provided for @needHip.
+  ///
+  /// In en, this message translates to:
+  /// **'Hip pain'**
+  String get needHip;
+
+  /// No description provided for @needKnee.
+  ///
+  /// In en, this message translates to:
+  /// **'Knee pain or knee arthritis'**
+  String get needKnee;
+
+  /// No description provided for @needArthritis.
+  ///
+  /// In en, this message translates to:
+  /// **'Inflammatory arthritis'**
+  String get needArthritis;
+
+  /// No description provided for @needHypermobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Hypermobility or Ehlers-Danlos'**
+  String get needHypermobile;
+
+  /// No description provided for @needBone.
+  ///
+  /// In en, this message translates to:
+  /// **'Osteoporosis or low bone density'**
+  String get needBone;
+
+  /// No description provided for @needSpinefracture.
+  ///
+  /// In en, this message translates to:
+  /// **'I have had a spine fracture, or I am not sure'**
+  String get needSpinefracture;
+
+  /// No description provided for @needAsthma.
+  ///
+  /// In en, this message translates to:
+  /// **'Asthma'**
+  String get needAsthma;
+
+  /// No description provided for @needBloodpressure.
+  ///
+  /// In en, this message translates to:
+  /// **'High blood pressure'**
+  String get needBloodpressure;
+
+  /// No description provided for @needDiabetes.
+  ///
+  /// In en, this message translates to:
+  /// **'Diabetes'**
+  String get needDiabetes;
+
+  /// No description provided for @needHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart condition'**
+  String get needHeart;
+
+  /// No description provided for @needKidney.
+  ///
+  /// In en, this message translates to:
+  /// **'Kidney disease'**
+  String get needKidney;
+
+  /// No description provided for @needFatigue.
+  ///
+  /// In en, this message translates to:
+  /// **'ME/CFS, or long COVID with crashes'**
+  String get needFatigue;
+
+  /// No description provided for @needWheelchair.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheelchair user or limited leg use'**
+  String get needWheelchair;
+
+  /// No description provided for @needWheelchairlegs.
+  ///
+  /// In en, this message translates to:
+  /// **'Include seated leg exercises'**
+  String get needWheelchairlegs;
+
+  /// No description provided for @needBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance problems or fall risk'**
+  String get needBalance;
+
+  /// No description provided for @needNeuro.
+  ///
+  /// In en, this message translates to:
+  /// **'Parkinson\'s, MS or after a stroke'**
+  String get needNeuro;
+
+  /// No description provided for @needLowvision.
+  ///
+  /// In en, this message translates to:
+  /// **'Blind or low vision'**
+  String get needLowvision;
+
+  /// No description provided for @needPeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Painful or heavy periods'**
+  String get needPeriods;
+
+  /// No description provided for @needMissedperiods.
+  ///
+  /// In en, this message translates to:
+  /// **'Periods stopped for 3 months or more'**
+  String get needMissedperiods;
+
+  /// No description provided for @needPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnant'**
+  String get needPregnancy;
+
+  /// No description provided for @needPostpartum.
+  ///
+  /// In en, this message translates to:
+  /// **'First year after having a baby'**
+  String get needPostpartum;
+
+  /// No description provided for @needPelvicfloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaking, prolapse or pelvic heaviness'**
+  String get needPelvicfloor;
+
+  /// No description provided for @needMenopause.
+  ///
+  /// In en, this message translates to:
+  /// **'Perimenopause or menopause'**
+  String get needMenopause;
+
+  /// No description provided for @needAnxiety.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxiety or panic attacks'**
+  String get needAnxiety;
+
+  /// No description provided for @needLowmood.
+  ///
+  /// In en, this message translates to:
+  /// **'Low mood or depression'**
+  String get needLowmood;
+
+  /// No description provided for @needStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress, burnout or poor sleep'**
+  String get needStress;
+
+  /// No description provided for @needAdhd.
+  ///
+  /// In en, this message translates to:
+  /// **'ADHD'**
+  String get needAdhd;
+
+  /// No description provided for @needEating.
+  ///
+  /// In en, this message translates to:
+  /// **'A hard time with food, or an eating disorder'**
+  String get needEating;
+
+  /// No description provided for @traitSupine.
+  ///
+  /// In en, this message translates to:
+  /// **'lying on your back'**
+  String get traitSupine;
+
+  /// No description provided for @traitProne.
+  ///
+  /// In en, this message translates to:
+  /// **'lying face down'**
+  String get traitProne;
+
+  /// No description provided for @traitSeated.
+  ///
+  /// In en, this message translates to:
+  /// **'seated'**
+  String get traitSeated;
+
+  /// No description provided for @traitStanding.
+  ///
+  /// In en, this message translates to:
+  /// **'standing'**
+  String get traitStanding;
+
+  /// No description provided for @traitKneeling.
+  ///
+  /// In en, this message translates to:
+  /// **'kneeling'**
+  String get traitKneeling;
+
+  /// No description provided for @traitHanging.
+  ///
+  /// In en, this message translates to:
+  /// **'hanging'**
+  String get traitHanging;
+
+  /// No description provided for @traitInverted.
+  ///
+  /// In en, this message translates to:
+  /// **'head down'**
+  String get traitInverted;
+
+  /// No description provided for @traitFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'getting down to the floor'**
+  String get traitFloor;
+
+  /// No description provided for @traitLegs.
+  ///
+  /// In en, this message translates to:
+  /// **'uses the legs'**
+  String get traitLegs;
+
+  /// No description provided for @traitSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'supported'**
+  String get traitSupported;
+
+  /// No description provided for @traitAxial.
+  ///
+  /// In en, this message translates to:
+  /// **'weight on the spine'**
+  String get traitAxial;
+
+  /// No description provided for @traitHinge.
+  ///
+  /// In en, this message translates to:
+  /// **'bending at the hips'**
+  String get traitHinge;
+
+  /// No description provided for @traitFlexion.
+  ///
+  /// In en, this message translates to:
+  /// **'rounding the back'**
+  String get traitFlexion;
+
+  /// No description provided for @traitTwist.
+  ///
+  /// In en, this message translates to:
+  /// **'twisting'**
+  String get traitTwist;
+
+  /// No description provided for @traitOverhead.
+  ///
+  /// In en, this message translates to:
+  /// **'arms overhead'**
+  String get traitOverhead;
+
+  /// No description provided for @traitShoulderend.
+  ///
+  /// In en, this message translates to:
+  /// **'deep shoulder stretch'**
+  String get traitShoulderend;
+
+  /// No description provided for @traitDeepknee.
+  ///
+  /// In en, this message translates to:
+  /// **'deep knee bend'**
+  String get traitDeepknee;
+
+  /// No description provided for @traitImpact.
+  ///
+  /// In en, this message translates to:
+  /// **'jumping or impact'**
+  String get traitImpact;
+
+  /// No description provided for @traitBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'balance'**
+  String get traitBalance;
+
+  /// No description provided for @traitWrist.
+  ///
+  /// In en, this message translates to:
+  /// **'weight on bent wrists'**
+  String get traitWrist;
+
+  /// No description provided for @traitGrip.
+  ///
+  /// In en, this message translates to:
+  /// **'hard grip'**
+  String get traitGrip;
+
+  /// No description provided for @traitBrace.
+  ///
+  /// In en, this message translates to:
+  /// **'hard bracing'**
+  String get traitBrace;
+
+  /// No description provided for @traitVigorous.
+  ///
+  /// In en, this message translates to:
+  /// **'very hard breathing'**
+  String get traitVigorous;
+
+  /// No description provided for @traitChairok.
+  ///
+  /// In en, this message translates to:
+  /// **'works from a chair'**
+  String get traitChairok;
+
+  /// No description provided for @foodTagGluten.
+  ///
+  /// In en, this message translates to:
+  /// **'gluten'**
+  String get foodTagGluten;
+
+  /// No description provided for @foodTagMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'milk'**
+  String get foodTagMilk;
+
+  /// No description provided for @foodTagEgg.
+  ///
+  /// In en, this message translates to:
+  /// **'egg'**
+  String get foodTagEgg;
+
+  /// No description provided for @foodTagFish.
+  ///
+  /// In en, this message translates to:
+  /// **'fish'**
+  String get foodTagFish;
+
+  /// No description provided for @foodTagCrustacean.
+  ///
+  /// In en, this message translates to:
+  /// **'crustaceans'**
+  String get foodTagCrustacean;
+
+  /// No description provided for @foodTagMollusc.
+  ///
+  /// In en, this message translates to:
+  /// **'molluscs'**
+  String get foodTagMollusc;
+
+  /// No description provided for @foodTagPeanut.
+  ///
+  /// In en, this message translates to:
+  /// **'peanut'**
+  String get foodTagPeanut;
+
+  /// No description provided for @foodTagTreenut.
+  ///
+  /// In en, this message translates to:
+  /// **'tree nuts'**
+  String get foodTagTreenut;
+
+  /// No description provided for @foodTagSoy.
+  ///
+  /// In en, this message translates to:
+  /// **'soy'**
+  String get foodTagSoy;
+
+  /// No description provided for @foodTagSesame.
+  ///
+  /// In en, this message translates to:
+  /// **'sesame'**
+  String get foodTagSesame;
+
+  /// No description provided for @foodTagMustard.
+  ///
+  /// In en, this message translates to:
+  /// **'mustard'**
+  String get foodTagMustard;
+
+  /// No description provided for @foodTagCelery.
+  ///
+  /// In en, this message translates to:
+  /// **'celery'**
+  String get foodTagCelery;
+
+  /// No description provided for @foodTagLupin.
+  ///
+  /// In en, this message translates to:
+  /// **'lupin'**
+  String get foodTagLupin;
+
+  /// No description provided for @foodTagSulphite.
+  ///
+  /// In en, this message translates to:
+  /// **'sulphites'**
+  String get foodTagSulphite;
+
+  /// No description provided for @foodTagLactose.
+  ///
+  /// In en, this message translates to:
+  /// **'lactose'**
+  String get foodTagLactose;
+
+  /// No description provided for @foodTagAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'alcohol'**
+  String get foodTagAlcohol;
+
+  /// No description provided for @foodTagCaffeine.
+  ///
+  /// In en, this message translates to:
+  /// **'caffeine'**
+  String get foodTagCaffeine;
+
+  /// No description provided for @foodTagPork.
+  ///
+  /// In en, this message translates to:
+  /// **'pork'**
+  String get foodTagPork;
+
+  /// No description provided for @foodTagBeef.
+  ///
+  /// In en, this message translates to:
+  /// **'beef'**
+  String get foodTagBeef;
+
+  /// No description provided for @foodTagGelatine.
+  ///
+  /// In en, this message translates to:
+  /// **'gelatine'**
+  String get foodTagGelatine;
+
+  /// No description provided for @needsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your needs'**
+  String get needsTitle;
+
+  /// No description provided for @needsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies, pain, health, pregnancy, mind'**
+  String get needsHint;
+
+  /// No description provided for @needsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what applies to you. The app changes what it suggests, and nothing is ever locked or hidden.'**
+  String get needsIntro;
+
+  /// No description provided for @needsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your body, health and mind answers stay on this phone only. Food choices are also saved in backups and sync, so your allergies come with you.'**
+  String get needsPrivacy;
+
+  /// No description provided for @needsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search, for example knee or milk'**
+  String get needsSearch;
+
+  /// No description provided for @needsNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here matches “{query}”. Try a simpler word.'**
+  String needsNoMatch(String query);
+
+  /// No description provided for @needsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 on} other{{count} on}}'**
+  String needsOn(int count);
+
+  /// No description provided for @needsGroupFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get needsGroupFood;
+
+  /// No description provided for @needsGroupFoodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies, sensitivities, how you eat'**
+  String get needsGroupFoodHint;
+
+  /// No description provided for @needsGroupJoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain and joints'**
+  String get needsGroupJoints;
+
+  /// No description provided for @needsGroupHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health conditions'**
+  String get needsGroupHealth;
+
+  /// No description provided for @needsGroupMoving.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving, seeing, balance'**
+  String get needsGroupMoving;
+
+  /// No description provided for @needsGroupCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Periods, pregnancy, pelvic health'**
+  String get needsGroupCycle;
+
+  /// No description provided for @needsGroupMind.
+  ///
+  /// In en, this message translates to:
+  /// **'Mind'**
+  String get needsGroupMind;
+
+  /// No description provided for @needsFoodAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies'**
+  String get needsFoodAllergies;
+
+  /// No description provided for @needsFoodSensitive.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitivities'**
+  String get needsFoodSensitive;
+
+  /// No description provided for @needsFoodDiet.
+  ///
+  /// In en, this message translates to:
+  /// **'How I eat'**
+  String get needsFoodDiet;
+
+  /// No description provided for @needsFoodCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels come from a general food list, not your packet. Always read the packet.'**
+  String get needsFoodCheck;
+
+  /// No description provided for @needsNotAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'General information, not medical advice. Your own care team knows more about you.'**
+  String get needsNotAdvice;
+
+  /// No description provided for @needsEnglishOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This part is in English for now, so nothing about your health gets lost in translation.'**
+  String get needsEnglishOnly;
+
+  /// No description provided for @needsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all my answers'**
+  String get needsClear;
+
+  /// No description provided for @needsClearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes them from this phone. Food choices in older backups stay in those backups.'**
+  String get needsClearHint;
+
+  /// No description provided for @needsClearAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all your answers?'**
+  String get needsClearAsk;
+
+  /// No description provided for @needsCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers cleared'**
+  String get needsCleared;
+
+  /// No description provided for @needsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips and when to stop'**
+  String get needsMore;
+
+  /// No description provided for @needsMoreOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips and when to stop: {need}'**
+  String needsMoreOf(String need);
+
+  /// No description provided for @needChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'What changes'**
+  String get needChanges;
+
+  /// No description provided for @needLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out of suggestions'**
+  String get needLeftOut;
+
+  /// No description provided for @needFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged, still suggested'**
+  String get needFlagged;
+
+  /// No description provided for @needPutFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested first'**
+  String get needPutFirst;
+
+  /// No description provided for @needMarksFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks foods with {tags}.'**
+  String needMarksFood(String tags);
+
+  /// No description provided for @needMarksDiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks foods that do not fit.'**
+  String get needMarksDiet;
+
+  /// No description provided for @needAskFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to your care team before you train with this.'**
+  String get needAskFirst;
+
+  /// No description provided for @needTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get needTips;
+
+  /// No description provided for @needSwaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy swaps'**
+  String get needSwaps;
+
+  /// No description provided for @needSwapsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Foods that clash with your other choices are left out.'**
+  String get needSwapsHint;
+
+  /// No description provided for @needSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String needSource(String source);
+
+  /// No description provided for @needStop.
+  ///
+  /// In en, this message translates to:
+  /// **'When to stop'**
+  String get needStop;
+
+  /// No description provided for @needStopNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Call emergency services now'**
+  String get needStopNow;
+
+  /// No description provided for @needStopToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Get medical help today'**
+  String get needStopToday;
+
+  /// No description provided for @needStopSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a check-up soon'**
+  String get needStopSoon;
+
+  /// No description provided for @moveLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out of suggestions'**
+  String get moveLeftOut;
+
+  /// No description provided for @moveCareful.
+  ///
+  /// In en, this message translates to:
+  /// **'Go carefully'**
+  String get moveCareful;
+
+  /// No description provided for @movePutFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'A good fit'**
+  String get movePutFirst;
+
+  /// No description provided for @moveBecause.
+  ///
+  /// In en, this message translates to:
+  /// **'You picked {needs}: {traits}.'**
+  String moveBecause(String needs, String traits);
+
+  /// No description provided for @moveStillYours.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still add it. Your choice comes first.'**
+  String get moveStillYours;
+
+  /// No description provided for @moveNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'You made this one, so it is not checked against your needs.'**
+  String get moveNotChecked;
+
+  /// No description provided for @picksPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'No workout is planned for you'**
+  String get picksPaused;
+
+  /// No description provided for @picksPausedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'With ME/CFS or long COVID crashes, a plan should come from your specialist team. You can still pick anything yourself.'**
+  String get picksPausedHint;
+
+  /// No description provided for @picksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing fits for {muscles}'**
+  String picksEmpty(String muscles);
+
+  /// No description provided for @picksEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your needs leave these out of suggestions. Every exercise is still in the list, so you can add one yourself.'**
+  String get picksEmptyHint;
+
+  /// No description provided for @foodContains.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains {tags}'**
+  String foodContains(String tags);
+
+  /// No description provided for @foodMayContain.
+  ///
+  /// In en, this message translates to:
+  /// **'May contain {tags}. Check the packet'**
+  String foodMayContain(String tags);
+
+  /// No description provided for @foodNotFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not fit: {needs}'**
+  String foodNotFor(String needs);
+
+  /// No description provided for @foodCheckFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Check: {needs}'**
+  String foodCheckFor(String needs);
+
+  /// No description provided for @foodNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked. Read the packet'**
+  String get foodNotChecked;
+
+  /// No description provided for @foodNotCheckedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This food has no allergy information in the app.'**
+  String get foodNotCheckedHint;
+
+  /// No description provided for @goalCutNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes a cut of {energy} a day towards your goal weight.'**
+  String goalCutNote(String energy);
+
+  /// No description provided for @goalNoCutAge.
+  ///
+  /// In en, this message translates to:
+  /// **'These numbers were worked out for adults, so they only aim to keep you steady. A doctor or dietitian can give you better ones.'**
+  String get goalNoCutAge;
+
+  /// No description provided for @goalNoCutOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Losing weight can also cost muscle after 65, so no calorie cut is planned. You can type your own number.'**
+  String get goalNoCutOlder;
+
+  /// No description provided for @goalNoCutLowWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weight is low for your height, so no calorie cut is planned.'**
+  String get goalNoCutLowWeight;
+
+  /// No description provided for @goalNoCutLowGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'That goal weight is below the usual healthy range for your height, so no calorie cut is planned.'**
+  String get goalNoCutLowGoal;
+
+  /// No description provided for @goalNoCutNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'No calorie cut is planned because of what you picked in Your needs. You can type your own number.'**
+  String get goalNoCutNeed;
+
+  /// No description provided for @goalGeneralProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a general adult protein amount. Use the number your care team gave you.'**
+  String get goalGeneralProtein;
+
+  /// No description provided for @goalGeneralWater.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a general drinking amount. If your care team gave you a fluid limit, use that.'**
+  String get goalGeneralWater;
+
+  /// No description provided for @goalReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved target is below what keeps your weight steady.'**
+  String get goalReview;
+
+  /// No description provided for @goalReviewUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use steady numbers'**
+  String get goalReviewUse;
+
+  /// No description provided for @fastingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting is off'**
+  String get fastingOff;
+
+  /// No description provided for @fastingOffNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Going without food is not a good fit with what you picked in Your needs.'**
+  String get fastingOffNeed;
+
+  /// No description provided for @fastingOffAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting plans here are made for adults.'**
+  String get fastingOffAge;
+
+  /// No description provided for @fastingOffLowWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weight is low for your height, so no fast is offered.'**
+  String get fastingOffLowWeight;
+
+  /// No description provided for @bmiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A rough measure made for groups of people. It is not a verdict on you.'**
+  String get bmiNote;
+
+  /// No description provided for @bmiNoteTeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult ranges do not fit people under 18, so no range is shown.'**
+  String get bmiNoteTeen;
+
+  /// No description provided for @easierToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Easier today'**
+  String get easierToday;
+
+  /// No description provided for @easierTodayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Half the sets and a little less weight, for this workout only. Rough day, sore, tired or short on time: it all counts.'**
+  String get easierTodayHint;
+
+  /// No description provided for @easierRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the rest easier'**
+  String get easierRest;
+
+  /// No description provided for @easierRestDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest is lighter now'**
+  String get easierRestDone;
+
+  /// No description provided for @showStreaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Show streaks'**
+  String get showStreaks;
+
+  /// No description provided for @showStreaksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Days in a row, on Home, widgets, the watch and share cards'**
+  String get showStreaksHint;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get supportTitle;
+
+  /// No description provided for @supportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If things feel heavy'**
+  String get supportHint;
+
+  /// No description provided for @supportNowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In danger, or might hurt yourself?'**
+  String get supportNowTitle;
+
+  /// No description provided for @supportNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Call your local emergency number now, or go to the nearest emergency department.'**
+  String get supportNow;
+
+  /// No description provided for @supportTalkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Need to talk?'**
+  String get supportTalkTitle;
+
+  /// No description provided for @supportTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Free helplines, by country: findahelpline.com'**
+  String get supportTalk;
+
+  /// No description provided for @supportOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open findahelpline.com'**
+  String get supportOpen;
+
+  /// No description provided for @supportTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell someone you trust how you are doing. A doctor is a good first step too. You do not need the right words.'**
+  String get supportTrust;
+
+  /// No description provided for @supportAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you can change here'**
+  String get supportAppTitle;
+
+  /// No description provided for @supportApp.
+  ///
+  /// In en, this message translates to:
+  /// **'A missed day changes nothing. You can turn off streaks, make any workout easier, or not log at all.'**
+  String get supportApp;
+
+  /// No description provided for @a11yBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get a11yBack;
+
+  /// No description provided for @a11yRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String a11yRemove(String name);
+
+  /// No description provided for @a11yMusclePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscles'**
+  String get a11yMusclePicker;
+
+  /// No description provided for @a11yPrevExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous exercise'**
+  String get a11yPrevExercise;
+
+  /// No description provided for @a11yNextExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Next exercise'**
+  String get a11yNextExercise;
+
+  /// No description provided for @a11yIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase {name}'**
+  String a11yIncrease(String name);
+
+  /// No description provided for @a11yDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease {name}'**
+  String a11yDecrease(String name);
+
+  /// No description provided for @a11yRestStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest started, {time}'**
+  String a11yRestStarted(String time);
+
+  /// No description provided for @a11yRestOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest is over'**
+  String get a11yRestOver;
+
+  /// No description provided for @a11yChartRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: from {first} to {last}. Lowest {low}, highest {high}.'**
+  String a11yChartRange(String name, String first, String last, String low, String high);
+
+  /// No description provided for @a11yActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 active day} other{{count} active days}} in {weeks} weeks'**
+  String a11yActivity(int count, int weeks);
+
+  /// No description provided for @recoveryList.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscle by muscle'**
+  String get recoveryList;
+
+  /// No description provided for @activeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Active days'**
+  String get activeDays;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

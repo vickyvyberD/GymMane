@@ -12,6 +12,8 @@ import 'package:sync/detailed_muscles.dart';
 import '../widgets/glass.dart';
 import '../catalog/detailed_muscles.dart';
 import '../catalog/exercise_catalog.dart';
+import '../catalog/exercise_traits.dart';
+import '../catalog/needs.dart';
 import '../catalog/program_templates.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
@@ -38,6 +40,8 @@ import '../services/health_steps.dart';
 import '../services/local_store.dart';
 import '../services/media_store.dart';
 import '../services/merged_ids.dart';
+import '../services/need_notes.dart';
+import '../services/needs_rules.dart';
 import '../services/notif_sound.dart';
 import '../services/progress_reminder.dart';
 import '../services/plan_share.dart';
@@ -58,6 +62,7 @@ part 'health_state.dart';
 part 'library_state.dart';
 part 'measures_state.dart';
 part 'moments_state.dart';
+part 'needs_state.dart';
 part 'notes_state.dart';
 part 'nutrition_state.dart';
 part 'places_state.dart';
@@ -72,7 +77,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with ToolsState, NeedsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
   FitState() {
     setLoad = loadOf;
   }
@@ -127,6 +132,7 @@ class FitState extends FitCore
     final data = withMergedExercises(Store.instance.load());
     _detailedMuscles.load(data[detailedMusclesKey]);
     _loading = true;
+    _loadNeeds(data);
     if (data['language'] == null) _adoptDeviceLanguage();
     if (data.isNotEmpty) {
       profile = Profile.fromJson((data['profile'] as Map?)?.cast<String, dynamic>() ?? {});
@@ -330,6 +336,7 @@ class FitState extends FitCore
     festiveOn = data['festiveOff'] != true;
     librePodsHrm = data['librePodsHrm'] == true;
     streakByGoal = data['streakGoal'] == true;
+    showStreaks = data['showStreaks'] as bool? ?? showStreaks;
     final auto = data['autoProgress'] as String? ?? 'off';
     autoProgress = SettingsState.autoProgressModes.contains(auto) ? auto : 'off';
     Beeper.instance.chimeOn = toastSound;
@@ -662,6 +669,8 @@ class FitState extends FitCore
         if (!festiveOn) 'festiveOff': true,
         if (librePodsHrm) 'librePodsHrm': true,
         if (streakByGoal) 'streakGoal': true,
+        'showStreaks': showStreaks,
+        NeedsState.foodNeedsKey: ?_foodNeedsJson,
         if (autoProgress != 'off') 'autoProgress': autoProgress,
         'heatLabels': heatmapLabels,
         if (hideShots) 'hideShots': true,
@@ -859,6 +868,9 @@ class FitState extends FitCore
     RestAlarm.instance.cancel();
     ProgressReminder.instance.cancel();
     session = null;
+    _forgetNeeds();
+    showStreaks = true;
+    _easierOn = null;
     _runningSince = null;
     _elapsedBefore = 0;
     sessionPaused = false;
@@ -1032,8 +1044,10 @@ class FitState extends FitCore
       Map<String, String>? restoredShots,
       Map<String, String>? restoredMoments,
       Map<String, String>? restoredFoods,
-      Map<String, String>? restoredPasses}) {
+      Map<String, String>? restoredPasses,
+      bool replaceFoodNeeds = false}) {
     final before = jsonDecode(jsonEncode(Store.finite(toJson()))) as Map<String, dynamic>;
+    final foodBefore = {..._foodNeeds}, keptBefore = _foodNeedsKept;
     try {
       applyBackup(backup,
           restoredMedia: restoredMedia,
@@ -1041,11 +1055,16 @@ class FitState extends FitCore
           restoredShots: restoredShots,
           restoredMoments: restoredMoments,
           restoredFoods: restoredFoods,
-          restoredPasses: restoredPasses);
+          restoredPasses: restoredPasses,
+          replaceFoodNeeds: replaceFoodNeeds);
       return true;
     } catch (e) {
       debugPrint('applyBackup failed: $e');
-      applyBackup(before);
+      _foodNeedsKept = keptBefore;
+      _foodNeeds
+        ..clear()
+        ..addAll(foodBefore);
+      applyBackup(before, replaceFoodNeeds: true);
       return false;
     }
   }
@@ -1056,7 +1075,8 @@ class FitState extends FitCore
       Map<String, String>? restoredShots,
       Map<String, String>? restoredMoments,
       Map<String, String>? restoredFoods,
-      Map<String, String>? restoredPasses}) {
+      Map<String, String>? restoredPasses,
+      bool replaceFoodNeeds = false}) {
     final map = withMergedExercises(backup);
     _detailedMuscles.load(map[detailedMusclesKey]);
     if (restoredMedia != null) restoredMedia = withMergedExercises(restoredMedia).cast<String, String>();
@@ -1074,6 +1094,7 @@ class FitState extends FitCore
     heatTone = map['heatTone'] as String? ?? heatTone;
     if (map['exPins'] case final List pins) exPins = [...pins.whereType<String>()];
     _loadToggles(map);
+    _takeFoodNeeds(map, replace: replaceFoodNeeds);
     onboarded = map['onboarded'] as bool? ?? onboarded;
     favorites
       ..clear()
@@ -1212,7 +1233,7 @@ class FitState extends FitCore
       for (final entry in day.entries) {
         final found = matchExerciseByName(entry.name);
         if (found == null) continue;
-        final ex = fitsHere(found) ? found : (alternativesHere(found, 1).firstOrNull ?? found);
+        final ex = fitsHere(found) || picksPaused ? found : (alternativesHere(found, 1).firstOrNull ?? found);
         if (!seen.add(ex.id)) continue;
         resolved.add((ex, entry));
       }

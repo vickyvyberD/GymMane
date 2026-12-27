@@ -211,8 +211,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(children: [
-          RoundBtn(icon: Ic.chevronLeft, onTap: fit.closeRoutineEdit),
-          const SizedBox(width: 12),
+          RoundBtn(icon: Ic.chevronLeft, label: t.a11yBack, onTap: fit.closeRoutineEdit),
           Expanded(
             child: TextField(
               controller: _name,
@@ -726,6 +725,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerStart,
                 child: StepperControl(
+                  label: exerciseName(ex),
                   value: t.setCount(fit.routineSets(routine, slot)),
                   minWidth: 62,
                   btnSize: 24,
@@ -1236,6 +1236,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
         ),
         const SizedBox(width: 10),
         StepperControl(
+          label: t.restInRoutine,
           value: label(seconds),
           minWidth: 48,
           btnSize: 30,
@@ -1297,10 +1298,13 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
   ) {
     final p = plan[i];
     final auto = t.autoValue;
-    Widget cell(String value, VoidCallback dec, VoidCallback inc, VoidCallback onEdit, {VoidCallback? onLongPress}) => Expanded(
+    Widget cell(String name, String value, VoidCallback dec, VoidCallback inc, VoidCallback onEdit,
+            {VoidCallback? onLongPress}) =>
+        Expanded(
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: StepperControl(
+              label: '${sentenceCase(name)}, ${sentenceCase(t.set)} $number',
               value: value,
               minWidth: 44,
               btnSize: 26,
@@ -1333,6 +1337,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     }
 
     final weight = cell(
+      t.weightLabel,
       p.weightKg == null ? auto : fit.weightValueFor(exId, p.weightKg!),
       () {
         final shown = p.weightKg == null ? 0.0 : fit.toShownFor(exId, p.weightKg!) - fit.weightStepFor(exId);
@@ -1360,6 +1365,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     }
 
     final reps = cell(
+      t.repsCol,
       p.reps == null ? auto : p.repsLabel!,
       () => shiftReps(-1),
       () => shiftReps(1),
@@ -1401,6 +1407,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
     final cardio = mode == 'cardio';
     final step = cardio ? 60 : 15;
     final time = cell(
+      t.timeCol,
       p.sec == null ? auto : durationLabel(p.sec!),
       () => edit(i, p.copyWith(sec: ((p.sec ?? (cardio ? 1200 : 30)) - step).clamp(step, 24 * 3600))),
       () => edit(i, p.copyWith(sec: ((p.sec ?? (cardio ? 1200 : 30)) + step).clamp(step, 24 * 3600))),
@@ -1412,6 +1419,7 @@ class _RoutineEditScreenState extends State<RoutineEditScreen> {
               format: (v) => clockLabel(v.round())),
     );
     final distance = cell(
+      t.distanceTitle(fit.distanceUnitFor(exId)),
       p.km == null ? auto : fit.distanceValueFor(exId, p.km!),
       () => edit(i, p.copyWith(km: fit.fromDisplayKmFor(exId, (fit.toDisplayKmFor(exId, p.km ?? 0) - 0.5).clamp(0, 1000)))),
       () => edit(i, p.copyWith(km: fit.fromDisplayKmFor(exId, fit.toDisplayKmFor(exId, p.km ?? 0) + 0.5))),

@@ -94,6 +94,7 @@ void showAutoBackupSheet(BuildContext context) {
                         style: AppTheme.f(14, weight: FontWeight.w600, color: gc.text)),
                   ),
                   StepperControl(
+                    label: t.autoBackupKeep,
                     value: '${b.keep}',
                     onDec: () {
                       if (i > 0) b.setKeep(AutoBackup.keepOptions[i - 1]);

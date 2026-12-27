@@ -26,15 +26,18 @@ class _HeroCard extends StatelessWidget {
         );
     Widget macro(IconData icon, String label, double value, int goal, Color color) => Expanded(
           child: Column(children: [
-            Ltr(child: Row(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                RollingText('${value.round()}', style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
-                Text('/$goal\u00A0g', style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
-              ],
-            )),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Ltr(child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  RollingText('${value.round()}', style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+                  Text('/$goal\u00A0g', style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+                ],
+              )),
+            ),
             const SizedBox(height: 7),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -661,7 +664,7 @@ class _Tile extends StatelessWidget {
   }
 }
 
-Widget _roundIcon(IconData icon, Color color, VoidCallback onTap, {String? label}) => RoundAction(
+Widget _roundIcon(IconData icon, Color color, VoidCallback onTap, {required String label}) => RoundAction(
       label: label,
       size: 34,
       onTap: onTap,
@@ -1718,7 +1721,8 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
       );
     }
 
-    Widget part(String value, VoidCallback dec, VoidCallback inc) => StepperControl(
+    Widget part(String name, String value, VoidCallback dec, VoidCallback inc) => StepperControl(
+          label: name,
           value: value,
           minWidth: 40,
           btnSize: 34,
@@ -1874,7 +1878,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Text(t.suppEveryLead, style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary)),
                 const SizedBox(width: 10),
-                part('$_every', () => setState(() => _every = math.max(2, _every - 1)),
+                part(t.suppEveryLead, '$_every', () => setState(() => _every = math.max(2, _every - 1)),
                     () => setState(() => _every = math.min(60, _every + 1))),
                 const SizedBox(width: 10),
                 Text(t.suppEveryTail(_every), style: AppTheme.f(15, weight: FontWeight.w700, color: gc.textSecondary)),
@@ -1904,13 +1908,13 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
             : Padding(
                 padding: const EdgeInsets.only(top: 14),
                 child: Directionality(textDirection: TextDirection.ltr, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  part((at ~/ 60).toString().padLeft(2, '0'), () => setState(() => _at = (at - 60 + 1440) % 1440),
+                  part(MaterialLocalizations.of(context).timePickerHourLabel, (at ~/ 60).toString().padLeft(2, '0'), () => setState(() => _at = (at - 60 + 1440) % 1440),
                       () => setState(() => _at = (at + 60) % 1440)),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 6),
                     child: Text(':', style: AppTheme.f(24, weight: FontWeight.w700, color: gc.textTertiary)),
                   ),
-                  part((at % 60).toString().padLeft(2, '0'), () => setState(() => _at = (at - 5 + 1440) % 1440),
+                  part(MaterialLocalizations.of(context).timePickerMinuteLabel, (at % 60).toString().padLeft(2, '0'), () => setState(() => _at = (at - 5 + 1440) % 1440),
                       () => setState(() => _at = (at + 5) % 1440)),
                 ])),
               ),

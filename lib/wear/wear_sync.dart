@@ -29,6 +29,7 @@ const Set<String> _watchOwn = {
 
 const Set<String> _phoneOnly = {
   detailedMusclesKey,
+  'foodNeeds',
   'notes',
   'exNotes',
   'shots',

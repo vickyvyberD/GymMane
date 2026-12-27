@@ -9,7 +9,7 @@ import '../widgets/ui_kit.dart';
 import 'settings_screen.dart';
 
 class HelpTopic {
-  const HelpTopic(this.id, this.question, this.answer, {this.section, this.row, this.go});
+  const HelpTopic(this.id, this.question, this.answer, {this.section, this.row, this.go, this.also = ''});
 
   final String id;
   final String question;
@@ -17,13 +17,14 @@ class HelpTopic {
   final String? section;
   final String? row;
   final void Function()? go;
+  final String also;
 
   bool get leads => section != null || go != null;
 
   bool matches(String query) {
     final words = helpPlain(query).split(RegExp(r'\s+')).where((w) => w.length > 1).toList();
     if (words.isEmpty) return false;
-    final hay = helpPlain('$question $answer');
+    final hay = helpPlain('$question $answer $also');
     return words.every(hay.contains);
   }
 }
@@ -44,6 +45,11 @@ const kHelpCommon = ['superset', 'range', 'dayOff', 'lb', 'rest', 'import', 'pho
 List<HelpTopic> helpTopics() {
   String s(String id) => SettingsScreen.sectionTitleOf(id);
   return [
+    HelpTopic('needs', t.needsTitle, '${t.needsIntro} ${t.needsPrivacy}',
+        section: 'needs', also: 'health allergy allergies pain disability condition private privacy'),
+    HelpTopic('support', t.supportNowTitle, '${t.supportNow}\n\n${t.supportTalk}',
+        go: () => SettingsScreen.open('needs-support'),
+        also: 'suicide suicidal self harm crisis depressed depression helpline hotline support sos'),
     HelpTopic('superset', t.helpSupersetQ, t.helpSupersetA, go: fit.goRoutines),
     HelpTopic('range', t.helpRangeQ, t.helpRangeA, go: fit.goRoutines),
     HelpTopic('dayOff', t.helpDayOffQ, t.helpDayOffA, go: fit.goHome),

@@ -24,7 +24,7 @@ void main() {
   });
 
   testWidgets('el contador con signos mas y menos no se invierte en árabe', (tester) async {
-    await rtl(tester, StepperControl(value: '60', onDec: () {}, onInc: () {}));
+    await rtl(tester, StepperControl(label: 'Weight', value: '60', onDec: () {}, onInc: () {}));
     expect(x(tester, '–'), lessThan(x(tester, '6')));
     expect(x(tester, '6'), lessThan(x(tester, '0')));
     expect(x(tester, '0'), lessThan(x(tester, '+')));

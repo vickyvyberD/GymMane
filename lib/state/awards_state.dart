@@ -58,7 +58,7 @@ int? winterSeasonOf(DateTime d) => d.month == 12 && d.day >= 20
         ? d.year - 1
         : null;
 
-mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
+mixin AwardsState on FitCore, NeedsState, StatsState, SettingsState, NutritionState {
   final Map<String, DateTime> awards = {};
   final List<AwardId> pendingAwards = [];
   final Set<String> awardsSeen = {};
@@ -259,7 +259,7 @@ mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
     for (final id in AwardId.values) {
       if (hasAward(id) || awardValue(id) < awardGoal(id)) continue;
       awards[id.name] = DateTime.now();
-      if (!gamification) {
+      if (!gamification || _quietAward(id)) {
         awardsSeen.add(id.name);
       } else if (!silent) {
         pendingAwards.add(id);
@@ -275,7 +275,37 @@ mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
 
   void backFromAwards() => popRoute(fallback: 'settings');
 
-  AwardId? get nextCelebration => !gamification || pendingAwards.isEmpty ? null : pendingAwards.first;
+  AwardId? get nextCelebration =>
+      gamification ? pendingAwards.where((a) => !_skippedAward(a)).firstOrNull : null;
+
+  bool _quietAward(AwardId id) => switch (id) {
+        AwardId.streak3 ||
+        AwardId.streak7 ||
+        AwardId.streak30 ||
+        AwardId.streak100 ||
+        AwardId.streak365 =>
+          !showStreaks,
+        _ => false,
+      };
+
+  bool _skippedAward(AwardId id) =>
+      needs.contains('eating') &&
+      const {AwardId.food1, AwardId.food7, AwardId.food30, AwardId.food100}.contains(id);
+
+  @override
+  void setShowStreaks(bool v) {
+    super.setShowStreaks(v);
+    _hushAwards();
+  }
+
+  void _hushAwards() {
+    final quiet = pendingAwards.where(_quietAward).toList();
+    if (quiet.isEmpty) return;
+    awardsSeen.addAll(quiet.map((a) => a.name));
+    pendingAwards.removeWhere(_quietAward);
+    _persist();
+    notifyListeners();
+  }
 
   void toggleGamification() {
     gamification = !gamification;
@@ -288,8 +318,10 @@ mixin AwardsState on FitCore, StatsState, SettingsState, NutritionState {
   }
 
   void celebrationShown() {
-    if (pendingAwards.isEmpty) return;
-    awardsSeen.add(pendingAwards.removeAt(0).name);
+    final shown = nextCelebration;
+    if (shown == null) return;
+    pendingAwards.remove(shown);
+    awardsSeen.add(shown.name);
     _persist();
     notifyListeners();
   }

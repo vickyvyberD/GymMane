@@ -28,6 +28,7 @@ import '../widgets/progression_sheet.dart';
 import '../widgets/stopwatch_card.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/timer_panel.dart';
+import '../widgets/need_note.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/weight_stack_sheet.dart';
 import 'exercises_screen.dart' show showCreateExerciseSheet;
@@ -80,53 +81,50 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     final bar = Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          RoundBtn(icon: Ic.chevronLeft, onTap: fit.closeExerciseDetail),
-          Row(children: [
+          RoundBtn(icon: Ic.chevronLeft, label: t.a11yBack, onTap: fit.closeExerciseDetail),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Wrap(alignment: WrapAlignment.end, children: [
             if (custom) ...[
               RoundAction(
                 label: t.delete,
                 onTap: () => _confirmDelete(context, ex),
                 child: Icon(PhosphorIconsRegular.trash, size: 16, color: gc.textSecondary),
               ),
-              const SizedBox(width: 10),
-              Semantics(
-                button: true,
+              RoundAction(
                 label: t.editExercise,
-                child: RoundAction(
-                  onTap: () => showCreateExerciseSheet(context, editing: ex),
-                  child: Icon(PhosphorIconsRegular.pencilSimple, size: 16, color: gc.textSecondary),
-                ),
+                onTap: () => showCreateExerciseSheet(context, editing: ex),
+                child: Icon(PhosphorIconsRegular.pencilSimple, size: 16, color: gc.textSecondary),
               ),
-              const SizedBox(width: 10),
               if (history.isNotEmpty) ...[
                 RoundAction(
                   label: t.mergeExercise,
                   onTap: () => _merge(context, ex),
                   child: Icon(PhosphorIconsRegular.gitMerge, size: 16, color: gc.textSecondary),
                 ),
-                const SizedBox(width: 10),
-              ],
+                ],
             ],
             RoundAction(
               label: t.duplicateExercise,
               onTap: () => showCreateExerciseSheet(context, copyOf: ex),
               child: Icon(PhosphorIconsRegular.copy, size: 16, color: gc.textSecondary),
             ),
-            const SizedBox(width: 10),
             RoundAction(
               label: archived ? t.restoreExercise : t.archiveExercise,
               onTap: () => _toggleArchived(context, ex),
               child: Icon(archived ? PhosphorIconsFill.archive : PhosphorIconsRegular.archive,
                   size: 16, color: archived ? gc.accent : gc.textSecondary),
             ),
-            const SizedBox(width: 10),
             RoundAction(
+              label: t.favouritesOnly,
+              selected: fav,
               onTap: () => fit.toggleFavorite(ex.id),
               child: _star(gc, fav),
             ),
-          ]),
+            ]),
+          ),
         ],
       ),
     );
@@ -134,23 +132,27 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Stack(
         children: [
-          GestureDetector(
-            onTap: () => showExercisePreview(context, ex),
-            child: SizedBox(
-              width: double.infinity,
-              child: ExerciseMedia(
-                  ex: ex, height: 220, radius: 22, live: true, bordered: false),
+          Semantics(
+            container: true,
+            button: true,
+            label: '${sentenceCase(t.howTo)}: ${exerciseName(ex)}',
+            child: GestureDetector(
+              onTap: () => showExercisePreview(context, ex),
+              child: SizedBox(
+                width: double.infinity,
+                child: ExerciseMedia(
+                    ex: ex, height: 220, radius: 22, live: true, bordered: false),
+              ),
             ),
           ),
           Positioned(
-            bottom: 10,
-            right: 10,
+            bottom: 4,
+            right: 4,
             child: Row(
               children: [
                 if (hasMedia) ...[
                   _mediaBtn(gc, PhosphorIconsRegular.arrowCounterClockwise, t.useDefaultArt,
                       () => fit.clearExerciseMedia(ex.id)),
-                  const SizedBox(width: 8),
                 ],
                 _mediaBtn(
                   gc,
@@ -180,17 +182,29 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         Text(t.alsoCalled(ex.aliases.join(', ')),
             style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.35)),
       ],
+      MoveNoteCard(exerciseId: ex.id, margin: const EdgeInsets.only(top: 14)),
       const SizedBox(height: 18),
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+      () {
+        final facts = [
           _meta(gc, t.primaryLabel, muscleLabel(ex.primary)),
-          const SizedBox(width: 20),
           _meta(gc, t.secondaryLabel, secondary, onTap: () => _editSecondary(context, ex.id)),
-          const SizedBox(width: 20),
           _meta(gc, t.equipmentLabel, t.equipment(ex.equipment)),
-        ],
-      ),
+        ];
+        if (bigText(context)) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, f) in facts.indexed) ...[if (i > 0) const SizedBox(height: 14), f],
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (i, f) in facts.indexed) ...[if (i > 0) const SizedBox(width: 20), Flexible(child: f)],
+          ],
+        );
+      }(),
       if (fit.countsForMuscles(ex.id)) ...[
         const SizedBox(height: 16),
         DetailedTargetField(
@@ -275,7 +289,8 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => showExerciseHistorySheet(context, ex.id),
-                  child: TrendChart(values: [for (final v in oneRm) fit.toShownFor(ex.id, v)], height: 84, scale: fmt),
+                  child: TrendChart(
+                      name: exerciseName(ex), values: [for (final v in oneRm) fit.toShownFor(ex.id, v)], height: 84, scale: fmt),
                 ),
               ],
               if (pr.kind == PrKind.reps && bestReps.length > 2) ...[
@@ -283,7 +298,8 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => showExerciseHistorySheet(context, ex.id),
-                  child: TrendChart(values: bestReps, height: 84, scale: (v) => '${v.round()}'),
+                  child: TrendChart(
+                      name: exerciseName(ex), values: bestReps, height: 84, scale: (v) => '${v.round()}'),
                 ),
               ],
             ],
@@ -553,7 +569,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                   _rowIcon(gc, PhosphorIconsRegular.slidersHorizontal, true),
                   Expanded(
                     child: Text(t.exerciseSettings,
-                        maxLines: 1,
+                        maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
                   ),
@@ -645,7 +661,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               onToggle();
             },
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 44),
+              constraints: const BoxConstraints(minHeight: kTapSize),
               child: Row(children: [
                 Expanded(child: _section(gc, label)),
                 ?trailing,
@@ -1064,19 +1080,24 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         ]),
         const SizedBox(height: 5),
         Text(value,
-            maxLines: 1,
+            maxLines: bigText(context) ? 6 : 1,
             overflow: TextOverflow.ellipsis,
             style: AppTheme.f(14.5, weight: FontWeight.w600, color: gc.text)),
       ],
     );
-    return Flexible(
-      child: onTap == null
-          ? column
-          : Semantics(
-              button: true,
-              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: column),
+    return onTap == null
+        ? column
+        : Semantics(
+            button: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minWidth: kTapSize, minHeight: kTapSize),
+                child: column,
+              ),
             ),
-    );
+          );
   }
 
   void _editSecondary(BuildContext context, String id) {
@@ -1330,6 +1351,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         ),
         const SizedBox(width: 12),
         StepperControl(
+          label: t.repHold,
           value: secs == 0 ? t.restOff : '$secs s',
           minWidth: 44,
           btnSize: 30,
@@ -1356,6 +1378,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         ),
         const SizedBox(width: 12),
         StepperControl(
+          label: t.holdProgress,
           value: step == 0 ? t.restOff : '+$step s',
           minWidth: 44,
           btnSize: 30,
@@ -1394,6 +1417,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           ),
           const SizedBox(width: 12),
           StepperControl(
+            label: t.restForExercise,
             value: seconds == 0 ? t.restOff : clockLabel(seconds),
             minWidth: 44,
             btnSize: 30,
@@ -1445,6 +1469,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           ),
           const SizedBox(width: 12),
           StepperControl(
+            label: t.bodyShareSetting,
             value: ltr('$pct %'),
             minWidth: 52,
             btnSize: 30,
@@ -1489,6 +1514,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           ),
           const SizedBox(width: 12),
           StepperControl(
+            label: t.barWeightExercise,
             value: ltr('${fmt(bar)} ${fit.units}'),
             minWidth: 56,
             btnSize: 30,
@@ -1633,6 +1659,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                   ToolRow(
                     label: reps ? t.goalTargetReps : t.targetWeight,
                     control: StepperControl(
+                      label: reps ? t.goalTargetReps : t.targetWeight,
                       value: shown(),
                       onDec: () => bump(-1),
                       onInc: () => bump(1),
@@ -1754,7 +1781,6 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       VoidCallback onTap) {
     return Semantics(
       button: true,
-      toggled: on,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -1821,7 +1847,6 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
   Widget _repsOnlyRow(GymColors gc, String id, bool on) {
     return Semantics(
       button: true,
-      toggled: on,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => fit.toggleRepsOnly(id),
@@ -1931,18 +1956,22 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
   Widget _mediaBtn(GymColors gc, IconData icon, String semantic, VoidCallback onTap) {
     return Semantics(
+      container: true,
       button: true,
       label: semantic,
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(9),
-          decoration: BoxDecoration(
-            color: gc.bg.withValues(alpha: 0.82),
-            shape: BoxShape.circle,
-            border: Border.all(color: gc.border),
+        child: TapBox(
+          child: Container(
+            padding: const EdgeInsets.all(9),
+            decoration: BoxDecoration(
+              color: gc.bg.withValues(alpha: 0.82),
+              shape: BoxShape.circle,
+              border: Border.all(color: gc.border),
+            ),
+            child: Icon(icon, size: 16, color: gc.text),
           ),
-          child: Icon(icon, size: 16, color: gc.text),
         ),
       ),
     );

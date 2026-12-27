@@ -14,6 +14,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app/desktop.dart';
+import '../catalog/needs.dart';
 import '../l10n/l10n.dart';
 import '../models/profile.dart';
 import '../services/route_import.dart';
@@ -69,8 +70,10 @@ import '../widgets/timer_panel.dart';
 import '../widgets/ui_kit.dart';
 import '../widgets/voice_sheet.dart';
 import '../widgets/widget_showcase.dart';
+import 'needs_screen.dart';
 import 'profile_screen.dart';
 import 'strava_sheet.dart';
+import 'support_screen.dart';
 
 import '../services/host.dart';
 import '../services/librepods_hrm.dart';
@@ -148,6 +151,9 @@ class SettingsScreen extends StatelessWidget {
   }
 
   List<Widget> _sectionBody(BuildContext context, GymColors gc, String id) {
+    if (id == 'needs') return const [NeedsHome()];
+    if (id == 'needs-support') return const [SupportPage()];
+    if (id.startsWith('needs-')) return [NeedsPage(page: id.substring(6))];
     switch (id) {
       case 'general':
         return [
@@ -337,6 +343,7 @@ class SettingsScreen extends StatelessWidget {
                     PhosphorIconsRegular.timer,
                     t.restTimer,
                     StepperControl(
+                      label: t.restTimer,
                       value: fit.restSeconds == 0 ? t.restOff : clockLabel(fit.restSeconds),
                       minWidth: 48,
                       btnSize: 28,
@@ -364,6 +371,7 @@ class SettingsScreen extends StatelessWidget {
                     PhosphorIconsRegular.timer,
                     t.miniRest,
                     StepperControl(
+                      label: t.miniRest,
                       value: fit.miniRestSeconds == 0 ? t.restOff : clockLabel(fit.miniRestSeconds),
                       minWidth: 48,
                       btnSize: 28,
@@ -391,6 +399,7 @@ class SettingsScreen extends StatelessWidget {
                     PhosphorIconsRegular.timer,
                     t.changeRest,
                     StepperControl(
+                      label: t.changeRest,
                       value: fit.changeRestSeconds == 0 ? t.restOff : clockLabel(fit.changeRestSeconds),
                       minWidth: 48,
                       btnSize: 28,
@@ -418,6 +427,7 @@ class SettingsScreen extends StatelessWidget {
                     PhosphorIconsRegular.arrowsLeftRight,
                     t.sideRest,
                     StepperControl(
+                      label: t.sideRest,
                       value: fit.sideRestSeconds == 0 ? t.restOff : clockLabel(fit.sideRestSeconds),
                       minWidth: 48,
                       btnSize: 28,
@@ -1074,6 +1084,9 @@ class SettingsScreen extends StatelessWidget {
 
   static String _sectionTitle(String id) => switch (id) {
         'general' => t.sectionGeneral,
+        'needs' => t.needsTitle,
+        'needs-support' => t.supportTitle,
+        _ when id.startsWith('needs-') => needPageTitle(id.substring(6)),
         'training' => t.sectionTraining,
         'alerts' => t.sectionAlerts,
         'home' => t.sectionHome,
@@ -1110,6 +1123,14 @@ class SettingsScreen extends StatelessWidget {
         (t.perfSetting, PhosphorIconsRegular.lightning),
         (t.textSizeSetting, PhosphorIconsRegular.textAa),
         (t.aiSetting, PhosphorIconsRegular.sparkle),
+      ]),
+      _Category('needs', PhosphorIconsRegular.handHeart, t.needsTitle, [
+        (t.needsTitle, PhosphorIconsRegular.handHeart),
+        for (final page in kNeedPages) (needPageTitle(page), needPageIcon(page)),
+        (t.supportTitle, PhosphorIconsRegular.lifebuoy),
+        (t.showStreaks, PhosphorIconsRegular.fire),
+        for (final n in kNeeds)
+          if (n.parent == null) (t.needLabel(n.id), needPageIcon(pageOfNeed(n))),
       ]),
       _Category('training', PhosphorIconsRegular.barbell, _sectionTitle('training'), [
         (t.restTimer, PhosphorIconsRegular.timer),
@@ -1199,6 +1220,19 @@ class SettingsScreen extends StatelessWidget {
 
   static final ValueNotifier<String> _desk = ValueNotifier('general');
   static bool _deskOn = false;
+
+  static void open(String id) => _openCategory(id);
+
+  static String _needsPageFor(String? row) {
+    if (row == t.supportTitle) return 'needs-support';
+    for (final page in kNeedPages) {
+      if (needPageTitle(page) == row) return 'needs-$page';
+    }
+    for (final n in kNeeds) {
+      if (t.needLabel(n.id) == row) return 'needs-${pageOfNeed(n)}';
+    }
+    return 'needs';
+  }
 
   static void _openCategory(String id) {
     if (_deskOn) {
@@ -2032,6 +2066,7 @@ class SettingsScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   StepperControl(
+                    label: MaterialLocalizations.of(sheet).timePickerHourLabel,
                     value: (minutes ~/ 60).toString().padLeft(2, '0'),
                     minWidth: 34,
                     btnSize: 30,
@@ -2046,6 +2081,7 @@ class SettingsScreen extends StatelessWidget {
                         style: AppTheme.f(22, weight: FontWeight.w700, color: gc.textTertiary)),
                   ),
                   StepperControl(
+                    label: MaterialLocalizations.of(sheet).timePickerMinuteLabel,
                     value: (minutes % 60).toString().padLeft(2, '0'),
                     minWidth: 34,
                     btnSize: 30,
@@ -2880,6 +2916,7 @@ class _ProfileSheetState extends State<_ProfileSheet> {
         gc,
         label,
         StepperControl(
+          label: label,
           value: value,
           minWidth: 64,
           btnSize: 30,
@@ -3005,6 +3042,8 @@ class _SettingsHomeState extends State<_SettingsHome> {
   static const _titleSize = 32.0;
   static const _small = 0.56;
 
+  TextScaler get _titleScale => MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.4);
+
   @override
   void initState() {
     super.initState();
@@ -3035,6 +3074,10 @@ class _SettingsHomeState extends State<_SettingsHome> {
 
   void _go(_Category c, String? row) {
     _focus.unfocus();
+    if (c.id == 'needs') {
+      SettingsScreen._openCategory(SettingsScreen._needsPageFor(row));
+      return;
+    }
     _flashPending = row;
     SettingsScreen._openCategory(c.id);
   }
@@ -3058,7 +3101,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
 
     final pad = MediaQuery.paddingOf(context).top;
     final titleTop = pad + 12 + _back + 18;
-    final pillTop = titleTop + _titleSize * 1.05 + 18;
+    final pillTop = titleTop + _titleScale.scale(_titleSize) * 1.05 + 18;
 
     return RiseScope(
       id: 'settings',
@@ -3098,7 +3141,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
                               const SizedBox(height: 18),
                             ],
                             for (final (g, label) in [
-                              (const {'general', 'training', 'alerts'}, t.settingsGroupApp),
+                              (const {'general', 'needs', 'training', 'alerts'}, t.settingsGroupApp),
                               (const {'home', 'widgets', 'beta'}, t.settingsGroupHome),
                               (const {'data', 'support', 'about'}, t.settingsGroupData),
                             ]) ...[
@@ -3153,7 +3196,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
             final p = _folded;
             final blur = math.sin(p * math.pi) * 5;
             final scale = 1 - (1 - _small) * p;
-            final titleH = _titleSize * 1.05;
+            final titleH = _titleScale.scale(_titleSize) * 1.05;
             final small = pad + 12 + _back / 2 - titleH * _small / 2;
             final pillX = 20 + (w - 20 - _back - 20) * p;
             final pillY = pillTop + (pad + 12 - pillTop) * p;
@@ -3163,8 +3206,8 @@ class _SettingsHomeState extends State<_SettingsHome> {
               children: [
                 Positioned(
                   left: 20,
-                  top: pad + 12,
-                  child: RoundBtn(icon: Ic.chevronLeft, onTap: fit.backFromPreferences),
+                  top: pad + 12 - (kTapSize - _back) / 2,
+                  child: RoundBtn(icon: Ic.chevronLeft, label: t.a11yBack, onTap: fit.backFromPreferences),
                 ),
                 Positioned(
                   left: 20 + (_back + 12) * p,
@@ -3177,6 +3220,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
                         enabled: blur > 0.3,
                         imageFilter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
                         child: Text(titleCase(t.settings),
+                            textScaler: _titleScale,
                             style: AppTheme.f(_titleSize,
                                 weight: FontWeight.w800, color: gc.text, letterSpacing: -0.9, height: 1.05)),
                       ),
@@ -3247,7 +3291,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
     final on = _focus.hasFocus;
     return Container(
       height: 52,
-      padding: const EdgeInsets.symmetric(horizontal: 18),
+      padding: const EdgeInsetsDirectional.only(start: 18, end: 4),
       child: Row(
         children: [
           Icon(PhosphorIconsRegular.magnifyingGlass, size: 18, color: on ? gc.text : gc.textTertiary),
@@ -3261,7 +3305,8 @@ class _SettingsHomeState extends State<_SettingsHome> {
               style: AppTheme.f(16, weight: FontWeight.w500, color: gc.text),
               cursorColor: gc.text,
               decoration: InputDecoration(
-                isCollapsed: true,
+                isDense: true,
+                contentPadding: EdgeInsets.symmetric(vertical: bigText(context) ? 5 : 16),
                 border: InputBorder.none,
                 hintText: t.settingsSearch,
                 hintStyle: AppTheme.f(16, weight: FontWeight.w500, color: gc.textTertiary),
@@ -3272,9 +3317,17 @@ class _SettingsHomeState extends State<_SettingsHome> {
             scale: _query.text.isEmpty ? 0 : 1,
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutBack,
-            child: GestureDetector(
-              onTap: () => setState(_query.clear),
-              child: Icon(PhosphorIconsRegular.xCircle, size: 20, color: gc.textSecondary),
+            child: ExcludeSemantics(
+              excluding: _query.text.isEmpty,
+              child: Semantics(
+                button: true,
+                label: MaterialLocalizations.of(context).deleteButtonTooltip,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => setState(_query.clear),
+                  child: TapBox(child: Icon(PhosphorIconsRegular.xCircle, size: 20, color: gc.textSecondary)),
+                ),
+              ),
             ),
           ),
         ],
@@ -3333,8 +3386,8 @@ class _SettingsHomeState extends State<_SettingsHome> {
       scale: 0.975,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        height: 64,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        constraints: const BoxConstraints(minHeight: 64),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
           color: gc.bgRaised,
           borderRadius: BorderRadius.circular(22),
@@ -3346,7 +3399,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
             const SizedBox(width: 14),
             Expanded(
               child: Text(c.title,
-                  maxLines: 1,
+                  maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(16, weight: FontWeight.w600, color: gc.text)),
             ),
@@ -3509,7 +3562,7 @@ class _SettingsHomeState extends State<_SettingsHome> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(hits[i].$2,
-                            maxLines: 1,
+                            maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.f(16, weight: FontWeight.w600, color: gc.text)),
                         Text(hits[i].$1.title,

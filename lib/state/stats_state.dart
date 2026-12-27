@@ -2,10 +2,10 @@ part of 'fit_state.dart';
 
 typedef _Best = ({double score, double weight, double volume, List<(int, double)> front});
 
-mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineState {
+mixin StatsState on FitCore, ToolsState, NeedsState, LibraryState, SettingsState, TimelineState {
   List<Exercise> recommendedExercises(int n) {
     final muscles = suggestedFocus.muscles;
-    final pool = kExercises.where((e) => e.kind != 'sport' && !noSuggest.contains(e.id) && !isArchived(e.id) && fitsHere(e));
+    final pool = _byFit(kExercises.where(_suggestable));
     final picks = [
       for (final m in muscles) ...pool.where((e) => e.primary == m).take(1),
     ];
@@ -16,6 +16,12 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     }
     return picks.take(n).toList();
   }
+
+  bool _suggestable(Exercise e) =>
+      e.kind != 'sport' && !noSuggest.contains(e.id) && !isArchived(e.id) && fitsHere(e) && _canPick(e);
+
+  bool _focusWorks(List<String> muscles) =>
+      !hasBodyNeeds || kExercises.any((e) => muscles.contains(e.primary) && _suggestable(e));
 
   int get athleteLevel => 1 + totalSessions ~/ 10;
 
@@ -736,6 +742,8 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     final today = todayDate();
     return _remember('streak', _streak, today);
   }
+
+  int get shownStreak => showStreaks ? currentStreak : 0;
 
   static const looseRestDays = 2;
 
@@ -2221,6 +2229,7 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       'pull': (title: t.pullDay, subtitle: t.pullFocus, muscles: ['back', 'biceps', 'trapezius']),
       'legs': (title: t.legDay, subtitle: t.legFocus, muscles: ['quads', 'hamstrings', 'glutes']),
     };
+    if (picksPaused) return (title: t.picksPaused, subtitle: t.picksPausedHint, muscles: const []);
     var last = '';
     var lastWasRecent = false;
     if (sessions.isNotEmpty) {
@@ -2238,7 +2247,10 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     const order = ['push', 'pull', 'legs'];
     final today = todayDate().weekday;
     final habit = familyOnWeekday(today);
-    if (habit != null && order.contains(habit) && !(lastWasRecent && habit == last)) {
+    if (habit != null &&
+        order.contains(habit) &&
+        !(lastWasRecent && habit == last) &&
+        _focusWorks(table[habit]!.muscles)) {
       final picked = table[habit]!;
       return (
         title: picked.title,
@@ -2248,7 +2260,8 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
     }
     final idx = order.indexOf(last);
 
-    final next = idx >= 0 ? order[(idx + 1) % order.length] : order[today % 3];
-    return table[next]!;
+    final start = idx >= 0 ? idx + 1 : today;
+    final turns = [for (var i = 0; i < order.length; i++) table[order[(start + i) % order.length]]!];
+    return turns.firstWhere((f) => _focusWorks(f.muscles), orElse: () => turns.first);
   }
 }

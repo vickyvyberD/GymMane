@@ -1972,7 +1972,6 @@
   "fastDoneLabel": "Doel bereikt",
   "fastIdle": "Start het na je laatste maaltijd",
   "fastLast": "Laatste vasten: {time}",
-  "fastStreak": "{n} op rij",
   "fastReached": "{time} voorbij je doel",
   "fastEndsAt": "Eindigt om {time}",
   "fastSince": "Sinds {time}",

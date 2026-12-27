@@ -1890,7 +1890,6 @@
   "fastDoneLabel": "लक्ष्य पूरा",
   "fastIdle": "आख़िरी भोजन के बाद शुरू करो",
   "fastLast": "पिछली फ़ास्टिंग: {time}",
-  "fastStreak": "लगातार {n}",
   "fastReached": "लक्ष्य से {time} ज़्यादा",
   "fastEndsAt": "{time} पर ख़त्म",
   "fastSince": "{time} से",

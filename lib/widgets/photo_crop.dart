@@ -189,8 +189,8 @@ class _PhotoCropState extends State<_PhotoCrop> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
             child: Row(children: [
-              RoundBtn(icon: Ic.close, onTap: () => Navigator.of(context).pop()),
-              const SizedBox(width: 14),
+              RoundBtn(icon: Ic.close, label: t.a11yBack, onTap: () => Navigator.of(context).pop()),
+              const SizedBox(width: 2),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(widget.title ?? t.cropTitle,

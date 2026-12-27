@@ -173,6 +173,7 @@ void showStepsSheet(BuildContext context) {
             const SizedBox(height: 20),
             Center(
               child: StepperControl(
+                label: t.stepsGoal,
                 value: stepCount(fit.stepsGoal),
                 minWidth: 148,
                 onDec: () => setSheet(() => fit.setStepsGoal(fit.stepsGoal - 500)),

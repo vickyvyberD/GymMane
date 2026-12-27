@@ -117,6 +117,7 @@ class _MuscleGoalsSheetState extends State<_MuscleGoalsSheet> {
               ]),
             ),
             StepperControl(
+              label: t.muscleGoalsAll,
               value: _shown(fit.muscleGoalAll),
               minWidth: 44,
               gap: 10,
@@ -146,8 +147,8 @@ class _MuscleGoalsSheetState extends State<_MuscleGoalsSheet> {
   Widget _muscleRow(GymColors gc, String id) {
     final custom = fit.muscleGoalCustom(id);
     final goal = fit.muscleGoalWeek(id);
-    return SizedBox(
-      height: 58,
+    return Container(
+      constraints: const BoxConstraints(minHeight: 58),
       child: Row(children: [
         Expanded(
           child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -170,6 +171,7 @@ class _MuscleGoalsSheetState extends State<_MuscleGoalsSheet> {
           ]),
         ),
         StepperControl(
+          label: t.muscle(id),
           value: _shown(goal),
           minWidth: 40,
           gap: 8,

@@ -141,7 +141,9 @@ void showProgressionSheet(BuildContext context, String id) {
         final on = fit.hasProgress(id);
         final wave = rule.kind == ProgressKind.wave;
         void set(ProgressRule r) => fit.setProgressRule(id, r);
-        Widget stepper(String value, VoidCallback dec, VoidCallback inc, {bool tight = false}) => StepperControl(
+        Widget stepper(String name, String value, VoidCallback dec, VoidCallback inc, {bool tight = false}) =>
+            StepperControl(
+              label: name,
               value: value,
               minWidth: tight ? 28 : 44,
               btnSize: tight ? 28 : 30,
@@ -151,25 +153,28 @@ void showProgressionSheet(BuildContext context, String id) {
               onDec: dec,
               onInc: inc,
             );
-        Widget line(String label, List<Widget> controls) => Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              child: Row(children: [
-                Expanded(child: FitText(label, style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.text))),
-                const SizedBox(width: 10),
-                for (var i = 0; i < controls.length; i++) ...[
-                  if (i > 0)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: Text('–', style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textTertiary)),
-                    ),
-                  controls[i],
-                ],
-              ]),
-            );
+        Widget line(String label, List<Widget> controls) {
+          final name = Text(label, style: AppTheme.f(13.5, weight: FontWeight.w500, color: gc.text));
+          final row = Row(mainAxisSize: MainAxisSize.min, children: [
+            for (var i = 0; i < controls.length; i++) ...[
+              if (i > 0)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text('–', style: AppTheme.f(13, weight: FontWeight.w600, color: gc.textTertiary)),
+                ),
+              Flexible(child: controls[i]),
+            ],
+          ]);
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: controls.length > 1 || bigText(sheet)
+                ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [name, row])
+                : Row(children: [Expanded(child: name), const SizedBox(width: 10), row]),
+          );
+        }
         final params = <Widget>[
           Semantics(
             button: true,
-            toggled: on,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => fit.toggleProgress(id),
@@ -194,57 +199,57 @@ void showProgressionSheet(BuildContext context, String id) {
           ),
           if (on && wave) ...[
             line(t.progWaveTm, [
-              stepper(fit.waveState(id) == null ? '—' : fit.weightLabelFor(id, fit.waveState(id)!.tm), () => fit.bumpWaveTm(id, -1),
+              stepper(t.progWaveTm, fit.waveState(id) == null ? '—' : fit.weightLabelFor(id, fit.waveState(id)!.tm), () => fit.bumpWaveTm(id, -1),
                   () => fit.bumpWaveTm(id, 1)),
             ]),
             _waveBlock(gc, id),
             line(t.progWaveExtra, [
-              stepper('${rule.extra}', () => set(rule.copyWith(extra: rule.extra - 1)),
+              stepper(t.progWaveExtra, '${rule.extra}', () => set(rule.copyWith(extra: rule.extra - 1)),
                   () => set(rule.copyWith(extra: rule.extra + 1)), tight: true),
             ]),
           ],
           if (on)
             line(wave ? t.progWaveStep : t.progStep, [
-              stepper(fit.weightLabel(fit.progressFor(id) ?? 0), () => fit.bumpProgressStep(id, -1),
+              stepper(wave ? t.progWaveStep : t.progStep, fit.weightLabel(fit.progressFor(id) ?? 0), () => fit.bumpProgressStep(id, -1),
                   () => fit.bumpProgressStep(id, 1)),
             ]),
           if (rule.usesRange)
             line(t.progRange, [
-              stepper('${rule.low}', () => set(rule.copyWith(low: rule.low - 1)),
+              stepper(t.progRange, '${rule.low}', () => set(rule.copyWith(low: rule.low - 1)),
                   () => set(rule.copyWith(low: rule.low + 1, high: math.max(rule.high, rule.low + 2))), tight: true),
-              stepper('${rule.high}', () => set(rule.copyWith(high: rule.high - 1)),
+              stepper(t.progRange, '${rule.high}', () => set(rule.copyWith(high: rule.high - 1)),
                   () => set(rule.copyWith(high: rule.high + 1)), tight: true),
             ]),
           if (rule.allowsScheme) _schemeBlock(gc, id, rule, set),
           if (rule.allowsScheme && rule.scheme != SetScheme.straight)
             line(t.progSchemeDrop, [
-              stepper('−${rule.dropPct} %', () => set(rule.copyWith(dropPct: rule.dropPct - 5)),
+              stepper(t.progSchemeDrop, '−${rule.dropPct} %', () => set(rule.copyWith(dropPct: rule.dropPct - 5)),
                   () => set(rule.copyWith(dropPct: rule.dropPct + 5))),
             ]),
           if (rule.kind == ProgressKind.volume)
             line(t.progSets, [
-              stepper('${rule.sets}', () => set(rule.copyWith(sets: rule.sets - 1)),
+              stepper(t.progSets, '${rule.sets}', () => set(rule.copyWith(sets: rule.sets - 1)),
                   () => set(rule.copyWith(sets: rule.sets + 1, maxSets: math.max(rule.maxSets, rule.sets + 2))), tight: true),
-              stepper('${rule.maxSets}', () => set(rule.copyWith(maxSets: rule.maxSets - 1)),
+              stepper(t.progSets, '${rule.maxSets}', () => set(rule.copyWith(maxSets: rule.maxSets - 1)),
                   () => set(rule.copyWith(maxSets: rule.maxSets + 1)), tight: true),
             ]),
           if (on && wave)
             line(t.progWaveFail, [
-              stepper('${rule.deloadPct} %', () => set(rule.copyWith(deloadPct: rule.deloadPct - 5)),
+              stepper(t.progWaveFail, '${rule.deloadPct} %', () => set(rule.copyWith(deloadPct: rule.deloadPct - 5)),
                   () => set(rule.copyWith(deloadPct: rule.deloadPct + 5))),
             ]),
           if (on && !wave) ...[
             line(t.progDeload, [
-              stepper(t.progFails(rule.fails), () => set(rule.copyWith(fails: rule.fails - 1)),
+              stepper(t.progDeload, t.progFails(rule.fails), () => set(rule.copyWith(fails: rule.fails - 1)),
                   () => set(rule.copyWith(fails: rule.fails + 1))),
             ]),
             line(t.progDeloadPct, [
-              stepper('${rule.deloadPct} %', () => set(rule.copyWith(deloadPct: rule.deloadPct - 5)),
+              stepper(t.progDeloadPct, '${rule.deloadPct} %', () => set(rule.copyWith(deloadPct: rule.deloadPct - 5)),
                   () => set(rule.copyWith(deloadPct: rule.deloadPct + 5))),
             ]),
             if (fit.logRpe || rule.maxRpe > 0)
               line(t.progEffortCap, [
-                stepper(rule.maxRpe > 0 ? fit.effortLabel(rule.maxRpe) : t.restOff,
+                stepper(t.progEffortCap, rule.maxRpe > 0 ? fit.effortLabel(rule.maxRpe) : t.restOff,
                     () => set(rule.copyWith(maxRpe: _bumpCap(rule.maxRpe, -1))),
                     () => set(rule.copyWith(maxRpe: _bumpCap(rule.maxRpe, 1)))),
               ]),

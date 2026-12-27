@@ -19,7 +19,7 @@ class WearSurfaces {
     final data = <String, Object>{
       'done': fit.daysDoneThisWeek,
       'goal': fit.weeklyTarget,
-      'streak': fit.currentStreak,
+      'streak': fit.shownStreak,
       'next': planned != null && planned.exerciseIds.isNotEmpty ? planned.name : '',
       'live': fit.session != null && !fit.session!.complete,
     };

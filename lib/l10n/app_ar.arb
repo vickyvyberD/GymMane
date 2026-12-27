@@ -2038,7 +2038,6 @@
   "fastDoneLabel": "تم بلوغ الهدف",
   "fastIdle": "ابدأه بعد آخر وجبة",
   "fastLast": "آخر صيام: {time}",
-  "fastStreak": "{n} على التوالي",
   "fastReached": "{time} فوق هدفك",
   "fastEndsAt": "ينتهي الساعة {time}",
   "fastSince": "منذ {time}",

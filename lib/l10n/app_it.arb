@@ -1975,7 +1975,6 @@
   "fastDoneLabel": "Obiettivo raggiunto",
   "fastIdle": "Avvialo dopo l'ultimo pasto",
   "fastLast": "Ultimo digiuno: {time}",
-  "fastStreak": "{n} di fila",
   "fastReached": "{time} oltre il tuo obiettivo",
   "fastEndsAt": "Finisce alle {time}",
   "fastSince": "Dalle {time}",

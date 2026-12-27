@@ -319,7 +319,12 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: _full,
-                child: TrendChart(values: values, height: 120, scale: (v) => _plain ? '${v.round()}' : fmt(v)),
+                child: TrendChart(
+                  name: fit.exerciseById(_id) == null ? '' : exerciseName(fit.exerciseById(_id)!),
+                  values: values,
+                  height: 120,
+                  scale: (v) => _plain ? '${v.round()}' : fmt(v),
+                ),
               )
             else
               SizedBox(

@@ -288,6 +288,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
               gc,
               sentenceCase(t.kcalLabel),
               StepperControl(
+                label: t.kcalLabel,
                 value: _energy(_kcal),
                 minWidth: 86,
                 fontSize: 15,
@@ -300,6 +301,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
               gc,
               sentenceCase(t.macroProtein),
               StepperControl(
+                label: t.macroProtein,
                 value: ltr('$_protein g'),
                 minWidth: 86,
                 fontSize: 15,
@@ -357,6 +359,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
         gc,
         t.mealAiOptions,
         StepperControl(
+          label: t.mealAiOptions,
           value: '$_options',
           minWidth: 40,
           fontSize: 15,
@@ -606,6 +609,7 @@ class _MealAiSheetState extends State<_MealAiSheet> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                      FoodFlagRow(hits: fit.foodHitsIn([d.entry]), maxLines: 2),
                       if (flag != null) ...[
                         const SizedBox(height: 2),
                         Text(flag,

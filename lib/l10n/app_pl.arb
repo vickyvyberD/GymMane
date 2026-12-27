@@ -1972,7 +1972,6 @@
   "fastDoneLabel": "Cel osiągnięty",
   "fastIdle": "Zacznij po ostatnim posiłku",
   "fastLast": "Ostatni post: {time}",
-  "fastStreak": "{n} z rzędu",
   "fastReached": "{time} ponad cel",
   "fastEndsAt": "Kończy się o {time}",
   "fastSince": "Od {time}",

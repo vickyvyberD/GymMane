@@ -22,6 +22,12 @@ Future<DateTime?> _pickFastStart(BuildContext context, DateTime initial) async {
   return at;
 }
 
+String _fastBlockText(FastBlock block) => switch (block) {
+      FastBlock.age => t.fastingOffAge,
+      FastBlock.lowWeight => t.fastingOffLowWeight,
+      FastBlock.need => t.fastingOffNeed,
+    };
+
 class _FastingCard extends StatefulWidget {
   const _FastingCard();
 
@@ -54,6 +60,8 @@ class _FastingCardState extends State<_FastingCard> {
   @override
   Widget build(BuildContext context) {
     if (fit.ramadan) return _ramadan(context);
+    final off = fit.fastBlock;
+    if (off != null && !fit.fasting) return _fastingOff(context, off);
     final gc = context.gc;
     final start = fit.fastStart;
     final goal = Duration(hours: fit.fastGoalHours);
@@ -64,15 +72,12 @@ class _FastingCardState extends State<_FastingCard> {
     final color = reached ? gc.sage : gc.brass;
     final last = fit.fasts.isEmpty ? null : fit.fasts.last;
     final meal = fit.lastMealAt;
-    final streak = fit.fastStreak;
 
     final String big;
     final String line;
     if (start == null) {
       big = '${fit.fastGoalHours}:${24 - fit.fastGoalHours}';
-      line = last == null
-          ? t.fastIdle
-          : [t.fastLast(_span(last.length)), if (streak >= 2) t.fastStreak(streak)].join(' · ');
+      line = last == null ? t.fastIdle : t.fastLast(_span(last.length));
     } else if (reached) {
       big = _span(elapsed);
       line = t.fastReached(_span(elapsed - goal));
@@ -205,12 +210,43 @@ class _FastingCardState extends State<_FastingCard> {
               ),
             ),
           ]),
+        if (off != null) ...[
+          const SizedBox(height: 12),
+          Text(_fastBlockText(off), style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4)),
+        ],
       ]),
     );
   }
 }
 
 extension on _FastingCardState {
+  Widget _fastingOff(BuildContext context, FastBlock off) {
+    final gc = context.gc;
+    return SoftCard(
+      radius: 26,
+      padding: const EdgeInsets.fromLTRB(16, 14, 14, 16),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Icon(PhosphorIconsRegular.hourglassMedium, size: 18, color: gc.textSecondary),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(t.fastingOff, style: AppTheme.f(15, weight: FontWeight.w800, color: gc.text)),
+              const SizedBox(height: 4),
+              Text(_fastBlockText(off), style: AppTheme.s(12.5, color: gc.textSecondary, height: 1.4)),
+            ]),
+          ),
+        ),
+        const SizedBox(width: 8),
+        _roundIcon(PhosphorIconsBold.dotsThree, gc.textSecondary, () => showFastingSheet(context), label: t.fastOptions),
+      ]),
+    );
+  }
+
   Widget _ramadan(BuildContext context) {
     final gc = context.gc;
     final now = DateTime.now();
@@ -426,6 +462,7 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
         builder: (context, _) {
           final week = fit.fastWeek;
           final recent = fit.fasts.reversed.take(10).toList();
+          final off = fit.fastBlock;
           if (fit.ramadan) {
             return _sheetFrame(context, [
               SheetTitle(t.fastOptions),
@@ -435,16 +472,20 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
             ]);
           }
           return _sheetFrame(context, [
-            SheetTitle(t.fastPlan, subtitle: t.fastPlanHint),
-            const SizedBox(height: 16),
-            Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
-              for (final h in NutritionState.fastPresets)
-                _QuickChip(
-                  label: '$h:${24 - h}',
-                  selected: fit.fastGoalHours == h,
-                  onTap: () => fit.setFastGoal(h),
-                ),
-            ]),
+            if (off != null)
+              SheetTitle(t.fastingOff, subtitle: _fastBlockText(off))
+            else ...[
+              SheetTitle(t.fastPlan, subtitle: t.fastPlanHint),
+              const SizedBox(height: 16),
+              Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
+                for (final h in NutritionState.fastPresets)
+                  _QuickChip(
+                    label: '$h:${24 - h}',
+                    selected: fit.fastGoalHours == h,
+                    onTap: () => fit.setFastGoal(h),
+                  ),
+              ]),
+            ],
             if (week != null) ...[
               const SizedBox(height: 22),
               Padding(padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8), child: _kicker(gc, t.fastThisWeek.toUpperCase())),
@@ -502,12 +543,14 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
             ],
             const SizedBox(height: 22),
             _ramadanSection(context),
-            const SizedBox(height: 14),
-            GhostButton(
-              label: t.fastAdd,
-              icon: PhosphorIconsRegular.plus,
-              onTap: () => showFastEditor(context),
-            ),
+            if (off == null) ...[
+              const SizedBox(height: 14),
+              GhostButton(
+                label: t.fastAdd,
+                icon: PhosphorIconsRegular.plus,
+                onTap: () => showFastEditor(context),
+              ),
+            ],
             if (fit.fasting) ...[
               const SizedBox(height: 8),
               GhostButton(

@@ -136,7 +136,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
       );
 
   Widget _grid(List<FoodItem> foods, {bool quick = false}) => SliverGrid.builder(
-        gridDelegate: _FoodTileGrid(MediaQuery.textScalerOf(context).scale(42) + 10),
+        gridDelegate: _FoodTileGrid(_tileCaption(context)),
         itemCount: foods.length,
         itemBuilder: (context, i) => _FoodTile(
           food: foods[i],
@@ -149,7 +149,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         padding: EdgeInsets.zero,
-        gridDelegate: _FoodTileGrid(MediaQuery.textScalerOf(context).scale(42) + 10),
+        gridDelegate: _FoodTileGrid(_tileCaption(context)),
         itemCount: foods.length,
         itemBuilder: (context, i) => _FoodTile(
           food: foods[i],
@@ -159,7 +159,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
       );
 
   Widget _cats(GymColors gc) => SizedBox(
-        height: 92,
+        height: 76 + MediaQuery.textScalerOf(context).scale(16),
         child: ScrollFade(axis: Axis.horizontal, fade: 22, child: ListView(
           key: const PageStorageKey('h-food-171'),
           scrollDirection: Axis.horizontal,
@@ -321,6 +321,7 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
         leading: FoodPlate(items: _plateOf(r.items), size: 40, photo: r.photo),
         title: r.name,
         detail: '${_energy(r.total.kcal)} · ${t.recipeItems(r.items.length)}',
+        hits: fit.foodHitsIn(r.items),
         onTap: () => _openRecipe(r),
       );
 
@@ -523,6 +524,9 @@ class _SearchInput extends StatelessWidget {
   }
 }
 
+double _tileCaption(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(fit.checksFood ? 70 : 42) + 10;
+
 class _FoodTileGrid extends SliverGridDelegateWithFixedCrossAxisCount {
   const _FoodTileGrid(this.caption) : super(crossAxisCount: 3, mainAxisSpacing: 14, crossAxisSpacing: 10);
 
@@ -579,19 +583,24 @@ class _FoodTile extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: AppTheme.f(10, weight: FontWeight.w600, color: gc.textTertiary),
         ),
+        if (fit.checksFood) ...[
+          const SizedBox(height: 2),
+          FoodFlagRow(hits: fit.foodHits([f.id]), fontSize: 10, maxLines: 2, center: true),
+        ],
       ]),
     );
   }
 }
 
 class _FoodRow extends StatelessWidget {
-  const _FoodRow({required this.leading, required this.title, required this.detail, required this.onTap, this.badge});
+  const _FoodRow({required this.leading, required this.title, required this.detail, required this.onTap, this.badge, this.hits = const []});
 
   final Widget leading;
   final String title;
   final String detail;
   final VoidCallback onTap;
   final Widget? badge;
+  final List<FoodHit> hits;
 
   @override
   Widget build(BuildContext context) {
@@ -622,6 +631,7 @@ class _FoodRow extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+              if (hits.isNotEmpty) ...[const SizedBox(height: 3), FoodFlagRow(hits: hits, maxLines: 2)],
             ]),
           ),
           const SizedBox(width: 10),
@@ -697,6 +707,7 @@ class _FoodInfoSheet extends StatelessWidget {
             if (f.cat != null) catName(f.cat!),
             if (per100) t.per100Line(_energy(m.kcal), unit) else if (f.serving.isNotEmpty) f.serving,
           ].join(' · ')),
+      FoodFlagCard(hits: fit.foodHits([f.id]), margin: const EdgeInsets.only(top: 14)),
       const SizedBox(height: 16),
       Container(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
@@ -1138,6 +1149,7 @@ class _LogFoodSheetState extends State<_LogFoodSheet> {
           subtitle: food.isLibrary
               ? '${t.per100Line(_energy(shownPer.kcal), unit)}${_cooked ? ' · ${t.cookedLabel.toLowerCase()}' : ''}'
               : (food.serving.isEmpty ? null : food.serving)),
+      FoodFlagCard(hits: fit.foodHits([food.id]), margin: const EdgeInsets.only(top: 14)),
       const SizedBox(height: 16),
       if (food.canCook) ...[
         Center(
@@ -1321,6 +1333,7 @@ class _EntrySheetState extends State<_EntrySheet> {
         ),
       const SizedBox(height: 6),
       SheetTitle(name, subtitle: e.cooked > 0 ? t.cookedLabel : null),
+      FoodFlagCard(hits: fit.foodHitsIn([e]), margin: const EdgeInsets.only(top: 14)),
       const SizedBox(height: 14),
       if (e.grams > 0)
         _AmountDial(
@@ -1810,7 +1823,6 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
     final gc = context.gc;
     return Semantics(
       button: true,
-      toggled: _keep,
       label: t.ingredientSave,
       child: Pressable(
         scale: 0.98,
@@ -2656,7 +2668,6 @@ class _WaterToggle extends StatelessWidget {
     final gc = context.gc;
     final on = ml > 0;
     return Semantics(
-      toggled: on,
       button: true,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
@@ -2701,6 +2712,7 @@ class _WaterToggle extends StatelessWidget {
                     child: ToolRow(
                       label: t.waterPerServing,
                       control: StepperControl(
+                        label: t.waterPerServing,
                         value: fit.waterLabel(ml),
                         minWidth: 86,
                         onDec: () => onChanged((ml - _step).clamp(_step, 5000)),
@@ -2733,7 +2745,6 @@ class _ShakeToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return Semantics(
-      toggled: on,
       button: true,
       child: Pressable(
         onTap: () {

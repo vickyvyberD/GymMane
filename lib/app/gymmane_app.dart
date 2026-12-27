@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +16,10 @@ import 'desktop.dart';
 class GymManeApp extends StatefulWidget {
   const GymManeApp({super.key});
 
-  static const maxTextScale = 1.15;
+  static const maxTextScale = 2.0;
+
+  static double textScaleOf(TextScaler system, double factor) =>
+      math.min(maxTextScale, system.scale(14) / 14 * factor);
 
   @override
   State<GymManeApp> createState() => _GymManeAppState();
@@ -59,10 +64,9 @@ class _GymManeAppState extends State<GymManeApp> {
         ],
         builder: (context, child) {
           final media = MediaQuery.of(context);
-          final system = media.textScaler.clamp(maxScaleFactor: GymManeApp.maxTextScale).scale(100) / 100;
           return MediaQuery(
             data: media.copyWith(
-              textScaler: TextScaler.linear(system * fit.textFactor),
+              textScaler: TextScaler.linear(GymManeApp.textScaleOf(media.textScaler, fit.textFactor)),
               disableAnimations: media.disableAnimations || fit.calmMotion,
             ),
             child: kIsWeb ? _WebFrame(child: child!) : KeyboardGuard(child: _ButtonNavScrim(child: child!)),

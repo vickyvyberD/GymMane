@@ -27,6 +27,8 @@ bool syncLocalOnly(String key) => _localOnly.contains(key);
 
 const Set<String> _unionLists = {'checkins', 'awardsSeen', 'trkKnown'};
 
+const Set<String> _unionPaths = {'.foodNeeds$_sep.on'};
+
 const Set<String> mediaGroups = {'noteMedia', 'shotMedia', 'momentMedia', 'foodMedia', 'passMedia'};
 
 class SyncFile {
@@ -201,10 +203,10 @@ const String _sep = '\u001f';
 
 enum _ListKind { keyed, set, leaf }
 
-_ListKind _kindOf(String key, List items) {
+_ListKind _kindOf(String path, String key, List items) {
   if (items.isNotEmpty && items.every((x) => _keyOf(x) != null)) return _ListKind.keyed;
   if (items.every((x) => x is Map)) return _ListKind.set;
-  if (_unionLists.contains(key) && items.every((x) => x is! Map && x is! List)) return _ListKind.set;
+  if ((_unionLists.contains(key) || _unionPaths.contains(path)) && items.every((x) => x is! Map && x is! List)) return _ListKind.set;
   return _ListKind.leaf;
 }
 
@@ -218,7 +220,7 @@ void _walk(String path, String key, Object? node, Map<String, int> out) {
     return;
   }
   if (node is List) {
-    switch (_kindOf(key, node)) {
+    switch (_kindOf(path, key, node)) {
       case _ListKind.keyed:
         for (final e in _byKey(node).entries) {
           out['$path$_sep#${e.key}'] = _hash(e.value);
@@ -326,7 +328,7 @@ class _Merger {
     if ((lList || rList) && (lList || !hasL) && (rList || !hasR)) {
       final ll = lList ? l : const [];
       final rl = rList ? r : const [];
-      final kind = _kindOf(key, [...ll, ...rl]);
+      final kind = _kindOf(path, key, [...ll, ...rl]);
       if (kind == _ListKind.keyed) return _keyed(path, ll, rl);
       if (kind == _ListKind.set) return _set(path, ll, rl);
     }

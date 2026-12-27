@@ -1972,7 +1972,6 @@
   "fastDoneLabel": "Ціль досягнуто",
   "fastIdle": "Запусти після останнього прийому їжі",
   "fastLast": "Останнє голодування: {time}",
-  "fastStreak": "{n} поспіль",
   "fastReached": "{time} понад ціль",
   "fastEndsAt": "Закінчується о {time}",
   "fastSince": "З {time}",

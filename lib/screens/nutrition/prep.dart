@@ -296,6 +296,7 @@ class _BatchLogSheetState extends State<_BatchLogSheet> {
       Center(child: FoodPlate(items: _plateOf(b.items), size: 128)),
       const SizedBox(height: 14),
       SheetTitle(b.name, subtitle: t.prepLeftOf(_amount(b.leftGrams, false), _amount(b.totalGrams, false))),
+      FoodFlagCard(hits: fit.foodHitsIn(b.items), margin: const EdgeInsets.only(top: 14)),
       const SizedBox(height: 12),
       ClipRRect(
         borderRadius: BorderRadius.circular(6),
@@ -338,6 +339,7 @@ class _BatchLogSheetState extends State<_BatchLogSheet> {
           ToolRow(
             label: t.amountLabel,
             control: StepperControl(
+              label: t.amountLabel,
               value: _amount(_take, false),
               minWidth: 86,
               onDec: () => setState(() => _grams = (_take - _gramStep).clamp(math.min(5, b.leftGrams), b.leftGrams).toDouble()),

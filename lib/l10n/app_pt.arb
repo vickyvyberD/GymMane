@@ -1961,7 +1961,6 @@
   "fastDoneLabel": "Meta atingida",
   "fastIdle": "Inicie após sua última refeição",
   "fastLast": "Último jejum: {time}",
-  "fastStreak": "{n} seguidos",
   "fastReached": "{time} além da sua meta",
   "fastEndsAt": "Termina às {time}",
   "fastSince": "Desde {time}",

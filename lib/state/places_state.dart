@@ -8,7 +8,7 @@ const Map<String, List<String>> kPlacePresetGear = {
   'outdoors': ['Bodyweight', 'Band'],
 };
 
-mixin PlacesState on FitCore, LibraryState {
+mixin PlacesState on FitCore, NeedsState, LibraryState {
   String activePlaceId = '';
   int _placeSeq = 0;
 
@@ -36,9 +36,11 @@ mixin PlacesState on FitCore, LibraryState {
   List<Exercise> alternativesHere(Exercise ex, int n) {
     if (fitsHere(ex)) return const [];
     final pool = allExercises
-        .where((e) => e.id != ex.id && e.primary == ex.primary && fitsHere(e))
+        .where((e) => e.id != ex.id && e.primary == ex.primary && fitsHere(e) && moveNote(e.id).fit != MoveFit.avoid)
         .toList();
     pool.sort((a, b) {
+      final fit = _fitRank(a).compareTo(_fitRank(b));
+      if (fit != 0) return fit;
       int rank(Exercise e) {
         if (favorites[e.id] == true) return 0;
         return e.equipment == 'Bodyweight' ? 1 : 2;

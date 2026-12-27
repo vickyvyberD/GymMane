@@ -325,19 +325,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                     ),
             ),
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => _index > 0 ? _go(_index - 1) : null,
-              child: Container(
-                width: 52,
-                height: 52,
-                margin: const EdgeInsetsDirectional.only(end: 12),
-                decoration: BoxDecoration(
-                  color: gc.bgRaised,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: gc.border),
+            child: Semantics(
+              button: true,
+              label: t.a11yBack,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _index > 0 ? _go(_index - 1) : null,
+                child: Container(
+                  width: 52,
+                  height: 52,
+                  margin: const EdgeInsetsDirectional.only(end: 12),
+                  decoration: BoxDecoration(
+                    color: gc.bgRaised,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: gc.border),
+                  ),
+                  child: Icon(PhosphorIconsBold.caretLeft, size: 18, color: gc.text),
                 ),
-                child: Icon(PhosphorIconsBold.caretLeft, size: 18, color: gc.text),
               ),
             ),
           ),

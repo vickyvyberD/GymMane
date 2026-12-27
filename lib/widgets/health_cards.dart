@@ -219,7 +219,9 @@ class _HealthFigure extends StatelessWidget {
             style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary, height: 1.2)),
         const Spacer(),
         const SizedBox(height: 10),
-        series.length < 2 ? const SizedBox(height: 22) : Sparkline(values: series, height: 22, color: tone),
+        series.length < 2
+            ? const SizedBox(height: 22)
+            : Sparkline(name: healthName(metric), values: series, height: 22, color: tone),
       ],
     );
   }
@@ -443,7 +445,7 @@ class HealthTile extends StatelessWidget {
             const SizedBox(height: 10),
             series.length < 2
                 ? const SizedBox(height: 26)
-                : Sparkline(values: series, height: 26, color: tone),
+                : Sparkline(name: healthName(metric), values: series, height: 26, color: tone),
           ],
         ),
       ),
@@ -495,7 +497,7 @@ class _StepsTile extends StatelessWidget {
             const SizedBox(height: 10),
             series.where((v) => v > 0).length < 2
                 ? const SizedBox(height: 26)
-                : Sparkline(values: series, height: 26, color: tone),
+                : Sparkline(name: t.homeCardSteps, values: series, height: 26, color: tone),
           ],
         ),
       ),

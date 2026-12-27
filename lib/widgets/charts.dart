@@ -3,12 +3,71 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
-import '../state/fit_state.dart' show shiftDays;
+import '../state/fit_state.dart' show fmt, shiftDays;
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'body_map.dart';
+import 'glass.dart';
 import 'svg_icon.dart';
 import 'ui_kit.dart';
+
+String chartWords(String name, List<double> values, [String Function(double)? scale]) {
+  if (values.isEmpty) return name;
+  final say = scale ?? fmt;
+  return t.a11yChartRange(name, say(values.first), say(values.last), say(values.reduce(math.min)), say(values.reduce(math.max)));
+}
+
+int _trainedDays(List<int> levels) => levels.where((l) => l > 0).length;
+
+String activityWords(List<int> levels) => t.a11yActivity(_trainedDays(levels), (levels.length / 7).ceil());
+
+void showActiveDays(BuildContext context, List<int> levels, DateTime firstDay, void Function(int index) onTapDay) {
+  final days = [
+    for (var i = levels.length - 1; i >= 0; i--)
+      if (levels[i] > 0) i,
+  ];
+  showAppSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (sheet) => Container(
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.86),
+      padding: sheetPad(sheet),
+      decoration: sheetDecoration(sheet.gc),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        const SheetHandle(),
+        const SizedBox(height: 18),
+        SheetTitle(t.activeDays, subtitle: activityWords(levels)),
+        const SizedBox(height: 14),
+        Flexible(
+          child: OptionGroup([
+            for (final i in days)
+              OptionItem(t.longDate(shiftDays(firstDay, i)), onTap: () {
+                Navigator.pop(sheet);
+                onTapDay(i);
+              }),
+          ], scroll: true),
+        ),
+      ]),
+    ),
+  );
+}
+
+class ActiveDaysLink extends StatelessWidget {
+  const ActiveDaysLink({super.key, required this.levels, required this.firstDay, required this.onTapDay});
+
+  final List<int> levels;
+  final DateTime firstDay;
+  final void Function(int index) onTapDay;
+
+  @override
+  Widget build(BuildContext context) => _trainedDays(levels) == 0
+      ? const SizedBox.shrink()
+      : Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: LinkButton(t.activeDays, onTap: () => showActiveDays(context, levels, firstDay, onTapDay)),
+        );
+}
 
 class GoalRing extends StatelessWidget {
   const GoalRing({super.key, required this.pct, this.size = 40, this.color});
@@ -297,7 +356,8 @@ class ChartScale extends StatelessWidget {
 }
 
 class Sparkline extends StatelessWidget {
-  const Sparkline({super.key, required this.values, this.height = 48, this.color, this.scale});
+  const Sparkline({super.key, required this.name, required this.values, this.height = 48, this.color, this.scale});
+  final String name;
   final List<double> values;
   final double height;
   final Color? color;
@@ -308,12 +368,17 @@ class Sparkline extends StatelessWidget {
     final label = scale;
     final bounds = label == null || values.length < 2 ? null : niceBounds(values);
     final chart = CustomPaint(painter: _SparkPainter(values, color ?? gc.accent, gc.bgRaised, bounds));
-    return SizedBox(
-      height: height,
-      width: double.infinity,
-      child: label == null || bounds == null
-          ? chart
-          : ChartScale(bounds: bounds, stops: (0.15, 0.85), label: label, fontSize: 9, child: chart),
+    return Semantics(
+      container: true,
+      label: chartWords(name, values, scale),
+      excludeSemantics: true,
+      child: SizedBox(
+        height: height,
+        width: double.infinity,
+        child: label == null || bounds == null
+            ? chart
+            : ChartScale(bounds: bounds, stops: (0.15, 0.85), label: label, fontSize: 9, child: chart),
+      ),
     );
   }
 }
@@ -361,7 +426,8 @@ class _SparkPainter extends CustomPainter {
 }
 
 class TrendChart extends StatelessWidget {
-  const TrendChart({super.key, required this.values, this.height = 90, this.color, this.scale});
+  const TrendChart({super.key, required this.name, required this.values, this.height = 90, this.color, this.scale});
+  final String name;
   final List<double> values;
   final double height;
   final Color? color;
@@ -373,12 +439,17 @@ class TrendChart extends StatelessWidget {
     final label = scale;
     final bounds = label == null || values.length < 2 ? null : niceBounds(values);
     final chart = CustomPaint(painter: _TrendPainter(values, color ?? gc.accent, gc.bgRaised, gc.border, bounds));
-    return SizedBox(
-      height: height,
-      width: double.infinity,
-      child: label == null || bounds == null
-          ? chart
-          : ChartScale(bounds: bounds, stops: (0.12, 0.88), label: label, child: chart),
+    return Semantics(
+      container: true,
+      label: chartWords(name, values, scale),
+      excludeSemantics: true,
+      child: SizedBox(
+        height: height,
+        width: double.infinity,
+        child: label == null || bounds == null
+            ? chart
+            : ChartScale(bounds: bounds, stops: (0.12, 0.88), label: label, child: chart),
+      ),
     );
   }
 }
@@ -478,7 +549,13 @@ class Heatmap extends StatelessWidget {
     final top = named ? 16.0 : 0.0;
     final labelStyle = AppTheme.f(9, weight: FontWeight.w600, color: gc.textTertiary);
     final yearStyle = AppTheme.f(9, weight: FontWeight.w800, color: gc.textSecondary);
-    return Ltr(child: LayoutBuilder(builder: (context, c) {
+    return Semantics(
+      container: true,
+      label: activityWords(levels),
+      button: onTapDay != null && start != null,
+      onTap: onTapDay == null || start == null ? null : () => showActiveDays(context, levels, start, onTapDay!),
+      excludeSemantics: true,
+      child: Ltr(child: LayoutBuilder(builder: (context, c) {
       var cell = cellSize ?? (c.maxWidth - side - gap * (cols - 1)) / cols;
       if (cellSize == null && c.hasBoundedHeight) cell = math.min(cell, (c.maxHeight - top - gap * (rows - 1)) / rows);
       Widget box(int i) {
@@ -550,7 +627,8 @@ class Heatmap extends StatelessWidget {
           Positioned(left: side, top: top, child: grid),
         ]),
       );
-    }));
+    })),
+    );
   }
 }
 
@@ -569,7 +647,7 @@ class HeatmapYear extends StatelessWidget {
     final labelStyle = AppTheme.f(9, weight: FontWeight.w600, color: gc.textTertiary);
     return Ltr(child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (weekdays)
-        Padding(
+        ExcludeSemantics(child: Padding(
           padding: const EdgeInsets.only(top: 16),
           child: Column(children: [
             for (var r = 0; r < 7; r++)
@@ -581,7 +659,7 @@ class HeatmapYear extends StatelessWidget {
                 child: Text(t.weekdayInitial(shiftDays(firstDay, r).weekday), style: labelStyle),
               ),
           ]),
-        ),
+        )),
       Expanded(
         child: ShaderMask(
           shaderCallback: (r) => const LinearGradient(

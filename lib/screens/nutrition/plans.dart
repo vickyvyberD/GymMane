@@ -518,6 +518,7 @@ class _PlanEditorState extends State<_PlanEditor> {
             ),
             const SizedBox(height: 4),
             Text(_planDetail(plan), style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+            FoodFlagRow(hits: fit.foodHitsIn(plan.items), maxLines: 2),
           ]),
         ),
       ]),
@@ -818,6 +819,7 @@ class _PlannedMeal extends StatelessWidget {
                 style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
             Text('${t.recipeItems(items.length)} · ${_energy(kcal)}',
                 style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+            FoodFlagRow(hits: fit.foodHitsIn(items), maxLines: 2),
           ]),
         ),
         Pressable(

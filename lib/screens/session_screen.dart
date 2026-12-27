@@ -23,6 +23,7 @@ import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
 import '../widgets/glass.dart';
 import '../widgets/liquid_notch.dart';
+import '../widgets/need_note.dart';
 import '../widgets/set_kind.dart';
 import '../widgets/share_cards.dart';
 import '../widgets/stopwatch_card.dart';
@@ -114,10 +115,10 @@ class SessionScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        s.manual ? _manualBar(context, gc, s) : _liveBar(gc, locked),
+        s.manual ? _manualBar(context, gc, s) : _liveBar(context, gc, locked),
         const SizedBox(height: 14),
         _progressStrip(context, gc, s, locked),
-        const SizedBox(height: 16),
+        const _RestVoice(child: SizedBox(height: 16, width: double.infinity)),
         if (s.deload) ...[
           _deloadNote(gc),
           const SizedBox(height: 14),
@@ -139,10 +140,10 @@ class SessionScreen extends StatelessWidget {
                       width: 104,
                       child: _guard(
                         locked,
-                        GestureDetector(
-                          onTap: () => showExercisePreview(context, def, details: true),
-                          child: ExerciseMedia(
-                              ex: def, height: 104, radius: 18, live: true, loops: loops),
+                        _howTo(
+                          def,
+                          () => showExercisePreview(context, def, details: true),
+                          ExerciseMedia(ex: def, height: 104, radius: 18, live: true, loops: loops),
                         ),
                       ),
                     ),
@@ -154,9 +155,10 @@ class SessionScreen extends StatelessWidget {
                 const SizedBox(height: 14),
                 _guard(
                   locked,
-                  GestureDetector(
-                    onTap: () => showExercisePreview(context, def, details: true),
-                    child: ExerciseMedia(ex: def, height: 170, live: true, loops: loops),
+                  _howTo(
+                    def,
+                    () => showExercisePreview(context, def, details: true),
+                    ExerciseMedia(ex: def, height: 170, live: true, loops: loops),
                   ),
                 ),
               ],
@@ -232,8 +234,8 @@ class SessionScreen extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 onTap: () => ex == null ? fit.openNoteEditor() : showWorkoutNoteEditor(context, ex.id),
                 child: Container(
-                  width: 46,
-                  height: 46,
+                  width: kTapSize,
+                  height: kTapSize,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(14),
@@ -247,11 +249,11 @@ class SessionScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Row(children: [
-          _circleBtn(gc, Ic.chevronLeft, fit.prevExercise, enabled: !locked && exIdx > 0),
+          _circleBtn(gc, t.a11yPrevExercise, Ic.chevronLeft, fit.prevExercise, enabled: !locked && exIdx > 0),
           const SizedBox(width: 10),
           Expanded(child: _mainAction(gc, ex, exIdx, s.exercises.length, locked)),
           const SizedBox(width: 10),
-          _circleBtn(gc, Ic.chevronRightBold, fit.nextExercise,
+          _circleBtn(gc, t.a11yNextExercise, Ic.chevronRightBold, fit.nextExercise,
               enabled: !locked && exIdx < s.exercises.length - 1),
         ]),
         const SizedBox(height: 10),
@@ -284,13 +286,13 @@ class SessionScreen extends StatelessWidget {
           child: Column(children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 10),
-              child: s.manual ? _manualBar(context, gc, s) : _liveBar(gc, locked),
+              child: s.manual ? _manualBar(context, gc, s) : _liveBar(context, gc, locked),
             ),
             Expanded(
               child: NotificationListener<ScrollNotification>(
                 onNotification: (_) => true,
                 child: SingleChildScrollView(
-                  padding: EdgeInsets.fromLTRB(16, 4, 16, 32 + bottom + (docked ? 84 : 0)),
+                  padding: EdgeInsets.fromLTRB(16, 4, 16, 32 + bottom + (docked ? (bigText(context) ? 150 : 84) : 0)),
                   child: _listActive(context, gc, s),
                 ),
               ),
@@ -310,7 +312,7 @@ class SessionScreen extends StatelessWidget {
               child: FadeTransition(opacity: a, child: child),
             ),
             child: fit.holding && fit.holdEx >= 0
-                ? KeyedSubtree(key: const ValueKey('hold'), child: _ticking(() => _holdDock(gc)))
+                ? KeyedSubtree(key: const ValueKey('hold'), child: _ticking(() => _holdDock(context, gc)))
                 : s.restRemaining != null
                     ? KeyedSubtree(key: const ValueKey('rest'), child: _restDock(context, gc, s))
                     : const SizedBox(key: ValueKey('none'), width: double.infinity),
@@ -325,8 +327,8 @@ class SessionScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _listStats(gc, s),
-        const SizedBox(height: 16),
+        _listStats(context, gc, s),
+        const _RestVoice(child: SizedBox(height: 16, width: double.infinity)),
         if (s.deload) ...[
           _deloadNote(gc),
           const SizedBox(height: 12),
@@ -350,24 +352,32 @@ class SessionScreen extends StatelessWidget {
     );
   }
 
-  Widget _listStats(GymColors gc, WorkoutSession s) {
+  Widget _listStats(BuildContext context, GymColors gc, WorkoutSession s) {
     final count = fit.sessionSetCount;
-    Widget stat(String label, Widget value) => Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            FitText(label, style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1)),
-            const SizedBox(height: 3),
-            value,
-          ]),
-        );
+    final big = bigText(context);
+    Widget stat(String label, Widget value) {
+      final block = MergeSemantics(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          FitText(label, style: AppTheme.f(10, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1)),
+          const SizedBox(height: 3),
+          value,
+        ]),
+      );
+      return big ? block : Expanded(child: block);
+    }
+
     final style = AppTheme.f(17, weight: FontWeight.w800, color: gc.text);
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(18)),
-      child: Row(children: [
-        stat(t.duration, _ticking(() => RollingText(fit.elapsedLabel, style: style))),
-        stat(t.volume, FitText('${fit.weightValue(fit.sessionVolumeKg)} ${fit.units}', style: style)),
-        stat(t.setsCaps, RollingText('${count.done}/${count.total}', style: style)),
-      ]),
+      child: () {
+        final stats = [
+          stat(t.duration, _ticking(() => RollingText(fit.elapsedLabel, style: style))),
+          stat(t.volume, FitText('${fit.weightValue(fit.sessionVolumeKg)} ${fit.units}', style: style)),
+          stat(t.setsCaps, RollingText('${count.done}/${count.total}', style: style)),
+        ];
+        return big ? Wrap(spacing: 26, runSpacing: 10, children: stats) : Row(children: stats);
+      }(),
     );
   }
 
@@ -395,22 +405,23 @@ class SessionScreen extends StatelessWidget {
             child: Row(children: [
               _guard(
                 locked,
-                GestureDetector(
-                  onTap: def == null ? null : () => showExercisePreview(context, def, details: true),
-                  child: SizedBox(
-                    width: 46,
-                    height: 46,
-                    child: def == null
-                        ? const SizedBox.shrink()
-                        : ExerciseMedia(ex: def, height: 46, radius: 12, live: false),
-                  ),
+                SizedBox(
+                  width: kTapSize,
+                  height: kTapSize,
+                  child: def == null
+                      ? null
+                      : _howTo(
+                          def,
+                          () => showExercisePreview(context, def, details: true),
+                          ExerciseMedia(ex: def, height: kTapSize, radius: 12, live: false),
+                        ),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(t.catalogName(ex.id, ex.name),
-                      maxLines: 2,
+                      maxLines: bigText(context) ? 5 : 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(16, weight: FontWeight.w800, color: done ? gc.sage : gc.text, height: 1.15)),
                   const SizedBox(height: 3),
@@ -433,6 +444,7 @@ class SessionScreen extends StatelessWidget {
                           style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary)),
                     ),
                   ]),
+                  MoveNoteLine(exerciseId: ex.id),
                 ]),
               ),
               _guard(
@@ -444,8 +456,8 @@ class SessionScreen extends StatelessWidget {
                     behavior: HitTestBehavior.opaque,
                     onTap: () => _listExerciseMenu(context, i),
                     child: SizedBox(
-                      width: 40,
-                      height: 44,
+                      width: kTapSize,
+                      height: kTapSize,
                       child: Icon(PhosphorIconsBold.dotsThree, size: 20, color: gc.textSecondary),
                     ),
                   ),
@@ -492,7 +504,7 @@ class SessionScreen extends StatelessWidget {
                   fit.addSet(i);
                 },
                 child: Container(
-                  height: 38,
+                  constraints: const BoxConstraints(minHeight: kTapSize),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(12)),
                   child: FittedBox(
@@ -622,6 +634,10 @@ class SessionScreen extends StatelessWidget {
                       Navigator.pop(sheet);
                       fit.toggleLightSession();
                     }),
+                OptionItem(t.easierRest, icon: PhosphorIconsRegular.windmill, onTap: () {
+                  Navigator.pop(sheet);
+                  _easeRest(context);
+                }),
                 if (s.exercises.length > 1)
                   OptionItem(t.dropExerciseAction, icon: PhosphorIconsRegular.trash, danger: true, onTap: () {
                     Navigator.pop(sheet);
@@ -637,6 +653,8 @@ class SessionScreen extends StatelessWidget {
 
   Widget _pillCell(
     GymColors gc,
+    String name,
+    String spoken,
     String value,
     VoidCallback dec,
     VoidCallback inc,
@@ -645,11 +663,19 @@ class SessionScreen extends StatelessWidget {
     bool big = false,
   }) =>
       Builder(
-        builder: (context) => GestureDetector(
+        builder: (context) => Semantics(
+          container: true,
+          button: true,
+          label: '$name, $spoken',
+          onTap: () => onEdit(context),
+          onIncrease: inc,
+          onDecrease: dec,
+          excludeSemantics: true,
+          child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => onEdit(context),
           child: SizedBox(
-            height: 44,
+            height: kTapSize,
             child: Center(
               child: Container(
                 height: big ? 42 : 34,
@@ -663,6 +689,7 @@ class SessionScreen extends StatelessWidget {
                 ),
               ),
             ),
+          ),
           ),
         ),
       );
@@ -695,7 +722,7 @@ class SessionScreen extends StatelessWidget {
           fit.copyPreviousSet(exIdx, j);
         },
         child: SizedBox(
-          height: 44,
+          height: kTapSize,
           child: Center(
             child: Container(
               height: 28,
@@ -735,8 +762,8 @@ class SessionScreen extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: live ? fit.stopHold : () => fit.startHoldAt(exIdx, j),
         child: SizedBox(
-          width: 44,
-          height: 44,
+          width: kTapSize,
+          height: kTapSize,
           child: Center(
             child: Container(
               width: 30,
@@ -752,7 +779,7 @@ class SessionScreen extends StatelessWidget {
   }
 
   Widget _dockFrame(GymColors gc, {required double progress, required Color tint, required Widget child}) => Container(
-        height: 72,
+        constraints: const BoxConstraints(minHeight: 72),
         decoration: BoxDecoration(
           color: gc.bgRaised2,
           borderRadius: BorderRadius.circular(22),
@@ -771,7 +798,10 @@ class SessionScreen extends StatelessWidget {
                 child: ColoredBox(color: tint.withValues(alpha: 0.16)),
               ),
             ),
-            Positioned.fill(child: child),
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 70),
+              child: Center(heightFactor: 1, child: child),
+            ),
           ]),
         ),
       );
@@ -785,9 +815,8 @@ class SessionScreen extends StatelessWidget {
           scale: 0.94,
           onTap: onTap,
           child: Container(
-            height: 44,
-            constraints: const BoxConstraints(minWidth: 44),
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            constraints: const BoxConstraints(minWidth: kTapSize, minHeight: kTapSize),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: strong ? gc.ember : gc.bgRaised,
@@ -795,9 +824,13 @@ class SessionScreen extends StatelessWidget {
             ),
             child: icon != null
                 ? Icon(icon, size: 16, color: strong ? gc.onEmber : gc.text)
-                : Text(label,
-                    maxLines: 1,
-                    style: AppTheme.f(13, weight: FontWeight.w800, color: strong ? gc.onEmber : gc.text)),
+                : Center(
+                    widthFactor: 1,
+                    heightFactor: 1,
+                    child: Text(label,
+                        maxLines: 1,
+                        style: AppTheme.f(13, weight: FontWeight.w800, color: strong ? gc.onEmber : gc.text)),
+                  ),
           ),
         ),
       );
@@ -816,36 +849,42 @@ class SessionScreen extends StatelessWidget {
             gc,
             progress: left / total,
             tint: gc.accent,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Row(children: [
-                _dockButton(gc, '−15', () => fit.nudgeRest(-15), semantic: t.decrease),
-                Expanded(
-                  child: Semantics(
-                    button: true,
-                    label: t.restTimer,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => _editRest(context, s),
-                      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            child: _dockLayout(
+              context,
+              before: [
+                _dockButton(gc, '−15', () => fit.nudgeRest(-15), semantic: '${t.a11yDecrease(t.restTimer)}, 15'),
+              ],
+              middle: Semantics(
+                button: true,
+                label: t.restTimer,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _editRest(context, s),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: kTapSize),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
                         FitText((s.restSwitch ? t.switchSides : t.liveResting).toUpperCase(),
                             style: AppTheme.f(9.5, weight: FontWeight.w800, color: gc.accent, letterSpacing: 1.2)),
                         RollingText(clockLabel(left),
                             style: AppTheme.f(24, weight: FontWeight.w800, color: gc.text, height: 1.1)),
-                      ]),
+                      ],
                     ),
                   ),
                 ),
-                _dockButton(gc, '+15', () => fit.nudgeRest(15), semantic: t.increase),
-                const SizedBox(width: 8),
+              ),
+              after: [
+                _dockButton(gc, '+15', () => fit.nudgeRest(15), semantic: '${t.a11yIncrease(t.restTimer)}, 15'),
                 _dockButton(gc, t.skipShort, fit.skipRest, strong: true),
-              ]),
+              ],
             ),
           );
         }),
       );
 
-  Widget _holdDock(GymColors gc) {
+  Widget _holdDock(BuildContext context, GymColors gc) {
     final lead = fit.holdLead;
     final over = fit.holdOvertime;
     final left = over ? 0 : (lead > 0 ? lead : fit.holdRemaining ?? 0);
@@ -867,27 +906,57 @@ class SessionScreen extends StatelessWidget {
       gc,
       progress: 1 - left / total,
       tint: gc.ember,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Row(children: [
+      child: _dockLayout(
+        context,
+        before: [
           _dockButton(gc, '', fit.toggleHoldPause,
               semantic: fit.holdPaused ? t.resumeWorkout : t.pauseWorkout,
               icon: fit.holdPaused ? PhosphorIconsFill.play : PhosphorIconsFill.pause),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-              FitText(
-                  [label.toUpperCase(), if (ex != null) t.catalogName(ex.id, ex.name)].join(' · '),
-                  style: AppTheme.f(9.5, weight: FontWeight.w800, color: gc.ember, letterSpacing: 1)),
-              RollingText(over ? '+${clockLabel(fit.holdExtra)}' : clockLabel(left),
-                  style: AppTheme.f(24, weight: FontWeight.w800, color: gc.text, height: 1.1)),
-            ]),
-          ),
+        ],
+        middle: Padding(
+          padding: const EdgeInsetsDirectional.only(start: 10),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+            FitText(
+                [label.toUpperCase(), if (ex != null) t.catalogName(ex.id, ex.name)].join(' · '),
+                style: AppTheme.f(9.5, weight: FontWeight.w800, color: gc.ember, letterSpacing: 1)),
+            RollingText(over ? '+${clockLabel(fit.holdExtra)}' : clockLabel(left),
+                style: AppTheme.f(24, weight: FontWeight.w800, color: gc.text, height: 1.1)),
+          ]),
+        ),
+        after: [
           _dockButton(gc, fit.holdPaused ? t.finishHoldNow : t.stopLabel,
               fit.holdPaused ? fit.completeHold : fit.stopHold,
               strong: true),
-        ]),
+        ],
       ),
+    );
+  }
+
+  Widget _howTo(Exercise ex, VoidCallback onTap, Widget media) => Semantics(
+        container: true,
+        button: true,
+        label: '${sentenceCase(t.howTo)}: ${exerciseName(ex)}',
+        child: GestureDetector(onTap: onTap, child: media),
+      );
+
+  Widget _dockLayout(BuildContext context,
+      {required List<Widget> before, required Widget middle, required List<Widget> after}) {
+    Widget gapped(List<Widget> items) => Row(mainAxisSize: MainAxisSize.min, children: [
+          for (final (i, w) in items.indexed) ...[if (i > 0) const SizedBox(width: 8), w],
+        ]);
+    if (!bigText(context)) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Row(children: [gapped(before), Expanded(child: middle), gapped(after)]),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        middle,
+        const SizedBox(height: 8),
+        FittedBox(fit: BoxFit.scaleDown, child: gapped([...before, ...after])),
+      ]),
     );
   }
 
@@ -929,39 +998,38 @@ class SessionScreen extends StatelessWidget {
         ],
         Text(ex == null ? '' : t.catalogName(ex.id, ex.name),
             style: AppTheme.f(26, weight: FontWeight.w700, color: gc.text)),
-        const SizedBox(height: 8),
-        Row(children: [
+        Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
           Container(
+            margin: const EdgeInsets.symmetric(vertical: 10),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(color: gc.emberSoft, borderRadius: BorderRadius.circular(100)),
             child: Text(muscleLabel(ex?.primary ?? ''),
                 style: AppTheme.f(12, weight: FontWeight.w600, color: gc.ember)),
           ),
-          if (ex != null && !fit.sessionPaused && fit.session?.manual != true) ...[
-            const SizedBox(width: 8),
+          if (ex != null && !fit.sessionPaused && fit.session?.manual != true)
             Semantics(
               button: true,
               label: t.swapExercise,
               child: Pressable(
                 scale: 0.94,
                 onTap: () => showSwapExerciseSheet(context, fit.session!.currentIndex),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(100),
-                    border: Border.all(color: gc.border),
+                child: TapBox(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(100),
+                      border: Border.all(color: gc.border),
+                    ),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(PhosphorIconsRegular.arrowsLeftRight, size: 12, color: gc.textSecondary),
+                      const SizedBox(width: 5),
+                      Text(t.swapShort, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
+                    ]),
                   ),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    Icon(PhosphorIconsRegular.arrowsLeftRight, size: 12, color: gc.textSecondary),
-                    const SizedBox(width: 5),
-                    Text(t.swapShort, style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
-                  ]),
                 ),
               ),
             ),
-          ],
-          if (ex != null && fit.modeOf(ex.id).isEmpty) ...[
-            const SizedBox(width: 8),
+          if (ex != null && fit.modeOf(ex.id).isEmpty)
             ValueListenableBuilder<Set<String>>(
               valueListenable: _clocks,
               builder: (_, open, _) {
@@ -976,26 +1044,26 @@ class SessionScreen extends StatelessWidget {
                       HapticFeedback.selectionClick();
                       _toggleClock(ex.id);
                     },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: on ? gc.bgRaised2 : null,
-                        borderRadius: BorderRadius.circular(100),
-                        border: Border.all(color: on ? gc.bgRaised2 : gc.border),
+                    child: TapBox(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: on ? gc.bgRaised2 : null,
+                          borderRadius: BorderRadius.circular(100),
+                          border: Border.all(color: on ? gc.bgRaised2 : gc.border),
+                        ),
+                        child: Icon(on ? PhosphorIconsFill.timer : PhosphorIconsRegular.timer,
+                            size: 13, color: on ? gc.text : gc.textSecondary),
                       ),
-                      child: Icon(on ? PhosphorIconsFill.timer : PhosphorIconsRegular.timer,
-                          size: 13, color: on ? gc.text : gc.textSecondary),
                     ),
                   ),
                 );
               },
             ),
-          ],
-          if (ex != null && !WorkoutNoteStrip.offers(ex.id, slot: ex.routineSlot)) ...[
-            const SizedBox(width: 8),
+          if (ex != null && !WorkoutNoteStrip.offers(ex.id, slot: ex.routineSlot))
             WorkoutNoteChip(exerciseId: ex.id),
-          ],
         ]),
+        if (ex != null) MoveNoteLine(exerciseId: ex.id, top: 0),
         if (ex != null && fit.modeOf(ex.id).isEmpty)
           ValueListenableBuilder<Set<String>>(
             valueListenable: _clocks,
@@ -1049,7 +1117,14 @@ class SessionScreen extends StatelessWidget {
           children: [
             Row(children: [
               Expanded(
-                child: Row(children: [
+                child: bigText(context)
+                    ? Text(
+                        [
+                          fit.sessionProgressLabel,
+                          if (fit.sessionVolumeKg > 0) '${fit.weightValue(fit.sessionVolumeKg)} ${fit.units}',
+                        ].join(' · '),
+                        style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary))
+                    : Row(children: [
                   Flexible(
                     child: Text(fit.sessionProgressLabel,
                         maxLines: 1,
@@ -1076,10 +1151,15 @@ class SessionScreen extends StatelessWidget {
                     onTap: () => showSessionMusclesSheet(context),
                     child: Padding(
                       padding: const EdgeInsetsDirectional.only(start: 8, end: 10),
-                      child: MiniBody(
-                        sets: fit.sessionMuscleSets.planned,
-                        done: fit.sessionMuscleSets.done,
-                        height: 28,
+                      child: SizedBox(
+                        height: kTapSize,
+                        child: Center(
+                          child: MiniBody(
+                            sets: fit.sessionMuscleSets.planned,
+                            done: fit.sessionMuscleSets.done,
+                            height: 28,
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -1092,7 +1172,7 @@ class SessionScreen extends StatelessWidget {
                       style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
                 ]),
             ]),
-            const SizedBox(height: 9),
+            const SizedBox(height: 2),
             _strip(gc, s),
           ],
         ),
@@ -1184,7 +1264,10 @@ class SessionScreen extends StatelessWidget {
           j,
           animation,
         ),
-        itemBuilder: (_, j) => KeyedSubtree(key: ObjectKey(ex.sets[j]), child: row(j)),
+        itemBuilder: (_, j) => KeyedSubtree(
+          key: ObjectKey(ex.sets[j]),
+          child: Semantics(label: '${t.set} ${j + 1}', explicitChildNodes: true, child: row(j)),
+        ),
       );
 
   Widget _swipeSet(BuildContext context, GymColors gc, int exIdx, int j, SessionSet st,
@@ -1317,13 +1400,13 @@ class SessionScreen extends StatelessWidget {
     if (ok) fit.removeSessionExercise(exIdx);
   }
 
-  static const _numCol = 26.0;
-  static const _checkCol = 40.0;
-  static const _gap = 10.0;
+  static const _numCol = 34.0;
+  static const _checkCol = kTapSize;
+  static const _gap = 6.0;
   static const _tightGap = 6.0;
   static const _effortCol = 36.0;
   static const _cardPad = 8.0;
-  static const _rowPad = 14.0;
+  static const _rowPad = 8.0;
   static const _prevFlex = 6;
   static const _cellFlex = 5;
 
@@ -1378,7 +1461,7 @@ class SessionScreen extends StatelessWidget {
         },
       );
 
-  Widget _liveBar(GymColors gc, bool locked) {
+  Widget _liveBar(BuildContext context, GymColors gc, bool locked) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -1396,17 +1479,20 @@ class SessionScreen extends StatelessWidget {
                     color: fit.sessionPaused ? gc.textTertiary : gc.ember, shape: BoxShape.circle),
               ),
               const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  fit.sessionPaused ? t.paused : t.inProgress,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(12,
-                      weight: FontWeight.w600,
-                      color: fit.sessionPaused ? gc.textTertiary : gc.ember,
-                      letterSpacing: 0.4),
+              if (bigText(context))
+                Semantics(label: fit.sessionPaused ? t.paused : t.inProgress, child: const SizedBox(width: 1, height: 20))
+              else
+                Flexible(
+                  child: Text(
+                    fit.sessionPaused ? t.paused : t.inProgress,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.f(12,
+                        weight: FontWeight.w600,
+                        color: fit.sessionPaused ? gc.textTertiary : gc.ember,
+                        letterSpacing: 0.4),
+                  ),
                 ),
-              ),
             ]),
           ),
         Row(children: [
@@ -1423,8 +1509,8 @@ class SessionScreen extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 onTap: () => _setLock(true),
                 child: SizedBox(
-                  width: 44,
-                  height: 48,
+                  width: kTapSize,
+                  height: kTapSize,
                   child: Center(
                     child: Container(
                       width: 36,
@@ -1449,8 +1535,8 @@ class SessionScreen extends StatelessWidget {
               behavior: HitTestBehavior.opaque,
               onTap: fit.toggleSessionPause,
               child: SizedBox(
-                width: 44,
-                height: 48,
+                width: kTapSize,
+                height: kTapSize,
                 child: Align(
                   alignment: AlignmentDirectional.centerEnd,
                   child: Container(
@@ -1578,6 +1664,8 @@ class SessionScreen extends StatelessWidget {
     final big = !list && !_showsEffort(mode) && count <= 2;
     Widget step(
       GymColors gc,
+      String name,
+      String spoken,
       String value,
       VoidCallback dec,
       VoidCallback inc,
@@ -1585,10 +1673,12 @@ class SessionScreen extends StatelessWidget {
       required void Function(BuildContext) onEdit,
     }) =>
         list || count > 2
-            ? _pillCell(gc, value, dec, inc, minW, onEdit: onEdit, big: !list)
-            : _miniStepper(gc, value, dec, inc, big ? minW * 1.25 : minW, onEdit: onEdit, big: big);
+            ? _pillCell(gc, name, spoken, value, dec, inc, minW, onEdit: onEdit, big: !list)
+            : _miniStepper(gc, name, spoken, value, dec, inc, big ? minW * 1.25 : minW, onEdit: onEdit, big: big);
     Widget repsStep() => step(
           gc,
+          sentenceCase(t.repsTitle),
+          '${st.reps}',
           '${st.reps}',
           () => fit.bumpSessionReps(exIdx, j, -1),
           () => fit.bumpSessionReps(exIdx, j, 1),
@@ -1606,6 +1696,8 @@ class SessionScreen extends StatelessWidget {
         );
     Widget repsLeft() => step(
           gc,
+          sentenceCase(t.repsLeftTitle),
+          '${st.reps}',
           '${st.reps}',
           () => fit.bumpSessionReps(exIdx, j, -1),
           () => fit.bumpSessionReps(exIdx, j, 1),
@@ -1623,6 +1715,8 @@ class SessionScreen extends StatelessWidget {
         );
     Widget repsRight() => step(
           gc,
+          sentenceCase(t.repsRightTitle),
+          '${st.repsR ?? st.reps}',
           '${st.repsR ?? st.reps}',
           () => fit.bumpSessionRepsRight(exIdx, j, -1),
           () => fit.bumpSessionRepsRight(exIdx, j, 1),
@@ -1640,6 +1734,8 @@ class SessionScreen extends StatelessWidget {
         );
     Widget weight() => step(
           gc,
+          sentenceCase(t.weightLabel),
+          '${fit.weightValueFor(exId, st.weight)} ${fit.unitsFor(exId)}',
           fit.weightValueFor(exId, st.weight),
           () => fit.bumpSessionWeight(exIdx, j, -1),
           () => fit.bumpSessionWeight(exIdx, j, 1),
@@ -1664,6 +1760,8 @@ class SessionScreen extends StatelessWidget {
         );
     Widget time() => step(
           gc,
+          sentenceCase(t.timeCol),
+          durationLabel(st.sec ?? 0),
           durationLabel(st.sec ?? 0),
           () => fit.bumpSessionSeconds(exIdx, j, cardio ? -60 : -15),
           () => fit.bumpSessionSeconds(exIdx, j, cardio ? 60 : 15),
@@ -1692,6 +1790,8 @@ class SessionScreen extends StatelessWidget {
         );
     Widget distance() => step(
           gc,
+          sentenceCase(t.distanceTitle(fit.distanceUnitFor(exId))),
+          fit.distanceValueFor(exId, st.km ?? 0),
           fit.distanceValueFor(exId, st.km ?? 0),
           () => fit.bumpSessionDistance(exIdx, j, -1),
           () => fit.bumpSessionDistance(exIdx, j, 1),
@@ -1729,6 +1829,7 @@ class SessionScreen extends StatelessWidget {
     return Builder(
       builder: (ctx) => GestureDetector(
         behavior: HitTestBehavior.translucent,
+        excludeFromSemantics: true,
         onLongPress: locked
             ? null
             : () {
@@ -1744,7 +1845,7 @@ class SessionScreen extends StatelessWidget {
     final gap = SizedBox(width: effort ? _tightGap : _gap);
     final cell = list ? _cellFlex : 1;
     return Row(children: [
-      const SizedBox(width: _numCol),
+      const SizedBox(width: _rowPad + _numCol),
       if (list) ...[gap, const Expanded(flex: _prevFlex, child: SizedBox.shrink())],
       gap,
       Expanded(
@@ -1767,9 +1868,10 @@ class SessionScreen extends StatelessWidget {
     final gap = effort ? _tightGap : _gap;
     final goal = st.done || mode == 'cardio' || mode == 'time' ? null : st.goal;
     final cells = _cells(gc, exIdx, j, st, mode, repsOnly, list: list);
+    const pad = _rowPad;
     return Container(
       margin: const EdgeInsets.only(bottom: 2),
-      padding: EdgeInsets.symmetric(horizontal: list ? 8 : _rowPad, vertical: list ? 4 : 10),
+      padding: EdgeInsetsDirectional.fromSTEB(0, list ? 4 : 2, pad, list ? 4 : 2),
       decoration: BoxDecoration(
         color: st.done ? gc.sageSoft : Colors.transparent,
         borderRadius: BorderRadius.circular(14),
@@ -1777,29 +1879,35 @@ class SessionScreen extends StatelessWidget {
       child: Column(mainAxisSize: MainAxisSize.min, children: [
       Row(children: [
         SizedBox(
-          width: _numCol,
+          width: pad + _numCol + gap,
+          height: kTapSize,
           child: Builder(
             builder: (ctx) => Semantics(
+              container: true,
               button: true,
-              label: t.setType,
+              label: '${t.set} ${j + 1}, ${t.setType}',
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: locked ? null : () => _kindSheet(ctx, exIdx, j, st.kind),
                 child: _NumberHandle(
                   index: j,
                   enabled: !locked,
-                  child: _setBadge(gc, exIdx, j, st),
+                  child: ExcludeSemantics(
+                    child: Container(
+                      color: Colors.transparent,
+                      padding: EdgeInsetsDirectional.only(start: pad, end: gap),
+                      alignment: Alignment.center,
+                      child: SizedBox(width: _numCol, child: _setBadge(gc, exIdx, j, st)),
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
         ),
-        if (list) ...[
-          SizedBox(width: gap),
-          Expanded(flex: _prevFlex, child: _prevCell(gc, exIdx, j, prev, locked)),
-        ],
-        for (final cell in cells) ...[
-          SizedBox(width: gap),
+        if (list) Expanded(flex: _prevFlex, child: _prevCell(gc, exIdx, j, prev, locked)),
+        for (final (c, cell) in cells.indexed) ...[
+          if (list || c > 0) SizedBox(width: gap),
           Expanded(flex: list ? _cellFlex : 1, child: cell),
         ],
         if (effort) ...[
@@ -1818,8 +1926,8 @@ class SessionScreen extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             onTap: () => list ? fit.toggleSetAt(exIdx, j) : fit.toggleSet(exIdx, j),
             child: SizedBox(
-              width: 44,
-              height: 44,
+              width: kTapSize,
+              height: kTapSize,
               child: Center(
                 child: Stack(clipBehavior: Clip.none, children: [
                   Container(
@@ -1881,7 +1989,7 @@ class SessionScreen extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: locked ? null : () => _editEffort(ctx, exIdx, j, rpe),
           child: SizedBox(
-            height: 44,
+            height: kTapSize,
             child: Center(
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 220),
@@ -1925,22 +2033,25 @@ class SessionScreen extends StatelessWidget {
     fit.setSessionRpe(exIdx, j, v.isNaN ? null : (rir ? 10 - v : v));
   }
 
-  Widget _dashedAction(GymColors gc, String label, VoidCallback onTap, {IconData? icon}) => GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
+  Widget _dashedAction(GymColors gc, String label, VoidCallback onTap, {IconData? icon}) => Semantics(
+        button: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: kTapSize),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            alignment: Alignment.center,
+            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               if (icon != null) ...[
                 Icon(icon, size: 14, color: gc.textSecondary),
                 const SizedBox(width: 6),
               ],
-              Text(label, maxLines: 1, style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.textSecondary)),
+              Flexible(
+                child: Text(label,
+                    textAlign: TextAlign.center,
+                    style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.textSecondary)),
+              ),
             ]),
           ),
         ),
@@ -2144,8 +2255,11 @@ class SessionScreen extends StatelessWidget {
       ),
     );
   }
+
   Widget _miniStepper(
     GymColors gc,
+    String name,
+    String spoken,
     String value,
     VoidCallback dec,
     VoidCallback inc,
@@ -2153,51 +2267,71 @@ class SessionScreen extends StatelessWidget {
     required void Function(BuildContext) onEdit,
     bool big = false,
   }) {
-    Widget b(String g, String semantic, VoidCallback t) => Semantics(
+    Widget button(String glyph, String label, VoidCallback onTap) => Semantics(
+          container: true,
           button: true,
-          label: semantic,
+          label: '$label, $spoken',
+          onTap: onTap,
+          excludeSemantics: true,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: t,
+            onTap: onTap,
             child: SizedBox(
-              width: 34,
-              height: 44,
+              height: kTapSize,
               child: Center(
                 child: Container(
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(8)),
+                  height: 34,
+                  margin: const EdgeInsets.symmetric(horizontal: 3),
+                  constraints: const BoxConstraints(minWidth: 34),
+                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(10)),
                   alignment: Alignment.center,
-                  child: Text(g, style: TextStyle(color: gc.text, fontSize: 17, height: 1)),
+                  child: Text(glyph,
+                      textScaler: TextScaler.noScaling,
+                      style: TextStyle(color: gc.text, fontSize: 18, height: 1)),
                 ),
               ),
             ),
           ),
         );
     return Builder(
-      builder: (context) => FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            b('–', t.decrease, dec),
-            SizedBox(width: big ? 0 : 3),
-            GestureDetector(
+      builder: (context) => LayoutBuilder(builder: (context, box) {
+        final less = button('–', t.a11yDecrease(name), dec);
+        final more = button('+', t.a11yIncrease(name), inc);
+        final wide = box.maxWidth >= kTapSize * 2 + minW * 1.6;
+        final amount = Semantics(
+          container: true,
+          button: true,
+          label: '$name, $spoken',
+          onTap: () => onEdit(context),
+          onIncrease: inc,
+          onDecrease: dec,
+          excludeSemantics: true,
+          child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => onEdit(context),
             child: Container(
-              constraints: BoxConstraints(minWidth: minW),
-              padding: const EdgeInsets.symmetric(vertical: 4),
+              constraints: BoxConstraints(minWidth: minW, minHeight: kTapSize),
               alignment: Alignment.center,
-              child: RollingText(value,
-                  style: AppTheme.f(big ? 24 : 15, weight: big ? FontWeight.w800 : FontWeight.w700, color: gc.text)),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: RollingText(value,
+                    style: AppTheme.f(big ? 24 : 17, weight: big ? FontWeight.w800 : FontWeight.w700, color: gc.text)),
+              ),
             ),
           ),
-          SizedBox(width: big ? 0 : 3),
-          b('+', t.increase, inc),
-        ],
-        ),
-      ),
+        );
+        if (wide) {
+          return Row(children: [
+            SizedBox(width: kTapSize, child: less),
+            Expanded(child: amount),
+            SizedBox(width: kTapSize, child: more),
+          ]);
+        }
+        return Column(mainAxisSize: MainAxisSize.min, children: [
+          amount,
+          Row(children: [Expanded(child: less), Expanded(child: more)]),
+        ]);
+      }),
     );
   }
 
@@ -2371,19 +2505,22 @@ class SessionScreen extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: kTapSize),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
             child: Text(label,
                 textAlign: TextAlign.center,
-                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textTertiary)),
+                style: AppTheme.f(12, weight: FontWeight.w600, color: gc.textSecondary)),
           ),
         ),
       );
 
-  Widget _circleBtn(GymColors gc, List<IconPath> icon, VoidCallback onTap, {bool enabled = true}) {
+  Widget _circleBtn(GymColors gc, String label, List<IconPath> icon, VoidCallback onTap, {bool enabled = true}) {
     return Semantics(
       button: true,
       enabled: enabled,
+      label: label,
       child: GestureDetector(
         onTap: enabled ? onTap : null,
         child: Container(
@@ -2403,7 +2540,7 @@ class SessionScreen extends StatelessWidget {
 
   Widget _complete(BuildContext context, GymColors gc) {
     final prs = fit.gamification ? fit.summaryPrs : 0;
-    final streak = fit.currentStreak;
+    final streak = fit.shownStreak;
     final goalHit = fit.goalPct >= 100;
     final vsLast = fit.summaryVsLast;
     final vol = fit.summaryVolumeKg;
@@ -3458,6 +3595,7 @@ void showSessionOverview(BuildContext context) {
                     detail: t.lightSessionHint,
                     trailing: TinySwitch(on: s.deload),
                     onTap: fit.toggleLightSession),
+                OptionItem(t.easierRest, icon: PhosphorIconsRegular.windmill, onTap: () => _easeRest(sheet)),
               ]),
               const SizedBox(height: 10),
               Text(t.dragToReorder,
@@ -3469,6 +3607,12 @@ void showSessionOverview(BuildContext context) {
       },
     ),
   );
+}
+
+void _easeRest(BuildContext context) {
+  HapticFeedback.selectionClick();
+  fit.easeSession();
+  showNotchToast(context, t.easierRestDone, icon: PhosphorIconsFill.feather, accent: context.gc.sage);
 }
 
 class _OverviewList extends StatefulWidget {
@@ -3606,8 +3750,8 @@ Widget _overviewRow(BuildContext sheet, GymColors gc, WorkoutSession s, int i) {
                   if (e.linkedNext) HapticFeedback.selectionClick();
                 },
                 child: SizedBox(
-                  width: 38,
-                  height: 44,
+                  width: kTapSize,
+                  height: kTapSize,
                   child: Icon(e.linkedNext ? PhosphorIconsBold.link : PhosphorIconsRegular.link,
                       size: 17, color: e.linkedNext ? gc.ember : gc.textTertiary),
                 ),
@@ -3617,7 +3761,7 @@ Widget _overviewRow(BuildContext sheet, GymColors gc, WorkoutSession s, int i) {
             index: i,
             child: SizedBox(
               width: 40,
-              height: 44,
+              height: kTapSize,
               child: Icon(PhosphorIconsRegular.dotsSixVertical, size: 18, color: gc.textTertiary),
             ),
           ),
@@ -3679,6 +3823,41 @@ class _LockGuardState extends State<_LockGuard> {
   }
 }
 
+class _RestVoice extends StatefulWidget {
+  const _RestVoice({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_RestVoice> createState() => _RestVoiceState();
+}
+
+class _RestVoiceState extends State<_RestVoice> {
+  bool _rested = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: fit,
+      child: widget.child,
+      builder: (_, child) {
+        final resting = fit.session?.restRemaining != null;
+        _rested = _rested || resting;
+        return Semantics(
+          container: true,
+          liveRegion: true,
+          label: resting
+              ? t.a11yRestStarted(clockLabel(fit.restTotal))
+              : _rested
+                  ? t.a11yRestOver
+                  : '',
+          child: child,
+        );
+      },
+    );
+  }
+}
+
 class _HoldToUnlock extends StatefulWidget {
   const _HoldToUnlock({required this.onUnlock});
 
@@ -3731,7 +3910,11 @@ class _HoldToUnlockState extends State<_HoldToUnlock> with SingleTickerProviderS
     return Semantics(
       button: true,
       label: t.unlockWorkout,
-      hint: t.holdToUnlock,
+      onTap: () {
+        HapticFeedback.mediumImpact();
+        widget.onUnlock();
+      },
+      excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: (_) => _down(),
@@ -3744,6 +3927,7 @@ class _HoldToUnlockState extends State<_HoldToUnlock> with SingleTickerProviderS
             return Transform.scale(
               scale: 1 - 0.04 * v,
               child: Container(
+                constraints: const BoxConstraints(minHeight: kTapSize),
                 padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
                 decoration: BoxDecoration(
                   color: gc.emberSoft,
@@ -3770,7 +3954,7 @@ class _HoldToUnlockState extends State<_HoldToUnlock> with SingleTickerProviderS
                   Flexible(
                     child: Text(
                       t.holdToUnlock,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.f(12, weight: FontWeight.w800, color: gc.ember),
                     ),

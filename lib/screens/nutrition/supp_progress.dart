@@ -62,10 +62,12 @@ class _SuppProgressSheetState extends State<_SuppProgressSheet> {
         const SizedBox(height: 16),
       ],
       Row(children: [
-        Expanded(child: _stat(gc, t.suppStreakNow, t.suppDaysN(streak.current))),
-        const SizedBox(width: 8),
-        Expanded(child: _stat(gc, t.suppStreakBest, t.suppDaysN(streak.best))),
-        const SizedBox(width: 8),
+        if (fit.showStreaks) ...[
+          Expanded(child: _stat(gc, t.suppStreakNow, t.suppDaysN(streak.current))),
+          const SizedBox(width: 8),
+          Expanded(child: _stat(gc, t.suppStreakBest, t.suppDaysN(streak.best))),
+          const SizedBox(width: 8),
+        ],
         Expanded(child: _stat(gc, thisMonth ? t.suppThisMonth : t.monthName(_month.month), pct == null ? '–' : '$pct %')),
       ]),
       const SizedBox(height: 18),

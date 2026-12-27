@@ -376,7 +376,7 @@ Future<bool?> mergeBackupZip(Uint8List zipBytes, {required bool incomingNewer, S
     await undo();
     return null;
   }
-  if (!fit.tryApplyBackup(merged)) {
+  if (!fit.tryApplyBackup(merged, replaceFoodNeeds: true)) {
     await undo();
     return null;
   }

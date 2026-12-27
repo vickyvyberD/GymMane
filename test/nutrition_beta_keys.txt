@@ -141,7 +141,6 @@ fastLeft
 fastDoneLabel
 fastIdle
 fastLast
-fastStreak
 fastReached
 fastEndsAt
 fastSince

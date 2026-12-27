@@ -92,8 +92,7 @@ class _WatchSheetState extends State<_WatchSheet> {
         ]),
       ),
       const SizedBox(height: 12),
-      Semantics(
-        toggled: link.on,
+      MergeSemantics(
         child: Pressable(
           onTap: () {
             HapticFeedback.selectionClick();

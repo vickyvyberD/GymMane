@@ -450,6 +450,7 @@ void showPlatesSheet(BuildContext context, GymPlace place) {
                 ToolRow(
                   label: t.barWeight,
                   control: StepperControl(
+                    label: t.barWeight,
                     value: ltr('${fmt(bar)} ${fit.units}'),
                     minWidth: 66,
                     btnSize: 28,
@@ -503,6 +504,7 @@ Widget _plateRow(GymColors gc, String placeId, GymPlace place, double size,
   return ToolRow(
     label: ltr('${fmt(size)} ${fit.units}'),
     control: StepperControl(
+      label: ltr('${fmt(size)} ${fit.units}'),
       value: '$pairs',
       minWidth: 34,
       btnSize: 28,

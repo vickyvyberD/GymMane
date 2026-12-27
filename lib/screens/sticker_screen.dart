@@ -697,15 +697,16 @@ class _StickerEditorState extends State<StickerEditor> with SingleTickerProvider
           ]),
           const SizedBox(height: 12),
           Row(children: [
-            SegToggle([
-              SegOption(t.stickerWorkout, !_streak, () => setState(() => _streak = false)),
-              SegOption(t.stickerStreak, _streak, () => setState(() {
-                    _streak = true;
-                    for (final l in _layers) {
-                      if (l.look >= kShareClassic) l.look = 0;
-                    }
-                  })),
-            ]),
+            if (fit.showStreaks)
+              SegToggle([
+                SegOption(t.stickerWorkout, !_streak, () => setState(() => _streak = false)),
+                SegOption(t.stickerStreak, _streak, () => setState(() {
+                      _streak = true;
+                      for (final l in _layers) {
+                        if (l.look >= kShareClassic) l.look = 0;
+                      }
+                    })),
+              ]),
             const Spacer(),
             if (_canAnimate) ...[
               Pill(

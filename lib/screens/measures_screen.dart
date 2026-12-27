@@ -315,6 +315,7 @@ class _MeasureTile extends StatelessWidget {
             if (series.length > 1) ...[
               const SizedBox(height: 10),
               Sparkline(
+                name: fit.measureTitle(measureKey),
                 values: series,
                 height: 26,
                 color: gc.accent,

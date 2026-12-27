@@ -1972,7 +1972,6 @@
   "fastDoneLabel": "به هدف رسیدی",
   "fastIdle": "بعد از آخرین وعده‌ات شروعش کن",
   "fastLast": "آخرین روزه: {time}",
-  "fastStreak": "{n} بار پشت سر هم",
   "fastReached": "{time} بیشتر از هدفت",
   "fastEndsAt": "ساعت {time} تمام می‌شود",
   "fastSince": "از {time}",

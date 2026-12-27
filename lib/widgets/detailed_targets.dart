@@ -113,17 +113,20 @@ class DetailedTargetField extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              Flexible(child: kicker),
-              const SizedBox(width: 4),
-              Icon(PhosphorIconsRegular.pencilSimple, size: 11, color: gc.textTertiary),
-            ]),
-            const SizedBox(height: 5),
-            value,
-          ],
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                Flexible(child: kicker),
+                const SizedBox(width: 4),
+                Icon(PhosphorIconsRegular.pencilSimple, size: 11, color: gc.textTertiary),
+              ]),
+              const SizedBox(height: 5),
+              value,
+            ],
+          ),
         ),
       ),
     );

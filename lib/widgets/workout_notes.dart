@@ -92,13 +92,15 @@ class WorkoutNoteChip extends StatelessWidget {
           HapticFeedback.selectionClick();
           showWorkoutNoteEditor(context, exerciseId);
         },
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(100),
-            border: Border.all(color: gc.border),
+        child: TapBox(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(100),
+              border: Border.all(color: gc.border),
+            ),
+            child: Icon(PhosphorIconsRegular.pushPin, size: 13, color: gc.textSecondary),
           ),
-          child: Icon(PhosphorIconsRegular.pushPin, size: 13, color: gc.textSecondary),
         ),
       ),
     );

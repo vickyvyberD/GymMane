@@ -1972,7 +1972,6 @@
   "fastDoneLabel": "達成目標",
   "fastIdle": "在最後一餐之後開始",
   "fastLast": "上次斷食：{time}",
-  "fastStreak": "連續 {n} 次",
   "fastReached": "超過目標 {time}",
   "fastEndsAt": "{time} 結束",
   "fastSince": "自 {time} 起",

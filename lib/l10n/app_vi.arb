@@ -1948,7 +1948,6 @@
   "fastDoneLabel": "Đã đạt mục tiêu",
   "fastIdle": "Bắt đầu sau bữa ăn cuối cùng",
   "fastLast": "Lần nhịn gần nhất: {time}",
-  "fastStreak": "{n} lần liên tiếp",
   "fastReached": "Vượt mục tiêu {time}",
   "fastEndsAt": "Kết thúc lúc {time}",
   "fastSince": "Từ {time}",

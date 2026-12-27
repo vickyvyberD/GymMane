@@ -1,0 +1,372 @@
+need	kind	detail	text	source	url
+lowback	hint		Every lift stays open to you. Supported moves come first, and heavy bending or twisting is flagged.		
+lowback	tip		Exercise probably eases long-lasting back pain more than no treatment. Moving is part of getting better.	Cochrane Database of Systematic Reviews, 2021	https://doi.org/10.1002/14651858.CD009790.pub2
+lowback	tip		No single type of exercise suits everyone. Pick the kind you like and can keep up.	NICE guideline, 2016	https://www.nice.org.uk/guidance/ng59/chapter/Recommendations
+lowback	tip		Bending to lift is not proven to cause back pain. Start light and build up at a pace that feels OK.	Journal of Orthopaedic & Sports Physical Therapy, 2020	https://doi.org/10.2519/jospt.2020.9218
+lowback	stop	now	Pain, weakness, tingling or numbness in both legs.		
+lowback	stop	now	Numbness around the genitals or anus, or new bladder or bowel changes.		
+lowback	stop	today	New back pain with a fever, a history of cancer or weight loss you cannot explain.		
+knee	hint		Every lift stays open to you. Supported moves come first, and deep bends, kneeling and jumps are flagged.		
+knee	tip		Exercise can ease knee arthritis pain and make daily movement easier. The average change is modest.	Cochrane Database of Systematic Reviews, 2024	https://doi.org/10.1002/14651858.CD004376.pub4
+knee	tip		Heavier is not better for knee arthritis pain. In one trial, hard training did no better than light.	JAMA, 2021	https://doi.org/10.1001/jama.2021.0411
+knee	tip		Some pain during exercise does not have to mean harm. If it climbs or lingers, try less depth or load.	British Journal of Sports Medicine, 2017	https://doi.org/10.1136/bjsports-2016-097383
+knee	stop	today	You cannot put weight on your knee, or it is badly swollen or has changed shape.		
+knee	stop	today	Your knee locks or gives way.		
+knee	stop	today	A hot or red knee with a fever.		
+shoulder	hint		Leaves dips, upright rows and deep flies out of suggestions. Overhead and hanging work is flagged.		
+shoulder	tip		Exercise is worth trying for shoulder pain. The studies are weak but point the same way.	British Journal of Sports Medicine, 2017	https://doi.org/10.1136/bjsports-2016-096515
+shoulder	tip		For rotator cuff pain, one good advice session did about as well as a longer exercise course.	The Lancet, 2021	https://doi.org/10.1016/S0140-6736(21)00846-1
+shoulder	tip		In lifters, upright rows and side raises above 90 degrees go with pinching signs. Try stopping lower.	Journal of Strength and Conditioning Research, 2014	https://doi.org/10.1519/JSC.0000000000000250
+shoulder	stop	today	Sudden or very bad shoulder pain, or you cannot move your arm.		
+shoulder	stop	today	Your shoulder has changed shape, or the pain began after a fall.		
+shoulder	stop	today	Lasting pins and needles, or no feeling in your arm.		
+wrist	hint		Leaves out moves with weight through a bent wrist. Moves where your grip gives out first are flagged.		
+wrist	tip		Keep your wrist in line with your forearm. Handles or dumbbells can replace a flat palm on the floor.	Journal of Spinal Cord Medicine (Consortium for Spinal Cord Medicine), 2005	https://doi.org/10.1080/10790268.2005.11753844
+wrist	tip		If grip gives out first, lifting straps can take some of the strain so your back and legs still work.	Journal of Strength and Conditioning Research, 2023	https://doi.org/10.1519/JSC.0000000000004494
+wrist	stop	now	Weakness on one side, a drooping face or trouble speaking, even if it passes.		
+wrist	stop	today	One joint suddenly very painful, swollen or a new colour.		
+wrist	stop	today	Joint pain with a fever, or feeling shivery and unwell.		
+hip	hint		Every lift stays open to you. Supported moves come first, and deep bends, single-leg work and jumps are flagged.		
+hip	tip		For hip arthritis, exercise on land eases pain a little and makes moving easier.	Cochrane Database of Systematic Reviews, 2014	https://doi.org/10.1002/14651858.CD007912.pub2
+hip	tip		For outer hip tendon pain, learning to manage load plus exercise beat waiting it out at 8 weeks.	BMJ, 2018	https://doi.org/10.1136/bmj.k1662
+hip	tip		Some pain during exercise does not have to mean harm. If it climbs or lingers, try less depth or load.	British Journal of Sports Medicine, 2017	https://doi.org/10.1136/bjsports-2016-097383
+hip	stop	now	Severe hip pain after a fall, or you cannot walk or put weight on your leg.		
+hip	stop	today	A hot, swollen hip, or hip pain with a fever.		
+hip	stop	today	Severe hip pain that starts suddenly without an injury.		
+arthritis	hint		For rheumatoid and similar types. Joint-friendly, supported moves come first. Hard gripping and jumps are flagged.		
+arthritis	tip		Exercise is widely advised for inflammatory arthritis. Ask your team what suits you.	Annals of the Rheumatic Diseases, 2018	https://doi.org/10.1136/annrheumdis-2018-213585
+arthritis	tip		Flares come and go. On a flare day, lighter or shorter is fine, and so is rest.	NHS (UK) health information page, 2023	https://www.nhs.uk/conditions/rheumatoid-arthritis/
+arthritis	tip		Hand exercises probably help hand function a little. Pain may not change much.	Cochrane Database of Systematic Reviews, 2018	https://doi.org/10.1002/14651858.CD003832.pub3
+arthritis	stop	today	One joint suddenly very painful, swollen or a new colour.		
+arthritis	stop	today	Joint pain with a fever, or feeling shivery and unwell.		
+hypermobile	hint		Leaves dips and deep stretches under load out of suggestions. Hanging, overhead and unstable work is flagged.		
+hypermobile	tip		Heavy training is not off limits. In one trial, supervised heavy shoulder work beat light work.	British Journal of Sports Medicine, 2022	https://doi.org/10.1136/bjsports-2021-105223
+hypermobile	tip		Heavier work brought more soreness and headaches in that trial. Build up slowly and with control.	British Journal of Sports Medicine, 2022	https://doi.org/10.1136/bjsports-2021-105223
+hypermobile	tip		Take regular breaks and mix up your moves. Long runs of the same movement can stir things up.	NHS (UK) health information page, 2023	https://www.nhs.uk/conditions/joint-hypermobility-syndrome/
+hypermobile	stop	now	A joint looks out of place, or you cannot move it.		
+hypermobile	stop	today	Lasting pins and needles, or no feeling in your arm.		
+bone	hint		Keeps lifting in. Leaves loaded crunches and spine bending out of suggestions, and flags twists and jumps.		
+bone	tip		Lifting and some impact are advised for bone health. Weak bones are not a reason to stop.	British Journal of Sports Medicine, 2022	https://doi.org/10.1136/bjsports-2021-104634
+bone	tip		Fold at your hips and keep your back long when you lift. Smooth, comfortable twists are fine.	British Journal of Sports Medicine, 2022	https://doi.org/10.1136/bjsports-2021-104634
+bone	tip		Add balance practice. In older adults it cuts falls by about a quarter, and falls cause breaks.	Cochrane Database of Systematic Reviews, 2019	https://doi.org/10.1002/14651858.CD012424.pub2
+bone	stop	now	Severe hip pain after a fall, or you cannot walk or put weight on your leg.		
+bone	stop	soon	Back pain that lasts weeks, or you are getting shorter or more stooped. Get checked before you lift.		
+spinefracture	hint		Also leaves jumps and twists out of suggestions. Turn this on if you are not sure.		
+spinefracture	tip		After a spine fracture, or several easy breaks, keep impact to brisk walking unless your team says more.	British Journal of Sports Medicine, 2022	https://doi.org/10.1136/bjsports-2021-104634
+asthma	hint		Every exercise stays open to you. Adds warm-up and inhaler tips.		
+asthma	tip		With stable asthma, training is well tolerated and builds fitness.	Cochrane Database of Systematic Reviews, 2013	https://doi.org/10.1002/14651858.CD001116.pub4
+asthma	tip		Try a warm-up with a few short, brisk bursts. It can ease chest tightness later in the session.	Medicine & Science in Sports & Exercise, 2012	https://doi.org/10.1249/MSS.0b013e31822fb73a
+asthma	tip		Keep your reliever inhaler within reach, not in the locker, and follow your own asthma plan.	NHS (UK) health information page, 2025	https://www.nhs.uk/conditions/asthma/
+asthma	stop	now	Your reliever does not help, you are getting worse, or you have no inhaler with you.		
+bloodpressure	hint		Supported moves come first. Heavy straining and head-down moves are flagged.		
+bloodpressure	tip		Breathe out as you push or pull. Holding your breath under load makes blood pressure jump.	Journal of Applied Physiology, 1985	https://doi.org/10.1152/jappl.1985.58.3.785
+bloodpressure	tip		Being active, as part of a healthy lifestyle, may help you live well with high blood pressure.	British Journal of Sports Medicine, 2023	https://doi.org/10.1136/bjsports-2022-106503
+bloodpressure	tip		Leave a rep or two in the tank. Pressure climbs most in the last hard reps.	Journal of Applied Physiology, 1985	https://doi.org/10.1152/jappl.1985.58.3.785
+bloodpressure	stop	now	Chest pain that does not go away, or spreads to your arm, neck or jaw.		
+bloodpressure	stop	now	Weakness on one side, a drooping face or trouble speaking, even if it passes.		
+bloodpressure	stop	now	A resting reading of 180/110 or above with chest pain, confusion or changes in your vision.		
+bloodpressure	stop	today	A resting reading of 180/110 or above without symptoms. Do not train until you have advice.		
+heart	hint		Talk to your heart team first. Leaves jumps, hard-breathing cardio and heavy straining out of suggestions. Steady, supported moves come first.		
+heart	tip		Being active, as part of a healthy lifestyle, may help you live well with heart disease. Ask your heart team.	Cochrane Database of Systematic Reviews, 2026	https://doi.org/10.1002/14651858.CD001800.pub5
+heart	tip		Start with lighter weights and more reps, breathe steadily, and build up slowly.	Circulation (American Heart Association), 2024	https://doi.org/10.1161/CIR.0000000000001189
+heart	tip		With a pacemaker or ICD, talk to your heart team before upper body weights.	Circulation (American Heart Association), 2024	https://doi.org/10.1161/CIR.0000000000001189
+heart	tip	water	If your team gave you a fluid or salt limit, use theirs instead of any number here.	Heart Fail Rev, 2025	https://doi.org/10.1007/s10741-025-10544-9
+heart	stop	now	Chest pain that does not go away, or spreads to your arm, neck or jaw.		
+heart	stop	now	A racing or pounding heart that does not settle, or comes with faintness.		
+heart	stop	now	You faint while exercising.		
+diabetes	hint		Fasting is switched off. Straining, head-down and jarring moves are flagged for eyes and feet.		
+diabetes	tip		Follow your own diabetes plan before, during and after training. Keep fast carbs within reach.	Diabetes Care, 2016	https://doi.org/10.2337/dc16-1728
+diabetes	tip		Lows can come hours after training, even overnight. Ask your team how to plan for that.	Pediatric Diabetes, 2020	https://doi.org/10.1111/pedi.13105
+diabetes	tip		With eye disease or numb feet, ask which moves suit you, and check your feet every day.	Diabetes Care, 2016	https://doi.org/10.2337/dc16-1728
+diabetes	stop	now	Someone with a low who is not responding normally.		
+diabetes	stop	now	Vomiting, stomach pain or fast deep breathing, even if glucose looks normal. Medicines ending in -gliflozin can cause this.		
+diabetes	stop	today	You have been skipping insulin to change your weight. Your diabetes team can help, without judgement.		
+kidney	hint		No high-protein or extra-water numbers. Enter the ones your care team gave you.		
+kidney	tip	protein	Protein needs depend on your stage and on dialysis. Ask your team for your number.	Kidney Int, 2024	https://doi.org/10.1016/j.kint.2023.10.018
+kidney	tip		Cut back on potassium only if your blood tests say so. Many of those foods are good for you.	Kidney Int, 2024	https://doi.org/10.1016/j.kint.2023.10.018
+kidney	tip		Check labels on salt substitutes. Many are made of potassium.	National Kidney Foundation	https://www.kidney.org/kidney-topics/potassium-your-ckd-diet
+kidney	stop	now	Chest pain that does not go away, or spreads to your arm, neck or jaw.		
+kidney	stop	now	Severe trouble breathing, or fainting.		
+kidney	stop	today	You are passing much less urine than usual, or swelling is getting worse.		
+fatigue	hint		No workout is suggested for you. Rest is always a good choice, and you can still pick anything yourself.		
+fatigue	tip		NICE advises exercise only in a plan led by an ME/CFS specialist team. This app is not that plan.	NICE guideline, 2021	https://www.nice.org.uk/guidance/ng206/chapter/Recommendations
+fatigue	tip		Stay inside your energy limit. Stop while you still feel you could do more.	NICE guideline, 2021	https://www.nice.org.uk/guidance/ng206/chapter/Recommendations
+fatigue	tip		A crash often comes 12 to 72 hours later. See how you are before you do anything more.	World Health Organization, 2022	https://docs.bvsalud.org/biblioref/2022/09/1393163/who-2019-ncov-clinical-20222-eng.pdf
+fatigue	stop	now	Chest pain that does not go away, or spreads to your arm, neck or jaw.		
+fatigue	stop	soon	Symptoms get worse during or after activity. Stop and rest, and tell your care team.		
+wheelchair	hint		Puts moves you can do from a chair first. You choose whether legs are included.		
+wheelchair	tip		From a chair: brakes on, sit square to the cable. A strap or a hand on the wheel helps if your trunk is less steady.	Journal of Spinal Cord Medicine (Consortium for Spinal Cord Medicine), 2005	https://doi.org/10.1080/10790268.2005.11753844
+wheelchair	tip		Your shoulders already work hard. Limit loaded work above shoulder height and keep training pain free.	Journal of Spinal Cord Medicine (Consortium for Spinal Cord Medicine), 2005	https://doi.org/10.1080/10790268.2005.11753844
+wheelchair	tip		In one trial, strengthening plus better technique eased long-standing shoulder pain a lot.	Physical Therapy, 2011	https://doi.org/10.2522/ptj.20100182
+wheelchair	stop	now	With a spinal injury at T6 or above: a pounding headache or sweating. Sit up and loosen your clothes first.		
+wheelchair	stop	today	Sudden or very bad shoulder pain, or you cannot move your arm.		
+wheelchairlegs	hint		Keeps seated leg exercises in suggestions.		
+balance	hint		Steady, supported moves come first. Single-leg work is left out of suggestions, and floor work is flagged.		
+balance	tip		Exercise can lower the risk of falls. In trials with older adults it cut them by about a quarter.	Cochrane Database of Systematic Reviews, 2019	https://doi.org/10.1002/14651858.CD012424.pub2
+balance	tip		Strength work alone may not cut falls. Pair it with balance practice next to a counter or rail.	Cochrane Database of Systematic Reviews, 2019	https://doi.org/10.1002/14651858.CD012424.pub2
+balance	stop	now	A fall that may have hurt your head, neck, back or hip, or you cannot get up.		
+balance	stop	now	You faint while exercising.		
+balance	stop	soon	New falls, or new worries about your balance.		
+neuro	hint		Parkinson's, MS or after a stroke. Steady, supported moves come first. Single-leg, upside-down and hard-bracing moves are left out of suggestions.		
+neuro	tip		Most kinds of exercise help with Parkinson's. The exact type may matter less than doing it.	Cochrane Database of Systematic Reviews, 2024	https://doi.org/10.1002/14651858.CD013856.pub3
+neuro	tip		If heat makes your MS symptoms worse, a cool room, a fan or a cold drink may help.	Multiple Sclerosis Journal, 2020	https://doi.org/10.1177/1352458520915629
+neuro	tip		Keep a rail or a sturdy chair within reach. Falls are the most common problem to plan for.	Cochrane Database of Systematic Reviews, 2024	https://doi.org/10.1002/14651858.CD013856.pub3
+neuro	stop	now	Weakness on one side, a drooping face or trouble speaking, even if it passes.		
+neuro	stop	now	A fall that may have hurt your head, neck, back or hip, or you cannot get up.		
+lowvision	hint		Every exercise stays in. Only head-down moves are flagged, because they raise eye pressure.		
+lowvision	tip		Each exercise has written steps, so the picture is never the only guide.	British Journal of Sports Medicine, 2020	https://doi.org/10.1136/bjsports-2020-102955
+lowvision	tip		With glaucoma, ask about head-down moves. Eye pressure rises fast, then settles in minutes.	PLoS One, 2015	https://doi.org/10.1371/journal.pone.0144505
+lowvision	tip		Breathe through each rep. In a bench press study, holding the breath raised eye pressure more.	Archives of Ophthalmology, 2006	https://doi.org/10.1001/archopht.124.9.1251
+lowvision	stop	today	New flashes, floaters or a dark curtain across your vision.		
+lowvision	stop	today	Your vision suddenly gets blurred.		
+periods	hint		Every exercise stays open. Adds tips for sore or heavy days and signs worth a check-up.		
+periods	tip		Regular exercise may ease period pain over 4 to 8 weeks. Trials are small, so see if it helps you.	Cochrane Database of Systematic Reviews, 2019	https://pubmed.ncbi.nlm.nih.gov/31538328/
+periods	tip		On a painful day, walking, yoga, swimming or easy cycling are good options. So is resting.	NHS, 2026	https://www.nhs.uk/symptoms/period-pain/
+periods	tip		Go by how you feel, not by cycle phase. Phase makes little or no difference to strength.	Frontiers in Sports and Active Living, 2023	https://pubmed.ncbi.nlm.nih.gov/37033884/
+periods	stop	now	Soaking a pad or tampon an hour for over 2 hours, with chest pain, breathlessness or dizziness.		
+periods	stop	today	Severe period or pelvic pain that painkillers do not help.		
+periods	stop	soon	Changing a pad or tampon every 1 to 2 hours, or bleeding for more than 7 days.		
+missedperiods	hint		For periods that stopped for 3 months or more. No calorie cut or fasting, and jumps are left out. A check-up comes first.		
+missedperiods	tip		No period for 3 months deserves a visit to a doctor. Pregnancy is one possible cause.	Journal of Clinical Endocrinology & Metabolism, 2017	https://www.endocrine.org/clinical-practice-guidelines/hypothalamic-amenorrhea
+missedperiods	tip		Eating too little for your training is a common cause. Eating more and training less is first-line care.	Journal of Clinical Endocrinology & Metabolism, 2017	https://www.endocrine.org/clinical-practice-guidelines/hypothalamic-amenorrhea
+missedperiods	tip		The pill can bring on bleeds without fixing the cause, and can hide whether periods are back.	Journal of Clinical Endocrinology & Metabolism, 2017	https://www.endocrine.org/clinical-practice-guidelines/hypothalamic-amenorrhea
+missedperiods	stop	now	Fainting, or a very slow or uneven heartbeat.		
+missedperiods	stop	today	Severe headaches, vomiting or vision changes.		
+missedperiods	stop	soon	Bone pain during activity, or that aches in bed at night. Stop running and jumping until it is checked.		
+pregnancy	hint		Talk to your midwife or doctor first. Leaves lying flat, face down, upside down, jumping and hard bracing out of suggestions. No calorie cut or fasting.		
+pregnancy	tip	activityDose	Build towards 150 easy-to-moderate minutes a week plus 2 strength sessions. You can talk, not sing.	NHS, 2026	https://www.nhs.uk/pregnancy/keeping-well/exercise/
+pregnancy	tip		In the first weeks lying flat is usually fine. Later on, swap flat-on-back lifts for incline or seated ones.	Tommy's (linked from the NHS), 2026	https://www.tommys.org/pregnancy-information/im-pregnant/exercise-in-pregnancy/strength-training-pregnancy
+pregnancy	tip		Stay cool, drink often, and ease off when you are sick or worn out.	ACOG, 2026	https://www.acog.org/womens-health/faqs/exercise-during-pregnancy
+pregnancy	tip		Food labels here flag alcohol, caffeine and some foods to check. It is not a full list, so follow your midwife.	NHS	https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/
+pregnancy	stop	now	Vaginal bleeding, fluid leaking, or regular painful tightenings.		
+pregnancy	stop	now	Chest pain, fainting, or breathlessness before you start.		
+pregnancy	stop	today	A severe headache, vision changes, or sudden swelling of your face or hands.		
+pregnancy	stop	today	Your baby is moving less than usual.		
+pregnancy	stop	today	Calf pain or swelling.		
+postpartum	hint		The first year after having a baby. Leaves jumping, sit-ups and hard bracing out of suggestions. No calorie cut or fasting. Turn it off when you are ready.		
+postpartum	tip		After a straightforward birth, walking and pelvic floor squeezes can start as soon as you feel up to it.	NHS, 2026	https://www.nhs.uk/baby/support-and-services/keeping-fit-and-healthy-with-a-baby/
+postpartum	tip		Do more once wounds have healed and bleeding doesn't pick up after a session.	British Journal of Sports Medicine, 2025	https://csepguidelines.ca/guidelines/postpartum/
+postpartum	tip		Get advice at your 6-week check before running or jumping. After a caesarean, allow longer.	NHS, 2026	https://www.nhs.uk/baby/support-and-services/keeping-fit-and-healthy-with-a-baby/
+postpartum	stop	now	Thoughts of harming yourself or your baby.		
+postpartum	stop	now	Chest pain or breathlessness at rest.		
+postpartum	stop	now	Soaking a pad in an hour.		
+postpartum	stop	today	A severe headache or vision changes.		
+postpartum	stop	today	Calf pain or swelling, or severe tummy pain.		
+pelvicfloor	hint		For leaking, prolapse or heaviness. Leaves jumping out of suggestions, puts seated and supported moves first, and flags heavy straining.		
+pelvicfloor	tip		Pelvic floor training is often recommended for leaking. A pelvic health physio can show you how.	Cochrane Database of Systematic Reviews, 2018	https://pubmed.ncbi.nlm.nih.gov/30288727/
+pelvicfloor	tip		General training doesn't strengthen the pelvic floor by itself. It needs its own exercises.	American Journal of Obstetrics & Gynecology, 2016	https://pubmed.ncbi.nlm.nih.gov/26899909/
+pelvicfloor	tip		Walking and swimming haven't been shown to make symptoms better or worse, so carry on if comfortable.	NICE, 2021	https://www.nice.org.uk/guidance/ng210/chapter/Recommendations
+pelvicfloor	stop	now	New numbness around the genitals, or sudden loss of bladder or bowel control.		
+pelvicfloor	stop	soon	A lump or bulge in or around the vagina.		
+menopause	hint		Puts standing strength and balance work first. Jumps stay available but are flagged.		
+menopause	tip		Keeping muscle and strength matters at this stage. Lifting is a good way to do it.	NICE, 2024	https://www.nice.org.uk/guidance/ng23/chapter/Recommendations
+menopause	tip		Exercise after menopause has a small helpful effect on bone density at the spine and hip.	Osteoporosis International, 2023	https://pubmed.ncbi.nlm.nih.gov/36749350/
+menopause	tip		Lifting may cut hot flushes for some people. Trials are small and disagree.	Menopause, 2023	https://pubmed.ncbi.nlm.nih.gov/36283059/
+menopause	stop	now	Chest pain that does not go away, or spreads to your arm, neck or jaw.		
+menopause	stop	soon	Any vaginal bleeding after 12 months without a period, even once.		
+anxiety	hint		Supported moves come first and hard bracing is flagged. You can make any session easier, pause it or stop.		
+anxiety	tip		A racing heart and fast breathing are normal in training and can feel like panic. Slow down and let them settle.	NHS, 2026	https://www.nhs.uk/mental-health/conditions/panic-disorder/
+anxiety	tip		Being active may help you live well with anxiety. It does not replace care.	International Journal of Mental Health Nursing, 2025	https://pubmed.ncbi.nlm.nih.gov/40432290/
+anxiety	tip		Go easy on strong pre-workouts. Large amounts of caffeine set off panic attacks in many people with panic disorder.	General Hospital Psychiatry, 2022	https://pubmed.ncbi.nlm.nih.gov/34871964/
+anxiety	stop	now	Tight or squeezing chest pain, or pain spreading to your arm, neck or jaw. Don't assume it is panic.		
+anxiety	stop	now	Severe trouble breathing, or fainting.		
+lowmood	hint		Supported moves come first. One set counts as a session, and you can turn streaks off.		
+lowmood	tip		Being active may help you live well with low mood. It does not replace care.	Cochrane Database of Systematic Reviews, 2026	https://pubmed.ncbi.nlm.nih.gov/41500513/
+lowmood	tip		Walking, yoga and lifting all helped in trials. Pick the one you mind least today.	BMJ, 2024	https://pubmed.ncbi.nlm.nih.gov/38355154/
+lowmood	tip		Choose your own weights and stop when you like. People tend to feel better with sessions they pick.	Psychology of Sport and Exercise, 2025	https://pubmed.ncbi.nlm.nih.gov/40505704/
+lowmood	stop	now	You have harmed yourself, or feel about to.		
+lowmood	stop	today	Thoughts of ending your life. Contact a helpline, a doctor or someone you trust.		
+stress	hint		For stress, burnout or poor sleep. Supported moves come first, and any session can be made easier.		
+stress	tip		After a bad night, expect less from yourself. Sleep loss lowers performance, more for some than others.	Sports Medicine, 2022	https://pubmed.ncbi.nlm.nih.gov/35708888/
+stress	tip		One set per exercise still builds strength, so a short session is a real session.	Sports Medicine, 2024	https://pubmed.ncbi.nlm.nih.gov/38509414/
+stress	tip		Some movement beats none, and a rest day is a fair choice when you're worn out.	British Journal of Sports Medicine, 2020	https://pubmed.ncbi.nlm.nih.gov/33239350/
+stress	stop	now	Chest pain that does not go away, or spreads to your arm, neck or jaw.		
+stress	stop	soon	Tired for weeks without knowing why, or it is affecting daily life.		
+adhd	hint		Nothing is left out. Adds tips for short, clear sessions. You can turn streaks off.		
+adhd	tip		One workout may briefly sharpen focus. It doesn't replace medicine or other support.	Psychology of Sport and Exercise, 2026	https://pubmed.ncbi.nlm.nih.gov/41638541/
+adhd	tip		Cut distractions: headphones, a written plan, and short blocks with breaks.	NICE, 2018	https://www.nice.org.uk/guidance/ng87/chapter/Recommendations
+adhd	tip		Short works. Three 13-minute sessions a week built strength over 8 weeks in trained men.	Medicine & Science in Sports & Exercise, 2019	https://pubmed.ncbi.nlm.nih.gov/30153194/
+adhd	stop	now	Tight chest pain, fainting or a pounding, uneven heartbeat, above all if you take stimulant medicine.		
+eating	hint		No calorie cut, no weight-loss pace and no fasting. Jumps are left out of suggestions. Numbers for food and weight still show, so keep those parts closed if they do not help you.		
+eating	tip		If you feel you must train, or rest brings guilt, that's worth telling your care team or someone you trust.	Current Topics in Behavioral Neurosciences, 2024	https://pubmed.ncbi.nlm.nih.gov/39042250/
+eating	tip		Check with your care team before training. Heart or blood changes can make exercise unsafe for a while.	Quesnel and Cooper, listed by the National Eating Disorders Collaboration (Australia), 2025	https://nedc.com.au/eating-disorder-resources/find-resources/show/safe-exercise-at-every-stage-guideline-2
+eating	tip		Many people with eating disorders say calorie apps made things worse. It is fine not to log.	Eating Behaviors, 2017	https://pubmed.ncbi.nlm.nih.gov/28843591/
+eating	stop	now	You have harmed yourself, or feel about to.		
+eating	stop	now	Fainting, chest pain, or a pounding or uneven heartbeat.		
+eating	stop	today	Training through injury or illness because you feel you have to. Stop and tell your care team.		
+egg	tip		Egg turns up in cakes, some meat products, mayonnaise, pasta, sauces and glazed pastry.	Leicestershire County Council, 2022	https://www.leicestershire.gov.uk/sites/default/files/field/pdf/2022/9/15/Be-Allergy-Aware-English.pdf
+egg	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+egg	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+egg	swap	a:greek-yogurt a:tofu a:chicken-breast a:cottage-cheese	Protein, instead of eggs		
+egg	swap	a:whole-milk a:salmon a:beef	B12, instead of eggs		
+egg	swap	a:oats a:skyr a:banana	Breakfast, instead of eggs on toast		
+egg	swap	a:guacamole a:tahini	Creamy sauce, instead of mayonnaise		
+fish	tip		Fish hides in some stock cubes, relishes, salad dressings, pizzas and Worcestershire sauce.	Leicestershire County Council, 2022	https://www.leicestershire.gov.uk/sites/default/files/field/pdf/2022/9/15/Be-Allergy-Aware-English.pdf
+fish	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+fish	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+fish	swap	a:chicken-breast a:egg a:tofu a:greek-yogurt	Protein, instead of fish		
+fish	swap	a:beef a:egg a:whole-milk	B12, instead of fish		
+fish	swap	a:plain-yogurt a:kale a:tofu	Calcium, instead of sardines with bones		
+fish	swap	a:walnuts a:flaxseed a:chia-seed	Unsaturated fats, instead of oily fish		
+milk	tip		Whey and casein come from milk, so check protein powders and bars. Pea or rice protein are other options.	EU / legislation.gov.uk, 2011	https://www.legislation.gov.uk/eur/2011/1169/annex/II
+milk	tip		Dairy-free wording is not a guarantee. US tests found milk in 13 of 210 chocolate products labelled dairy-free.	US FDA, 2023	https://www.fda.gov/food/sampling-protect-food-supply/summary-report-fy-2223-sample-collection-and-analysis-retail-dairy-free-dark-chocolate-and-chocolate
+milk	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+milk	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+milk	swap	a:chicken-breast a:egg a:tofu a:canned-tuna-water a:lentils	Protein, instead of whey, yogurt, cottage cheese		
+milk	swap	a:soy-milk a:oat-milk a:tofu a:kale a:sardines-in-oil	Calcium, instead of milk, yogurt, cheese		
+milk	swap	a:salmon a:egg a:beef	B12, instead of milk, yogurt		
+milk	swap	a:olive-oil a:avocado	Cooking fat, instead of butter, cream		
+peanut	tip		Peanut also turns up in biscuits, cakes, curries, satay sauce, groundnut oil and peanut flour.	Leicestershire County Council, 2022	https://www.leicestershire.gov.uk/sites/default/files/field/pdf/2022/9/15/Be-Allergy-Aware-English.pdf
+peanut	tip		Exercise and poor sleep can make a reaction easier to trigger. Follow your action plan.	J Allergy Clin Immunol, 2019	https://doi.org/10.1016/j.jaci.2019.06.038
+peanut	tip		Lupin is related to peanut, so it shows as "check". Ask your allergist.	J Allergy Clin Immunol Pract, 2019	https://doi.org/10.1016/j.jaip.2018.11.012
+peanut	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+peanut	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+peanut	swap	a:avocado a:olive-oil a:guacamole	Unsaturated fats, instead of peanut butter		
+peanut	swap	a:greek-yogurt a:egg a:edamame	Protein snack, instead of peanuts, nut bars		
+peanut	swap	a:chicken-breast a:tofu a:canned-lentils	Protein, instead of peanut-based meals		
+sesame	tip		Sesame is in tahini, hummus, sesame oil and breadsticks, and on many burger buns.	Leicestershire County Council, 2022	https://www.leicestershire.gov.uk/sites/default/files/field/pdf/2022/9/15/Be-Allergy-Aware-English.pdf
+sesame	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+sesame	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+sesame	swap	a:guacamole a:avocado a:cream-cheese	Spread or dip, instead of hummus, tahini		
+sesame	swap	a:rice a:potato a:pasta	Carbs, instead of seeded bread, burger buns		
+sesame	swap	a:chickpeas a:lentils a:egg	Protein, instead of hummus, falafel		
+sesame	swap	a:olive-oil	Cooking oil, instead of sesame oil		
+shellfish	tip		US labels do not have to name molluscs as a major allergen, so read the full ingredient list.	US FDA, 2025	https://www.fda.gov/media/117410/download
+shellfish	tip		Shrimp paste is common in Thai and south-east Asian curries. Oyster sauce contains molluscs.	Leicestershire County Council, 2022	https://www.leicestershire.gov.uk/sites/default/files/field/pdf/2022/9/15/Be-Allergy-Aware-English.pdf
+shellfish	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+shellfish	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+shellfish	swap	a:chicken-breast a:egg a:tofu a:salmon	Protein, instead of prawns, crab, mussels		
+shellfish	swap	a:beef a:lentils a:tofu	Iron, instead of mussels, clams		
+shellfish	swap	a:beef a:salmon a:egg	B12, instead of clams, mussels		
+crustacean	tip		Crustaceans and molluscs are two groups. An allergist can say whether both apply to you.	EU / legislation.gov.uk, 2011	https://www.legislation.gov.uk/eur/2011/1169/annex/II
+crustacean	tip		Shrimp paste is common in Thai and south-east Asian curries.	Leicestershire County Council, 2022	https://www.leicestershire.gov.uk/sites/default/files/field/pdf/2022/9/15/Be-Allergy-Aware-English.pdf
+crustacean	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+crustacean	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+crustacean	swap	a:chicken-breast a:egg a:tofu a:salmon	Protein, instead of prawns, crab, mussels		
+crustacean	swap	a:beef a:lentils a:tofu	Iron, instead of mussels, clams		
+crustacean	swap	a:beef a:salmon a:egg	B12, instead of clams, mussels		
+mollusc	tip		Crustaceans and molluscs are two groups. An allergist can say whether both apply to you.	EU / legislation.gov.uk, 2011	https://www.legislation.gov.uk/eur/2011/1169/annex/II
+mollusc	tip		US labels do not have to name molluscs as a major allergen, so read the full ingredient list.	US FDA, 2025	https://www.fda.gov/media/117410/download
+mollusc	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+mollusc	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+mollusc	swap	a:chicken-breast a:egg a:tofu a:salmon	Protein, instead of prawns, crab, mussels		
+mollusc	swap	a:beef a:lentils a:tofu	Iron, instead of mussels, clams		
+mollusc	swap	a:beef a:salmon a:egg	B12, instead of clams, mussels		
+soy	tip		Soy is in tofu, miso and edamame, and in many desserts, meat products and vegetarian products.	Leicestershire County Council, 2022	https://www.leicestershire.gov.uk/sites/default/files/field/pdf/2022/9/15/Be-Allergy-Aware-English.pdf
+soy	tip		Fully refined soybean oil needs no allergen label in the EU. Ask your allergist whether it suits you.	EU / legislation.gov.uk, 2011	https://www.legislation.gov.uk/eur/2011/1169/annex/II
+soy	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+soy	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+soy	swap	a:lentils a:chickpeas a:chicken-breast a:egg	Protein, instead of tofu, tempeh, soy protein		
+soy	swap	a:greek-yogurt a:kale a:whole-milk	Calcium, instead of fortified soy drink, tofu		
+soy	swap	a:lentils a:beef a:canned-black-beans	Iron, instead of tofu		
+soy	swap	a:oat-milk a:whole-milk	Milk drink, instead of soy milk		
+soy	swap	a:lemon-juice a:balsamic-vinegar	Flavour, instead of soy sauce		
+treenut	tip		Pine nut, chestnut and coconut are listed differently by country. Ask your allergist which apply to you.	US FDA, 2025	https://www.fda.gov/media/117410/download
+treenut	tip		Nuts turn up in breads, biscuits, desserts, ice cream, marzipan, curries and sauces.	Leicestershire County Council, 2022	https://www.leicestershire.gov.uk/sites/default/files/field/pdf/2022/9/15/Be-Allergy-Aware-English.pdf
+treenut	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+treenut	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+treenut	swap	a:avocado a:olive-oil	Unsaturated fats, instead of nuts, nut butter		
+treenut	swap	a:greek-yogurt a:egg a:edamame	Protein snack, instead of nuts		
+treenut	swap	a:soy-milk a:oat-milk a:whole-milk	Milk drink, instead of almond milk		
+wheat	tip		This also flags rye, barley and oats. Your allergist can say which matter for you.	EU / legislation.gov.uk, 2011	https://www.legislation.gov.uk/eur/2011/1169/annex/II
+wheat	tip		Some people react to wheat only when it is combined with training, alcohol or ibuprofen type painkillers.	J Dtsch Dermatol Ges, 2023	https://doi.org/10.1111/ddg.15162
+wheat	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+wheat	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+wheat	swap	a:rice a:potato a:sweet-potato a:corn a:rice-paper	Carbs, instead of bread, pasta, couscous		
+wheat	swap	a:corn-dry-gluten-free-pasta	Pasta, instead of wheat pasta		
+wheat	swap	a:egg a:chicken-breast a:tofu a:canned-tuna-water	Protein, instead of seitan, breaded meat, sausages		
+wheat	swap	a:canned-lentils a:canned-black-beans a:beef a:spinach	Iron and fibre, instead of fortified bread and cereal		
+wheat	swap	a:lemon-juice a:balsamic-vinegar a:fresh-mint	Flavour, instead of soy sauce		
+celery	tip		Celery includes stalks, leaves, seeds and celeriac. Look for it in celery salt, soups and stock cubes.	Leicestershire County Council, 2022	https://www.leicestershire.gov.uk/sites/default/files/field/pdf/2022/9/15/Be-Allergy-Aware-English.pdf
+celery	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+celery	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+celery	swap	a:garlic a:onion a:bay-leaf a:thyme	Flavour base, instead of stock cubes, bouillon		
+celery	swap	a:chicken-breast a:egg a:lentils	Protein, instead of sausages, deli meat		
+celery	swap	a:carrot a:cucumber	Crunch, instead of celery sticks		
+lupin	tip		Lupin flour and seeds are used in some breads, pastries and pasta.	Leicestershire County Council, 2022	https://www.leicestershire.gov.uk/sites/default/files/field/pdf/2022/9/15/Be-Allergy-Aware-English.pdf
+lupin	tip		Lupin is related to peanut. Some people react to both, so ask your allergist about peanut.	J Allergy Clin Immunol Pract, 2019	https://doi.org/10.1016/j.jaip.2018.11.012
+lupin	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+lupin	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+lupin	swap	a:rice a:potato a:oats a:quinoa	Carbs, instead of bread, pasta with lupin flour		
+lupin	swap	a:egg a:chicken-breast a:tofu a:lentils	Protein, instead of lupin beans		
+mustard	tip		Mustard is found in breads, curries, marinades, meat products, salad dressings, sauces and soups.	Leicestershire County Council, 2022	https://www.leicestershire.gov.uk/sites/default/files/field/pdf/2022/9/15/Be-Allergy-Aware-English.pdf
+mustard	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+mustard	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+mustard	swap	a:olive-oil a:lemon-juice a:balsamic-vinegar	Dressing, instead of vinaigrette, honey mustard		
+mustard	swap	a:chicken-breast a:egg a:canned-tuna-water	Protein, instead of sausages, deli meat		
+mustard	swap	a:garlic a:ginger-root a:basil	Flavour, instead of curry powder, spice mixes		
+sulphite	tip		Common sources: wine, dried apricots, bottled lemon juice, prawns and processed meat.	Allergy UK	https://www.allergyuk.org/information-and-support/allergies/sulphites/
+sulphite	tip		Look for E220 to E228 on labels.	Allergy UK	https://www.allergyuk.org/information-and-support/allergies/sulphites/
+sulphite	tip		If you have been prescribed an adrenaline pen, keep it within reach while you train.	Allergy, 2022	https://doi.org/10.1111/all.15032
+sulphite	stop	now	Trouble breathing, throat swelling or faintness. Use your adrenaline first if you have it.		
+sulphite	swap	a:banana a:orange a:blueberry	Carbs before training, instead of dried fruit		
+sulphite	swap	a:lemon a:lime	Acid for cooking, instead of wine vinegar, bottled lemon juice		
+sulphite	swap	a:chicken-breast a:egg a:tofu	Protein, instead of sausages, prawns		
+sulphite	swap	a:lentils a:spinach a:beef	Iron, instead of dried apricots		
+coeliac	tip		Strict, lifelong gluten-free eating is the treatment for coeliac disease.	Am J Gastroenterol, 2023	https://doi.org/10.14309/ajg.0000000000002075
+coeliac	tip		Still being tested? Keep eating gluten until your team says otherwise, or results can be wrong.	NHS	https://www.nhs.uk/conditions/coeliac-disease/diagnosis/
+coeliac	tip		Most people manage oats labelled gluten-free, a few do not. Ordinary oats often carry wheat or barley.	Coeliac UK	https://www.coeliac.org.uk/about-gluten/oats/
+coeliac	swap	a:rice a:potato a:sweet-potato a:corn a:rice-paper	Carbs, instead of bread, pasta, couscous		
+coeliac	swap	a:corn-dry-gluten-free-pasta	Pasta, instead of wheat pasta		
+coeliac	swap	a:egg a:chicken-breast a:tofu a:canned-tuna-water	Protein, instead of seitan, breaded meat, sausages		
+coeliac	swap	a:canned-lentils a:canned-black-beans a:beef a:spinach	Iron and fibre, instead of fortified bread and cereal		
+coeliac	swap	a:lemon-juice a:balsamic-vinegar a:fresh-mint	Flavour, instead of soy sauce		
+glutensens	tip		Get tested for coeliac disease before cutting gluten. Stopping first can hide it.	NHS	https://www.nhs.uk/conditions/coeliac-disease/diagnosis/
+glutensens	tip		Wheat also holds other carbs that upset some stomachs, so gluten may not be the trigger.	Lancet, 2025	https://doi.org/10.1016/S0140-6736(25)01533-8
+glutensens	swap	a:rice a:potato a:sweet-potato a:corn a:rice-paper	Carbs, instead of bread, pasta, couscous		
+glutensens	swap	a:corn-dry-gluten-free-pasta	Pasta, instead of wheat pasta		
+glutensens	swap	a:egg a:chicken-breast a:tofu a:canned-tuna-water	Protein, instead of seitan, breaded meat, sausages		
+glutensens	swap	a:canned-lentils a:canned-black-beans a:beef a:spinach	Iron and fibre, instead of fortified bread and cereal		
+glutensens	swap	a:lemon-juice a:balsamic-vinegar a:fresh-mint	Flavour, instead of soy sauce		
+lactose	tip		Many people manage about one cup of milk at a time with few or no symptoms.	EFSA Journal, 2010	https://doi.org/10.2903/j.efsa.2010.1777
+lactose	tip		Yogurt and hard cheese are lower in lactose than milk and may sit better.	NIDDK, US NIH	https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition
+lactose	swap	a:egg a:chicken-breast a:tofu a:canned-tuna-water	Protein, instead of milk, whey concentrate, cottage cheese		
+lactose	swap	a:cheddar-cheese a:swiss-cheese a:soy-milk a:oat-milk a:kale	Calcium, instead of milk		
+lactose	swap	a:egg a:salmon a:beef	B12, instead of milk		
+caffeine	tip		To protect sleep, leave about 9 hours between a coffee and bed, and longer after a strong pre-workout.	Sleep Med Rev, 2023	https://doi.org/10.1016/j.smrv.2023.101764
+caffeine	tip		Training works without caffeine too.	J Int Soc Sports Nutr, 2021	https://doi.org/10.1186/s12970-020-00383-4
+caffeine	swap	a:peppermint-tea a:chamomile-tea	Hot drink, instead of coffee, tea		
+caffeine	swap	a:sparkling-water a:water	Cold drink, instead of energy drinks, iced coffee		
+caffeine	swap	a:banana a:greek-yogurt a:strawberry	Sweet snack, instead of dark chocolate		
+caffeine	swap	a:banana a:oats a:honey	Energy before training, instead of pre-workout		
+vegetarian	tip		Many cheeses use calf rennet, such as Parmigiano Reggiano, Gorgonzola and Manchego. Look for vegetarian rennet.	The Vegetarian Society	https://vegsoc.org/news/vegetarian-cheese/
+vegetarian	tip		Beans, lentils and tofu with vitamin C help cover iron.	NIH Office of Dietary Supplements	https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/
+vegetarian	swap	a:egg a:greek-yogurt a:tofu a:lentils a:tempeh	Protein, instead of meat, fish		
+vegetarian	swap	a:lentils a:chickpeas a:tofu a:red-bell-pepper	Iron, instead of red meat		
+vegetarian	swap	a:egg a:whole-milk a:greek-yogurt	B12, instead of meat, fish		
+vegetarian	swap	a:whole-milk a:plain-yogurt a:tofu a:kale	Calcium, instead of canned fish with bones		
+vegan	tip		B12 is not naturally in plants. Use fortified foods every day or a supplement.	NIH Office of Dietary Supplements	https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/
+vegan	tip		Beans, lentils and tofu with vitamin C help cover iron.	NIH Office of Dietary Supplements	https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/
+vegan	tip		Vegan is a diet label, not an allergy promise. If you have an allergy, turn that on as well.	Allergy UK	https://www.allergyuk.org/news/vegan-labelling-campaign/
+vegan	swap	a:tofu a:tempeh a:tvp a:lentils a:edamame	Protein, instead of meat, fish, dairy, eggs		
+vegan	swap	a:soy-milk a:oat-milk a:tofu a:kale a:bok-choy	Calcium, instead of milk, cheese		
+vegan	swap	a:lentils a:chickpeas a:tofu a:red-bell-pepper	Iron, instead of red meat		
+vegan	swap	a:nutritional-yeast a:soy-milk	B12, instead of meat, fish, dairy		
+vegan	swap	a:maple-syrup a:agave-nectar	Sweetener, instead of honey		
+pescatarian	tip		Fish, eggs and dairy all supply B12. Canned fish eaten with the bones adds calcium.	NIH Office of Dietary Supplements	https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/
+pescatarian	swap	a:salmon a:canned-tuna-water a:egg a:tofu	Protein, instead of meat, poultry		
+pescatarian	swap	a:mussel a:lentils a:sardines-in-oil a:tofu	Iron, instead of red meat		
+pescatarian	swap	a:salmon a:egg a:whole-milk	B12, instead of red meat		
+pescatarian	swap	a:vegetable-broth a:fish-broth	Flavour base, instead of meat stock		
+halal	tip		Halal depends on how an animal was slaughtered. This app cannot see that, so meat shows as "check".	Codex Alimentarius, FAO/WHO, 1997	https://www.fao.org/4/Y2770E/y2770e08.htm
+halal	tip		Schools of thought differ, for example on some seafood. Follow the guidance you trust.	Codex Alimentarius, FAO/WHO, 1997	https://www.fao.org/4/Y2770E/y2770e08.htm
+halal	swap	a:egg a:salmon a:lentils a:greek-yogurt a:tofu	Protein, instead of pork, meat of unknown source		
+halal	swap	a:lentils a:chickpeas a:spinach a:tofu	Iron, instead of red meat of unknown source		
+halal	swap	a:salmon a:egg a:whole-milk	B12, instead of meat of unknown source		
+halal	swap	a:lemon a:lime	Acid for cooking, instead of wine, wine vinegar		
+kosher	tip		This app cannot certify anything. Look for a kosher symbol you trust, above all on meat, cheese and wine.	OU Kosher	https://oukosher.org/the-kosher-primer/
+kosher	tip		It does not check for meat and dairy in the same meal.	OU Kosher	https://oukosher.org/the-kosher-primer/
+kosher	swap	a:egg a:salmon a:tofu a:lentils	Protein, instead of pork, shellfish		
+kosher	swap	a:lentils a:chickpeas a:tofu	Iron, instead of red meat		
+kosher	swap	a:salmon a:egg a:whole-milk	B12, instead of shellfish		
+kosher	swap	a:tofu a:lentils a:edamame	Protein after a meat meal, instead of whey, yogurt		
+nobeef	tip		Many hard cheeses are made with rennet from calf stomach. Look for vegetarian rennet if that matters to you.	The Vegetarian Society	https://vegsoc.org/news/vegetarian-cheese/
+nobeef	swap	a:chicken-breast a:salmon a:tofu a:lentils	Protein, instead of beef		
+nobeef	swap	a:lentils a:chickpeas a:tofu a:mussel	Iron, instead of beef		
+nobeef	swap	a:salmon a:egg a:greek-yogurt	B12, instead of beef		
+nobeef	swap	a:ground-chicken a:ground-turkey a:tvp	Mince, instead of ground beef		
+noalcohol	tip		If you drink heavily most days, do not stop suddenly. Get medical help first, as withdrawal can be dangerous.	NHS	https://www.nhs.uk/conditions/alcohol-misuse/treatment/
+noalcohol	tip		Kombucha can go above 0.5% alcohol, and vanilla extract is made with it.	US TTB	https://www.ttb.gov/regulated-commodities/beverage-alcohol/kombucha/kombucha-general
+noalcohol	swap	a:sparkling-water a:orange-juice a:peppermint-tea	Social drink, instead of beer, wine		
+noalcohol	swap	a:lemon a:tomato-sauce a:vegetable-broth	Cooking, instead of wine		
+noalcohol	swap	a:cinnamon	Flavour, instead of vanilla extract		

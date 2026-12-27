@@ -4,6 +4,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../catalog/exercise_catalog.dart';
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
+import '../services/needs_rules.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -12,6 +13,7 @@ import '../widgets/exercise_media.dart';
 import '../widgets/exercise_preview.dart';
 import '../widgets/svg_icon.dart';
 import '../widgets/glass.dart';
+import '../widgets/need_note.dart';
 import '../widgets/ui_kit.dart';
 import 'exercises_screen.dart' show showCreateExerciseSheet;
 
@@ -43,6 +45,7 @@ class _TrainScreenState extends State<TrainScreen> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final review = fit.trainStep == 'review';
+    final bar = _barHeight(context);
     return SafeArea(
       bottom: false,
       child: Column(
@@ -52,9 +55,14 @@ class _TrainScreenState extends State<TrainScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                RoundBtn(icon: Ic.closeThin, onTap: fit.closeTrain),
-                Text(titleCase(t.train), style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text)),
-                const SizedBox(width: 36),
+                RoundBtn(
+                    icon: Ic.closeThin,
+                    label: MaterialLocalizations.of(context).closeButtonLabel,
+                    onTap: fit.closeTrain),
+                Flexible(
+                  child: Text(titleCase(t.train), style: AppTheme.f(18, weight: FontWeight.w800, color: gc.text)),
+                ),
+                const SizedBox(width: kTapSize),
               ],
             ),
           ),
@@ -63,12 +71,16 @@ class _TrainScreenState extends State<TrainScreen> {
               children: [
                 Positioned.fill(
                   child: SingleChildScrollView(
-                    padding: EdgeInsets.fromLTRB(20, 20, 20, review ? 112 : 12),
+                    padding: EdgeInsets.fromLTRB(20, 20, 20, review ? bar : 12),
                     child: review ? _review(context, gc) : _select(context, gc),
                   ),
                 ),
                 if (review) ...[
-                  const Positioned(left: 0, right: 0, bottom: 0, child: EdgeBlur(top: false, height: 112, sigma: 11, shade: 0.35)),
+                  Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: EdgeBlur(top: false, height: bar, sigma: 11, shade: fit.easierToday ? 0.9 : 0.7)),
                   Positioned(left: 0, right: 0, bottom: 0, child: _startBar(context, gc)),
                 ],
               ],
@@ -79,18 +91,89 @@ class _TrainScreenState extends State<TrainScreen> {
     );
   }
 
+  double _barHeight(BuildContext context) {
+    if (bigText(context)) return fit.easierToday ? 400 : 210;
+    return fit.easierToday ? 220 : 164;
+  }
+
   Widget _startBar(BuildContext context, GymColors gc) {
     final n = fit.sessionPicks.length;
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 8, 20, 14 + MediaQuery.of(context).padding.bottom),
-      child: PrimaryButton(
-        label: n == 0 ? t.pickAnExercise : t.startCount(n),
-        bg: n == 0 ? gc.bgRaised2 : gc.ember,
-        fg: n == 0 ? gc.textTertiary : gc.onEmber,
-        onTap: fit.startSession,
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        _easierRow(gc),
+        const SizedBox(height: 8),
+        PrimaryButton(
+          label: n == 0 ? t.pickAnExercise : t.startCount(n),
+          bg: n == 0 ? gc.bgRaised2 : gc.ember,
+          fg: n == 0 ? gc.textSecondary : gc.onEmber,
+          onTap: fit.startSession,
+        ),
+      ]),
+    );
+  }
+
+  Widget _easierRow(GymColors gc) {
+    final on = fit.easierToday;
+    return MergeSemantics(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => fit.setEasierToday(!on),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: kTapSize),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          decoration: BoxDecoration(
+            color: gc.bgRaised,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: gc.border),
+          ),
+          child: Row(children: [
+            Icon(PhosphorIconsRegular.feather, size: 17, color: gc.textSecondary),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(t.easierToday, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                if (on) ...[
+                  const SizedBox(height: 2),
+                  Text(t.easierTodayHint,
+                      style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
+                ],
+              ]),
+            ),
+            const SizedBox(width: 12),
+            TinySwitch(on: on),
+          ]),
+        ),
       ),
     );
   }
+
+  Widget _picksNote(GymColors gc, String title, String hint) => Container(
+        margin: const EdgeInsets.only(bottom: 14),
+        padding: const EdgeInsets.fromLTRB(14, 13, 14, 14),
+        decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(16)),
+        child: MergeSemantics(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(PhosphorIconsRegular.info, size: 18, color: gc.text),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(title, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+                const SizedBox(height: 3),
+                Text(hint, style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary, height: 1.4)),
+              ]),
+            ),
+          ]),
+        ),
+      );
+
+  List<String> _leftOutMuscles() => [
+        if (fit.trainKind == null)
+          for (final m in fit.selectedMuscles)
+            if (fit.getFilteredExercises([m]).where((e) => e.primary == m).toList() case final mine
+                when mine.isNotEmpty && mine.every((e) => fit.moveNote(e.id).fit == MoveFit.avoid))
+              m,
+      ];
 
   Widget _select(BuildContext context, GymColors gc) {
     final hasSel = fit.selectedMuscles.isNotEmpty;
@@ -118,22 +201,21 @@ class _TrainScreenState extends State<TrainScreen> {
         Text(t.tapMuscles,
             textAlign: TextAlign.center, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textTertiary)),
         const SizedBox(height: 14),
-        Container(
-          constraints: const BoxConstraints(minHeight: 38),
-          alignment: AlignmentDirectional.centerStart,
-          child: hasSel
-              ? Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [for (final id in fit.selectedMuscles) _chip(gc, id)],
-                )
-              : const SizedBox.shrink(),
+        Semantics(
+          container: true,
+          explicitChildNodes: true,
+          label: t.a11yMusclePicker,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: bigText(context) ? 8 : 0,
+            children: [for (final m in kMuscles) _chip(gc, m.id)],
+          ),
         ),
         const SizedBox(height: 18),
         PrimaryButton(
           label: t.continueBtn,
           bg: hasSel ? gc.ember : gc.bgRaised2,
-          fg: hasSel ? gc.onEmber : gc.textTertiary,
+          fg: hasSel ? gc.onEmber : gc.textSecondary,
           onTap: fit.trainContinue,
         ),
         const SizedBox(height: 26),
@@ -155,7 +237,9 @@ class _TrainScreenState extends State<TrainScreen> {
     );
   }
 
-  Widget _kindCard(GymColors gc, String kind, IconData icon, String title, String hint) => Pressable(
+  Widget _kindCard(GymColors gc, String kind, IconData icon, String title, String hint) => Semantics(
+        button: true,
+        child: Pressable(
         onTap: () => fit.startKindWorkout(kind),
         child: Container(
           padding: const EdgeInsets.all(16),
@@ -173,20 +257,39 @@ class _TrainScreenState extends State<TrainScreen> {
             Text(hint, style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary, height: 1.3)),
           ]),
         ),
+        ),
       );
 
   Widget _chip(GymColors gc, String id) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(color: gc.emberSoft, borderRadius: BorderRadius.circular(100)),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Text(t.muscle(id), style: AppTheme.f(13, weight: FontWeight.w600, color: gc.ember)),
-        const SizedBox(width: 6),
-        GestureDetector(
-          onTap: () => fit.toggleMuscle(id),
-          child: SvgPathIcon(Ic.closeThin, size: 12, color: gc.ember),
+    final on = fit.selectedMuscles.contains(id);
+    return Semantics(
+      container: true,
+      button: true,
+      selected: on,
+      child: Pressable(
+        scale: 0.94,
+        onTap: () => fit.toggleMuscle(id),
+        child: TapBox(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+            decoration: BoxDecoration(
+              color: on ? gc.emberSoft : gc.bgRaised,
+              borderRadius: BorderRadius.circular(100),
+              border: Border.all(color: on ? gc.ember : gc.border),
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              if (on) ...[
+                SvgPathIcon(Ic.checkBold, size: 11, color: gc.ember),
+                const SizedBox(width: 6),
+              ],
+              Flexible(
+                child: Text(t.muscle(id),
+                    style: AppTheme.f(13, weight: FontWeight.w600, color: on ? gc.ember : gc.text)),
+              ),
+            ]),
+          ),
         ),
-      ]),
+      ),
     );
   }
 
@@ -216,15 +319,19 @@ class _TrainScreenState extends State<TrainScreen> {
       children: [
         Row(
           children: [
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: fit.trainBack,
-              child: SizedBox(
-                width: 34,
-                height: 44,
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: SvgPathIcon(Ic.chevronLeft, size: 20, color: gc.textSecondary),
+            Semantics(
+              button: true,
+              label: t.a11yBack,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: fit.trainBack,
+                child: SizedBox(
+                  width: kTapSize,
+                  height: kTapSize,
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: SvgPathIcon(Ic.chevronLeft, size: 20, color: gc.textSecondary),
+                  ),
                 ),
               ),
             ),
@@ -244,6 +351,11 @@ class _TrainScreenState extends State<TrainScreen> {
         const SizedBox(height: 14),
         _searchRow(context, gc),
         const SizedBox(height: 12),
+        if (!searching && fit.picksPaused)
+          _picksNote(gc, t.picksPaused, t.picksPausedHint)
+        else if (!searching)
+          if (_leftOutMuscles() case final left when left.isNotEmpty)
+            _picksNote(gc, t.picksEmpty(left.map(t.muscle).join(', ')), t.picksEmptyHint),
         if (musclesHere.length > 1) ...[
           SingleChildScrollView(
             key: const PageStorageKey('h-train_screen-muscles'),
@@ -317,6 +429,7 @@ class _TrainScreenState extends State<TrainScreen> {
           label: label,
           bg: on ? gc.ember : gc.bgRaised2,
           fg: on ? gc.onEmber : gc.textSecondary,
+          selected: on,
           onTap: () => setState(pick),
           hPad: 12,
           vPad: 6,
@@ -330,8 +443,8 @@ class _TrainScreenState extends State<TrainScreen> {
       children: [
         Expanded(
           child: Container(
-            height: 48,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            constraints: const BoxConstraints(minHeight: kTapSize),
+            padding: const EdgeInsetsDirectional.only(start: 16, end: 4),
             decoration: BoxDecoration(
               color: gc.bgRaised,
               borderRadius: BorderRadius.circular(100),
@@ -346,7 +459,8 @@ class _TrainScreenState extends State<TrainScreen> {
                   style: AppTheme.f(14, weight: FontWeight.w500, color: gc.text),
                   cursorColor: gc.accent,
                   decoration: InputDecoration(
-                    isCollapsed: true,
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 16),
                     border: InputBorder.none,
                     hintText: t.searchAllExercises,
                     hintStyle: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary),
@@ -354,19 +468,27 @@ class _TrainScreenState extends State<TrainScreen> {
                 ),
               ),
               if (hasQuery)
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: _clearSearch,
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.only(start: 6),
-                    child: SvgPathIcon(Ic.closeThin, size: 14, color: gc.textSecondary),
+                Semantics(
+                  button: true,
+                  label: MaterialLocalizations.of(context).deleteButtonTooltip,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: _clearSearch,
+                    child: SizedBox(
+                      width: kTapSize,
+                      height: kTapSize,
+                      child: Center(child: SvgPathIcon(Ic.closeThin, size: 14, color: gc.textSecondary)),
+                    ),
                   ),
                 ),
             ]),
           ),
         ),
         const SizedBox(width: 10),
-        Pressable(
+        Semantics(
+          button: true,
+          label: fit.sessionPicks.isNotEmpty ? sentenceCase(t.reset) : t.suggestedPicks,
+          child: Pressable(
           scale: 0.92,
           onTap: () => setState(() => fit.toggleResetPicks()),
           child: Container(
@@ -385,9 +507,13 @@ class _TrainScreenState extends State<TrainScreen> {
               color: fit.sessionPicks.isNotEmpty ? gc.ember : gc.textTertiary,
             ),
           ),
+          ),
         ),
         const SizedBox(width: 10),
-        Pressable(
+        Semantics(
+          button: true,
+          label: sentenceCase(t.newExercise),
+          child: Pressable(
           scale: 0.92,
           onTap: () => showCreateExerciseSheet(context, initialName: _q, onCreated: (id) {
             fit.togglePick(id);
@@ -403,6 +529,7 @@ class _TrainScreenState extends State<TrainScreen> {
             child: Icon(PhosphorIconsRegular.plus, size: 20, color: gc.ember),
           ),
         ),
+        ),
       ],
     );
   }
@@ -416,18 +543,11 @@ class _TrainScreenState extends State<TrainScreen> {
             Text(t.noExercisesMatch,
                 style: AppTheme.f(15, weight: FontWeight.w600, color: gc.text)),
             const SizedBox(height: 10),
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => showCreateExerciseSheet(context, initialName: _q, onCreated: (id) {
-                fit.togglePick(id);
-                _clearSearch();
-              }),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: Text(t.createItInstead,
-                    style: AppTheme.f(13, weight: FontWeight.w600, color: gc.accent)),
-              ),
-            ),
+            LinkButton(t.createItInstead,
+                onTap: () => showCreateExerciseSheet(context, initialName: _q, onCreated: (id) {
+                      fit.togglePick(id);
+                      _clearSearch();
+                    })),
           ],
         ),
       );
@@ -448,7 +568,11 @@ class _TrainScreenState extends State<TrainScreen> {
 
   Widget _pickRow(BuildContext context, GymColors gc, Exercise ex) {
     final picked = fit.isPicked(ex.id);
-    return GestureDetector(
+    return Semantics(
+      container: true,
+      button: true,
+      selected: picked,
+      child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () => fit.togglePick(ex.id),
       onLongPress: () => showExercisePreview(context, ex, suggestions: true),
@@ -461,9 +585,16 @@ class _TrainScreenState extends State<TrainScreen> {
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(children: [
-          GestureDetector(
+          Semantics(
+            container: true,
+            button: true,
+            label: '${sentenceCase(t.howTo)}: ${exerciseName(ex)}',
+            excludeSemantics: true,
             onTap: () => showExercisePreview(context, ex, suggestions: true),
-            child: SizedBox(width: 44, child: ExerciseMedia(ex: ex, height: 44, radius: 12)),
+            child: GestureDetector(
+              onTap: () => showExercisePreview(context, ex, suggestions: true),
+              child: SizedBox(width: kTapSize, child: ExerciseMedia(ex: ex, height: kTapSize, radius: 12)),
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -476,6 +607,7 @@ class _TrainScreenState extends State<TrainScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.f(12, weight: FontWeight.w500, color: gc.textSecondary)),
+                MoveNoteLine(exerciseId: ex.id),
               ],
             ),
           ),
@@ -491,6 +623,7 @@ class _TrainScreenState extends State<TrainScreen> {
             child: picked ? Center(child: SvgPathIcon(Ic.checkBold, size: 13, color: gc.onEmber)) : null,
           ),
         ]),
+      ),
       ),
     );
   }

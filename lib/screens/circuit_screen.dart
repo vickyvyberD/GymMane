@@ -365,6 +365,7 @@ class _CircuitEditorState extends State<_CircuitEditor> {
                   gc,
                   t.circuitRounds,
                   StepperControl(
+                    label: t.circuitRounds,
                     value: '${_c.rounds}',
                     onDec: () => setState(() => _c.rounds = math.max(1, _c.rounds - 1)),
                     onInc: () => setState(() => _c.rounds = math.min(50, _c.rounds + 1)),

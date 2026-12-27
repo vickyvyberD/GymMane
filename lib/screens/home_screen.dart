@@ -51,7 +51,7 @@ class HomeScreen extends StatelessWidget {
         clipBehavior: Clip.none,
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 116),
         children: riseAll([
-            _topBar(gc),
+            _topBar(context, gc),
             const SizedBox(height: 20),
             if (fit.showFocus || fit.todayRoutine?.exerciseIds.isNotEmpty == true) ...[
               ScrollAway(radius: 26, child: _cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9)),
@@ -118,7 +118,7 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Rise(index: 0, child: _topBar(gc)),
+            Rise(index: 0, child: _topBar(context, gc)),
             const SizedBox(height: 26),
             CardFlow(minColumn: 340, gap: 22, children: [
               for (var i = 0; i < risen.length; i++) wraps[i](risen[i]),
@@ -242,33 +242,42 @@ class HomeScreen extends StatelessWidget {
             _section(gc, t.activityLabel, fit.goProgress, SoftCard(
               radius: 22,
               borderColor: Colors.transparent,
-              padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
-              child: fit.heatmapYear
-                  ? HeatmapYear(
-                      levels: fit.heatmapShown,
-                      firstDay: fit.heatmapShownDate(0),
-                      weekdays: fit.heatmapLabels,
-                      onTapDay: (i) => showDaySheet(context, fit.heatmapShownDate(i)),
-                    )
-                  : Heatmap(
-                      levels: fit.heatmapWeeks,
-                      firstDay: fit.heatmapWeekDate(0),
-                      labels: fit.heatmapLabels,
-                      onTapDay: (i) => showDaySheet(context, fit.heatmapWeekDate(i)),
-                    ),
+              padding: const EdgeInsets.fromLTRB(18, 18, 18, 6),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                if (fit.heatmapYear)
+                  HeatmapYear(
+                    levels: fit.heatmapShown,
+                    firstDay: fit.heatmapShownDate(0),
+                    weekdays: fit.heatmapLabels,
+                    onTapDay: (i) => showDaySheet(context, fit.heatmapShownDate(i)),
+                  )
+                else
+                  Heatmap(
+                    levels: fit.heatmapWeeks,
+                    firstDay: fit.heatmapWeekDate(0),
+                    labels: fit.heatmapLabels,
+                    onTapDay: (i) => showDaySheet(context, fit.heatmapWeekDate(i)),
+                  ),
+                ActiveDaysLink(
+                  levels: fit.heatmapYear ? fit.heatmapShown : fit.heatmapWeeks,
+                  firstDay: fit.heatmapYear ? fit.heatmapShownDate(0) : fit.heatmapWeekDate(0),
+                  onTapDay: (i) =>
+                      showDaySheet(context, fit.heatmapYear ? fit.heatmapShownDate(i) : fit.heatmapWeekDate(i)),
+                ),
+              ]),
             )),
       ],
       'recommended': [
             if (fit.showRecommended && recommended.isNotEmpty) ...[
               _section(gc, t.recommended, fit.goExercises, SizedBox(
-                height: 158,
+                height: bigText(context) ? 234 : 158,
                 child: ListView.separated(
                   key: const PageStorageKey('home-recommended'),
                   scrollDirection: Axis.horizontal,
                   clipBehavior: Clip.none,
                   itemCount: recommended.length,
                   separatorBuilder: (_, _) => const SizedBox(width: 12),
-                  itemBuilder: (_, i) => _recCard(gc, recommended[i]),
+                  itemBuilder: (context, i) => _recCard(context, gc, recommended[i]),
                 ),
               )),
             ],
@@ -357,7 +366,7 @@ class HomeScreen extends StatelessWidget {
         dim: 0,
       );
 
-  Widget _topBar(GymColors gc) {
+  Widget _topBar(BuildContext context, GymColors gc) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -369,13 +378,17 @@ class HomeScreen extends StatelessWidget {
                   style: AppTheme.f(10.5,
                       weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
               const SizedBox(height: 3),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(t.longDate(todayDate()),
-                    maxLines: 1,
-                    style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
-              ),
+              if (bigText(context))
+                Text(t.longDate(todayDate()),
+                    style: AppTheme.f(22, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.4, height: 1.1))
+              else
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(t.longDate(todayDate()),
+                      maxLines: 1,
+                      style: AppTheme.f(30, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.8, height: 1.1)),
+                ),
             ],
           ),
         ),
@@ -384,22 +397,33 @@ class HomeScreen extends StatelessWidget {
           YearPill(year: year),
           const SizedBox(width: 12),
         ],
-        GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: fit.goProgress,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-            decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
-            child: Row(
-              children: [
-                SvgPathIcon(Ic.flame, size: 15, color: gc.accent),
-                const SizedBox(width: 6),
-                Text('${fit.currentStreak}',
-                    style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
-              ],
+        if (fit.showStreaks)
+          Semantics(
+            container: true,
+            button: true,
+            label: firstUp(t.streakDays(fit.currentStreak)),
+            onTap: fit.goProgress,
+            excludeSemantics: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: fit.goProgress,
+              child: TapBox(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+                  decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(100)),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SvgPathIcon(Ic.flame, size: 15, color: gc.accent),
+                      const SizedBox(width: 6),
+                      Text('${fit.currentStreak}',
+                          style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text)),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
-        ),
       ],
     );
   }
@@ -568,7 +592,7 @@ class HomeScreen extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(right: 96),
                     child: Text(title,
-                        maxLines: 2,
+                        maxLines: bigText(context) ? 4 : 2,
                         overflow: TextOverflow.ellipsis,
                         style: AppTheme.f(30,
                             weight: FontWeight.w800, color: gc.text, height: 1.1)),
@@ -583,7 +607,7 @@ class HomeScreen extends StatelessWidget {
                     ],
                     Flexible(
                       child: Text(subtitle,
-                          maxLines: 2,
+                          maxLines: bigText(context) ? 5 : 2,
                           overflow: TextOverflow.ellipsis,
                           style: AppTheme.f(13, weight: FontWeight.w500, color: gc.textSecondary)),
                     ),
@@ -713,39 +737,39 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _weekStatsCard(BuildContext context, GymColors gc) {
+    final big = bigText(context);
+    final stats = Row(
+      children: [
+        Expanded(
+          child: _stat(gc, t.volume, fit.volumeValue(fit.volumeThisWeekKg), unit: fit.volumeUnit),
+        ),
+        Expanded(child: _stat(gc, t.statSets, '${fit.weekSetCount}')),
+        Expanded(child: _stat(gc, t.prs, '${fit.prsThisWeek}')),
+      ],
+    );
+    final days = Text(t.goalDaysShort(fit.daysDoneThisWeek, fit.weeklyTarget),
+        style: AppTheme.f(11, weight: FontWeight.w700, color: gc.textSecondary));
+    final ring = GoalRing(pct: fit.goalPct.toDouble(), size: 44);
+    final goal = Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => showWeeklyGoalSheet(context),
+        child: big
+            ? Row(children: [ring, const SizedBox(width: 14), Expanded(child: days)])
+            : Column(children: [ring, const SizedBox(height: 7), days]),
+      ),
+    );
     return SoftCard(
       radius: 22,
       borderColor: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Row(
-              children: [
-                Expanded(
-                  child: _stat(gc, t.volume, fit.volumeValue(fit.volumeThisWeekKg),
-                      unit: fit.volumeUnit),
-                ),
-                Expanded(child: _stat(gc, t.statSets, '${fit.weekSetCount}')),
-                Expanded(child: _stat(gc, t.prs, '${fit.prsThisWeek}')),
-              ],
-            ),
-          ),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => showWeeklyGoalSheet(context),
-            child: Column(
-              children: [
-                GoalRing(pct: fit.goalPct.toDouble(), size: 44),
-                const SizedBox(height: 7),
-                Text(t.goalDaysShort(fit.daysDoneThisWeek, fit.weeklyTarget),
-                    style: AppTheme.f(11, weight: FontWeight.w700, color: gc.textSecondary)),
-              ],
-            ),
-          ),
-        ],
-      ),
+      child: big
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [stats, const SizedBox(height: 16), goal],
+            )
+          : Row(children: [Expanded(child: stats), goal]),
     );
   }
 
@@ -812,12 +836,13 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _recCard(GymColors gc, Exercise ex) {
+  Widget _recCard(BuildContext context, GymColors gc, Exercise ex) {
+    final big = bigText(context);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () => fit.openExercise(ex.id),
       child: Container(
-        width: 132,
+        width: big ? 190 : 132,
         padding: const EdgeInsets.all(9),
         decoration: BoxDecoration(
           color: gc.bgRaised,
@@ -830,7 +855,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 9),
             Expanded(
               child: Text(exerciseName(ex),
-                  maxLines: 2,
+                  maxLines: big ? 4 : 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.f(12, weight: FontWeight.w600, color: gc.text, height: 1.25)),
             ),
@@ -860,6 +885,7 @@ void showWeeklyGoalSheet(BuildContext context) {
             const SizedBox(height: 20),
             Center(
               child: StepperControl(
+                label: t.weeklyGoal,
                 value: t.perWeek(fit.profile.weeklyGoal),
                 minWidth: 148,
                 onDec: () => setSheet(() => fit.updateProfile(weeklyGoalDelta: -1)),

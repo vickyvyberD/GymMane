@@ -1,6 +1,6 @@
 part of 'fit_state.dart';
 
-mixin NutritionState on FitCore, ToolsState, StatsState {
+mixin NutritionState on FitCore, ToolsState, NeedsState, StatsState {
   final List<FoodItem> foods = [];
   final List<FoodEntry> foodLog = [];
   final List<WaterSip> waterLog = [];
@@ -56,13 +56,67 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return w > 0 ? w : 75;
   }
 
+  int get profileTdee {
+    final kg = _nutritionWeight;
+    final bmr = bmrOf(age: profile.age, sex: profile.sex, kg: kg, heightCm: profile.heightCm);
+    final out = (bmr * profile.activity).round();
+    return out > 0 ? out : (kg * 30).round();
+  }
+
+  CutBlock? get cutBlock => cutBlockFor(
+        age: profile.age,
+        kg: _nutritionWeight,
+        heightCm: profile.heightCm,
+        goalKg: weightGoalKg,
+        needBlocks: _activeNeeds.any((n) => n.noCut),
+      );
+
+  FastBlock? get fastBlock => fastBlockFor(
+        age: profile.age,
+        kg: _nutritionWeight,
+        heightCm: profile.heightCm,
+        needBlocks: _activeNeeds.any((n) => n.noFasting),
+      );
+
+  ({int kcal, int cut}) get _energy => suggestedEnergy(
+        age: profile.age,
+        sex: profile.sex,
+        kg: _nutritionWeight,
+        heightCm: profile.heightCm,
+        goalKg: weightGoalKg,
+        tdee: profileTdee,
+        block: cutBlock,
+      );
+
+  int get _energyFloor => energyFloor(
+        age: profile.age,
+        sex: profile.sex,
+        kg: _nutritionWeight,
+        heightCm: profile.heightCm,
+        tdee: profileTdee,
+      );
+
+  int get plannedCut {
+    final (:kcal, :cut) = _energy;
+    return nutritionGoalsSet && nutritionGoals.kcal != kcal ? 0 : cut;
+  }
+
+  bool get aimsLower => weightGoalKg > 0 && weightGoalKg < _nutritionWeight - 0.5;
+
+  bool get goalsNeedReview {
+    if (cutBlock == null) return false;
+    final low = profileTdee - 100;
+    return nutritionGoalsSet && nutritionGoals.kcal < low || (restGoals?.kcal ?? low) < low;
+  }
+
+  bool get generalProtein => _activeNeeds.any((n) => n.generalProtein);
+
+  bool get generalWater => _activeNeeds.any((n) => n.generalWater);
+
   NutritionGoals get suggestedGoals {
     final kg = _nutritionWeight;
-    final base = tdee > 0 ? tdee : (kg * 30).round();
-    final aim = weightGoalKg <= 0 ? 0.0 : weightGoalKg - kg;
-    final cutting = aim < -0.5, bulking = aim > 0.5;
-    final kcal = (base + (cutting ? -500 : bulking ? 300 : 0)).clamp(1200, 9000).toInt();
-    final protein = (kg * (cutting ? 2.0 : 1.8)).round();
+    final (:kcal, :cut) = _energy;
+    final protein = (kg * (generalProtein ? 0.8 : cut > 0 ? 2.0 : 1.8)).round();
     final fat = (kg * 0.8).round();
     final carbs = math.max(0, ((kcal - protein * 4 - fat * 9) / 4).round());
     final water = ((kg * 35) / 250).round() * 250;
@@ -71,7 +125,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       protein: protein,
       carbs: carbs,
       fat: fat,
-      waterMl: water.clamp(1000, 6000),
+      waterMl: (generalWater ? math.min(water, 2000) : water).clamp(1000, 6000),
       glassMl: nutritionGoals.glassMl,
       fiber: (kcal * 14 / 1000).round().clamp(15, 60),
       sugar: nutritionGoals.sugar,
@@ -90,6 +144,14 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   void useSuggestedGoals() => setNutritionGoals(suggestedGoals);
 
+  void useSteadyGoals() {
+    final low = profileTdee - 100;
+    if (nutritionGoalsSet && nutritionGoals.kcal < low) nutritionGoals = suggestedGoals;
+    if ((restGoals?.kcal ?? low) < low) restGoals = null;
+    _persist();
+    notifyListeners();
+  }
+
   void setRestGoals(NutritionGoals? g) {
     restGoals = g;
     _persist();
@@ -98,7 +160,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   void splitRestGoals(bool on) {
     final g = activeGoals;
-    final kcal = (g.kcal * 0.85 / 10).round() * 10;
+    final least = cutBlock != null ? g.kcal : math.min(g.kcal, _energyFloor);
+    final kcal = math.max(least, (g.kcal * 0.85 / 10).round() * 10);
     final carbs = math.max(10, g.carbs - ((g.kcal - kcal) / 4).round());
     setRestGoals(on ? g.copyWith(kcal: kcal, carbs: carbs) : null);
   }
@@ -216,7 +279,12 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return (kgPerWeek: perWeek, pctPerWeek: perWeek / my * 100);
   }
 
+  bool get _losingOff =>
+      cutBlock != null &&
+      (effectiveWeightAim == 'lose' || weightGoalKg > 0 && weightGoalKg < _nutritionWeight);
+
   String? get weightPaceStatus {
+    if (_losingOff) return null;
     final pace = weightPace;
     final band = paceCorridors[effectiveWeightAim];
     if (pace == null || band == null) return null;
@@ -1378,6 +1446,13 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return out;
   }
 
+  List<FoodHit> foodHitsIn(Iterable<FoodEntry> entries) => !checksFood
+      ? const []
+      : foodHits([
+          for (final e in entries)
+            if (batchOfEntry(e) case final batch?) ...batch.items.map((i) => i.foodId) else e.foodId,
+        ]);
+
   Batch? batchOfEntry(FoodEntry e) => e.foodId.startsWith('p') ? batchById(e.foodId) : null;
 
   String photoForEntry(FoodEntry e) {
@@ -2110,6 +2185,11 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   }
 
   void startFast({DateTime? at}) {
+    if (fastBlock != null) return;
+    _fastFrom(at);
+  }
+
+  void _fastFrom(DateTime? at) {
     final now = DateTime.now();
     var start = at ?? now;
     if (start.isAfter(now)) start = now;
@@ -2123,7 +2203,7 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
 
   void moveFastStart(DateTime at) {
     if (fastStart == null) return;
-    startFast(at: at);
+    _fastFrom(at);
   }
 
   FastRecord? endFast() {
@@ -2266,15 +2346,6 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return (fasted: fasted, owed: owed);
   }
 
-  int get fastStreak {
-    var n = 0;
-    for (final r in fasts.reversed) {
-      if (!r.reached) break;
-      n++;
-    }
-    return n;
-  }
-
   ({int count, int reached, Duration avg})? get fastWeek {
     final since = DateTime.now().subtract(const Duration(days: 7));
     final recent = [for (final r in fasts) if (r.end.isAfter(since)) r];
@@ -2287,9 +2358,21 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     );
   }
 
+  @override
+  void _needsMoved() {
+    _syncFast();
+    super._needsMoved();
+  }
+
+  @override
+  void addBodyweight(double kg, {String note = ''}) {
+    super.addBodyweight(kg, note: note);
+    _syncFast();
+  }
+
   void _syncFast() {
     final start = fastStart, end = fastEndsAt;
-    if (!nutritionBeta || !trackerOn(Tracker.fasting) || start == null || end == null) {
+    if (!nutritionBeta || !trackerOn(Tracker.fasting) || fastBlock != null || start == null || end == null) {
       ProgressReminder.instance.cancelFast();
     } else {
       ProgressReminder.instance.showFast(start, end);

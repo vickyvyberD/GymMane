@@ -1,0 +1,562 @@
+id	contains	maybe	diet
+a:banana			vegan vegetarian
+a:apple			vegan vegetarian
+a:orange			vegan vegetarian
+a:strawberry			vegan vegetarian
+a:tangerine			vegan vegetarian
+a:clementine			vegan vegetarian
+a:bartlett-pear			vegan vegetarian
+a:yellow-peach			vegan vegetarian
+a:nectarine			vegan vegetarian
+a:donut-peach			vegan vegetarian
+a:white-peach			vegan vegetarian
+a:american-type-grape		sulphite	vegan vegetarian
+a:watermelon			vegan vegetarian
+a:melon			vegan vegetarian
+a:cantaloupe-melon			vegan vegetarian
+a:green-kiwifruit			vegan vegetarian
+a:gold-kiwi			vegan vegetarian
+a:pineapple			vegan vegetarian
+a:mango			vegan vegetarian
+a:avocado			vegan vegetarian
+a:lemon			vegan vegetarian
+a:lime			vegan vegetarian
+a:sweet-cherry			vegan vegetarian
+a:plum			vegan vegetarian
+a:apricot			vegan vegetarian
+a:fig			vegan vegetarian
+a:pomegranate			vegan vegetarian
+a:japanese-persimmon			vegan vegetarian
+a:blueberry			vegan vegetarian
+a:raspberry			vegan vegetarian
+a:blackberry			vegan vegetarian
+a:granny-smith-apple			vegan vegetarian
+a:red-deliciou-apple			vegan vegetarian
+a:florida-pink-red-grapefruit			vegan vegetarian
+a:papaya			vegan vegetarian
+a:cherimoya			vegan vegetarian
+a:loquat			vegan vegetarian
+a:lychee			vegan vegetarian
+a:purple-passion-fruit			vegan vegetarian
+a:dragon-fruit			vegan vegetarian
+a:guava			vegan vegetarian
+a:yellow-plantain			vegan vegetarian
+a:coconut		treenut	vegan vegetarian
+a:raisins		peanut treenut sulphite	vegan vegetarian
+a:dried-dates		gluten peanut treenut sulphite	vegan vegetarian
+a:prunes		peanut treenut sulphite	vegan vegetarian
+a:dried-apricots	sulphite	peanut treenut	vegan vegetarian
+a:dried-figs		gluten peanut treenut sulphite	vegan vegetarian
+a:dried-cranberries		peanut treenut sulphite	vegan vegetarian
+a:dried-mango		peanut treenut sulphite	vegan vegetarian
+a:frozen-mixed-berries			vegan vegetarian
+a:frozen-blueberries			vegan vegetarian
+a:frozen-strawberries			vegan vegetarian
+a:lemon-juice		sulphite	vegan vegetarian
+a:honeydew-melon			vegan vegetarian
+a:quince			vegan vegetarian
+a:green-plantain			vegan vegetarian
+a:frozen-mango-chunks			vegan vegetarian
+a:tomato			vegan vegetarian
+a:lettuce			vegan vegetarian
+a:onion			vegan vegetarian
+a:potato			vegan vegetarian
+a:carrot			vegan vegetarian
+a:garlic			vegan vegetarian
+a:cucumber			vegan vegetarian
+a:red-bell-pepper			vegan vegetarian
+a:green-bell-pepper			vegan vegetarian
+a:yellow-bell-pepper			vegan vegetarian
+a:zucchini			vegan vegetarian
+a:broccoli			vegan vegetarian
+a:spinach			vegan vegetarian
+a:eggplant			vegan vegetarian
+a:white-mushroom			vegan vegetarian
+a:green-bean			vegan vegetarian
+a:cabbage			vegan vegetarian
+a:cauliflower			vegan vegetarian
+a:pumpkin			vegan vegetarian
+a:butternut-winter-squash			vegan vegetarian
+a:sweet-potato			vegan vegetarian
+a:corn			vegan vegetarian
+a:pea			vegan vegetarian
+a:cherry-tomato			vegan vegetarian
+a:leek			vegan vegetarian
+a:celery	celery		vegan vegetarian
+a:asparagus			vegan vegetarian
+a:white-asparagus			vegan vegetarian
+a:artichoke			vegan vegetarian
+a:beet			vegan vegetarian
+a:arugula			vegan vegetarian
+a:iceberg-lettuce			vegan vegetarian
+a:romaine-lettuce			vegan vegetarian
+a:spring-mix		mustard sulphite	vegan vegetarian
+a:baby-spinach			vegan vegetarian
+a:mache			vegan vegetarian
+a:kale			vegan vegetarian
+a:brussels-sprout			vegan vegetarian
+a:red-onion			vegan vegetarian
+a:spring-onion			vegan vegetarian
+a:green-onion			vegan vegetarian
+a:shallot			vegan vegetarian
+a:red-cabbage			vegan vegetarian
+a:swiss-chard			vegan vegetarian
+a:escarole			vegan vegetarian
+a:belgian-endive			vegan vegetarian
+a:watercress			vegan vegetarian
+a:breakfast-radish			vegan vegetarian
+a:turnip			vegan vegetarian
+a:bulb-fennel			vegan vegetarian
+a:portabella-mushroom			vegan vegetarian
+a:shiitake-mushroom			vegan vegetarian
+a:oyster-mushroom			vegan vegetarian
+a:fresh-porcini			vegan vegetarian
+a:ginger-root			vegan vegetarian
+a:okra			vegan vegetarian
+a:yuca			vegan vegetarian
+a:jalapeno			vegan vegetarian
+a:padron-pepper			vegan vegetarian
+a:red-hot-chili-pepper			vegan vegetarian
+a:poblano-pepper			vegan vegetarian
+a:bean-sprouts		soy	vegan vegetarian
+a:kalamata-olives		sulphite	vegan vegetarian
+a:cornichons		mustard celery sulphite	vegan vegetarian
+a:marinated-artichokes		sulphite	vegan vegetarian
+a:hearts-palm		sulphite	vegan vegetarian
+a:roasted-red-peppers		sulphite	vegan vegetarian
+a:nori		gluten fish crustacean mollusc soy sesame	vegan vegetarian
+a:wakame-seaweed		fish crustacean mollusc	vegan vegetarian
+a:frozen-fries		gluten milk sulphite	vegan vegetarian
+a:frozen-peas			vegan vegetarian
+a:frozen-spinach			vegan vegetarian
+a:frozen-broccoli			vegan vegetarian
+a:frozen-green-beans			vegan vegetarian
+a:frozen-corn			vegan vegetarian
+a:frozen-mixed-unprepared-vegetable		celery	vegan vegetarian
+a:napa-cabbage			vegan vegetarian
+a:bok-choy			vegan vegetarian
+a:parsnip			vegan vegetarian
+a:baby-corn		sulphite	vegan vegetarian
+a:lentils		gluten	vegan vegetarian
+a:brown-lentils		gluten	vegan vegetarian
+a:chickpeas		gluten	vegan vegetarian
+a:white-beans		gluten	vegan vegetarian
+a:kidney-bean		gluten	vegan vegetarian
+a:black-beans		gluten	vegan vegetarian
+a:butter-bean		gluten	vegan vegetarian
+a:canned-chickpeas		sulphite	vegan vegetarian
+a:canned-lentils		sulphite	vegan vegetarian
+a:canned-white-beans		sulphite	vegan vegetarian
+a:canned-kidney-beans		sulphite	vegan vegetarian
+a:canned-black-beans		sulphite	vegan vegetarian
+a:fava-in-pod-bean			vegan vegetarian
+a:edamame	soy		vegan vegetarian
+a:lupini-bean	lupin	gluten sulphite	vegan vegetarian
+a:yellow-lentils		gluten	vegan vegetarian
+a:tofu	soy		vegan vegetarian
+a:silken-tofu	soy		vegan vegetarian
+a:tempeh	soy	gluten	vegan vegetarian
+a:tvp	soy	gluten	vegan vegetarian
+a:vital-wheat-gluten	gluten	soy	vegan vegetarian
+a:commercial-hummus	sesame	treenut soy sulphite	vegan vegetarian
+a:falafel		gluten soy sesame	vegan vegetarian
+a:peanut-butter	peanut	treenut soy sesame	vegan vegetarian
+a:mature-seed-pinto-bean		gluten	vegan vegetarian
+a:cannellini-bean		gluten	vegan vegetarian
+a:almonds	treenut	peanut sesame	vegan vegetarian
+a:walnuts	treenut	peanut sesame	vegan vegetarian
+a:peanuts	peanut	treenut sesame	vegan vegetarian
+a:pistachio	treenut	peanut sesame	vegan vegetarian
+a:roasted-pistachios	treenut	peanut sesame	vegan vegetarian
+a:cashew	treenut	peanut sesame	vegan vegetarian
+a:hazelnut	treenut	peanut sesame	vegan vegetarian
+a:mixed-nuts	peanut treenut	sesame	vegan vegetarian
+a:trail-mix	peanut treenut	gluten milk soy sesame sulphite	vegetarian
+a:sunflower-seeds		gluten peanut treenut sesame	vegan vegetarian
+a:pumpkin-seeds		peanut treenut sesame	vegan vegetarian
+a:chia-seed		gluten peanut treenut sesame	vegan vegetarian
+a:flaxseed		gluten peanut treenut sesame	vegan vegetarian
+a:sesame-seed	sesame	peanut treenut	vegan vegetarian
+a:pine-nuts-mediterranean	treenut	peanut sesame	vegan vegetarian
+a:macadamia-nut	treenut	peanut sesame	vegan vegetarian
+a:pecan	treenut	peanut sesame	vegan vegetarian
+a:chestnut		treenut	vegan vegetarian
+a:roasted-chestnuts		treenut	vegan vegetarian
+a:roasted-almonds	treenut	peanut sesame	vegan vegetarian
+a:tiger-nuts		peanut treenut	vegan vegetarian
+a:desiccated-coconut		treenut sulphite	vegan vegetarian
+a:almond-butter	treenut	peanut sesame	vegan vegetarian
+a:sliced-almonds	treenut	peanut sesame	vegan vegetarian
+a:chicken-breast			
+a:chicken-thighs			
+a:chicken-drumstick			
+a:chicken-wing			
+a:whole-chicken			
+a:rotisserie-chicken		gluten milk soy mustard celery	
+a:chicken-tenders		gluten milk egg soy mustard	
+a:ground-chicken			
+a:turkey-breast		gluten milk soy celery lactose	
+a:ground-turkey			
+a:sandwich-meat	pork	gluten milk soy celery lactose	
+a:beef	beef		
+a:ground-beef	beef		
+a:beef-steak	beef		
+a:beef-strips	beef		
+a:beef-tenderloin	beef		
+a:ribeye-steak	beef		
+a:picanha	beef		
+a:veal-scallopini	beef		
+a:ground-meat	beef	gluten soy sulphite pork	
+a:pork-loin	pork		
+a:pork-tenderloin	pork		
+a:pork-chops	pork		
+a:pork-ribs	pork		
+a:pork-belly	pork		
+a:ground-pork	pork		
+a:pork-sausage	pork	gluten milk egg soy mustard celery sulphite lactose	
+a:hot-dog	pork	gluten milk egg soy mustard celery sulphite lactose beef	
+a:bacon	pork	celery	
+a:serrano-ham	pork		
+a:jamon-iberico	pork		
+a:lonza	pork	milk soy lactose	
+a:chorizo	pork	gluten milk soy lactose beef	
+a:salami	pork	gluten milk soy mustard celery sulphite lactose alcohol beef	
+a:mortadella	pork	gluten milk egg treenut soy mustard celery lactose beef	
+a:blood-pudding	pork	gluten milk egg treenut soy mustard celery sulphite lactose beef	
+a:sobrasada	pork	gluten milk soy lactose beef	
+a:pate	pork	gluten milk egg fish soy mustard celery sulphite lactose alcohol beef gelatine	
+a:lamb			
+a:lamb-chops			
+a:lamb-leg			
+a:rabbit			
+a:duck-breast			
+a:chicken-liver			
+a:beef-liver	beef		
+a:oxtail	beef		
+a:beef-cheeks	beef		
+a:pork-cheek	pork		
+a:pork-shoulder	pork		
+a:lamb-shoulder			
+a:duck			
+a:chicken-sausage		gluten milk egg soy mustard celery sulphite lactose pork beef	
+a:salmon	fish		
+a:tuna	fish		
+a:canned-tuna-water	fish	soy	
+a:tuna-in-oil	fish	soy	
+a:cod	fish		
+a:mixed-specy-whiting-fish	fish		
+a:bass	fish		
+a:dorade	fish		
+a:sardines-in-oil	fish	crustacean mollusc soy	
+a:mackerel	fish		
+a:anchovies-white	fish	crustacean mollusc sulphite	
+a:preserved-anchovies	fish	crustacean mollusc	
+a:shrimp	crustacean	mollusc sulphite	
+a:mussel	mollusc	crustacean	
+a:clam	mollusc	crustacean	
+a:calamari	mollusc	gluten crustacean	
+a:octopus	mollusc	crustacean	
+a:cuttlefish-mixed-specy-mollusk	mollusc	crustacean	
+a:dover-sole	fish		
+a:swordfish	fish		
+a:trout	fish		
+a:tilapia	fish		
+a:monkfish-fish	fish		
+a:smoked-salmon	fish		
+a:surimi-fish	gluten egg fish	milk crustacean mollusc soy alcohol	
+a:salt-cod	fish	sulphite	
+a:halibut	fish		
+a:alaska-pollock-fish	fish		
+a:red-mullet	fish		
+a:skipjack-tuna-fish	fish		
+a:cockles	mollusc	crustacean	
+a:razor-clams	mollusc	crustacean	
+a:scallop	mollusc	crustacean sulphite	
+a:oyster	mollusc	crustacean	
+a:crab	crustacean	fish mollusc sulphite	
+a:fish-sticks	gluten fish	milk egg crustacean mollusc soy mustard celery	
+a:frozen-salmon-patties	fish	gluten milk egg crustacean mollusc soy mustard	
+a:frozen-fish-fillets	fish	gluten crustacean mollusc	
+a:frozen-shrimp	crustacean	mollusc sulphite	
+a:lobster	crustacean	mollusc sulphite	
+a:langoustine	crustacean	mollusc sulphite	
+a:european-turbot-fish	fish		
+a:grouper-mixed-specy-fish	fish		
+a:egg	egg		vegetarian
+a:egg-white	egg		vegetarian
+a:egg-yolk	egg		vegetarian
+a:quail-whole-egg	egg		vegetarian
+a:whole-milk	milk lactose		vegetarian
+a:2-milk	milk lactose		vegetarian
+a:skim-milk	milk lactose		vegetarian
+a:plain-yogurt	milk lactose		vegetarian
+a:greek-yogurt	milk lactose		vegetarian
+a:plain-skim-milk-yogurt	milk lactose	gelatine	
+a:yogurt	milk lactose	gelatine	
+a:skyr	milk lactose		
+a:kefir	milk lactose	alcohol	vegetarian
+a:quark	milk lactose		
+a:cottage-cheese	milk lactose		
+a:queso-fresco-cheese	milk lactose		
+a:ricotta	milk lactose		
+a:cream-cheese	milk lactose		vegetarian
+a:butter	milk	lactose	vegetarian
+a:heavy-cream	milk lactose		vegetarian
+a:whipping-cream	milk lactose		vegetarian
+a:cream-topping-pressurized-whipped-cream	milk lactose		vegetarian
+a:sour-cream	milk lactose	gelatine	
+a:thin-sliced-cheese	milk lactose	egg soy	
+a:american-cheese	milk lactose	soy	
+a:mozzarella-cheese	milk	lactose	
+a:burrata	milk lactose		
+a:cheddar-cheese	milk		
+a:manchego	milk	egg	
+a:gouda-cheese	milk	egg	
+a:edam-cheese	milk	egg	
+a:swiss-cheese	milk	egg	
+a:parmesan-cheese	milk	egg	
+a:grated-parmesan-cheese	milk	egg	
+a:brie	milk	lactose	
+a:camembert	milk	lactose	
+a:blue-cheese	milk	lactose	
+a:gorgonzola	milk	lactose	
+a:feta	milk	lactose	
+a:halloumi	milk	lactose	
+a:goat-cheese	milk	lactose	
+a:condensed-milk	milk lactose		vegetarian
+a:dulce-de-leche	milk lactose		vegetarian
+a:vanilla-ice-cream	milk lactose	gluten egg peanut treenut soy	vegetarian
+a:oat-milk		gluten	vegan vegetarian
+a:soy-milk	soy		vegan vegetarian
+a:almond-milk	treenut	soy	vegan vegetarian
+a:coconut-milk-beverage		treenut soy	vegan vegetarian
+a:mascarpone	milk lactose		vegetarian
+a:provolone-cheese	milk	egg	
+a:gruyere-cheese	milk	egg	
+a:pecorino-romano	milk	egg	
+a:ghee	milk		vegetarian
+a:frozen-yogurt	milk lactose	gluten egg peanut treenut soy gelatine	
+a:rice			vegan vegetarian
+a:brown-long-grain-rice			vegan vegetarian
+a:parboiled-rice			vegan vegetarian
+a:arborio-rice			vegan vegetarian
+a:sushi-rice			vegan vegetarian
+a:rolled-oats		gluten	vegan vegetarian
+a:oats		gluten	vegan vegetarian
+a:oat-bran		gluten	vegan vegetarian
+a:oat-flour		gluten	vegan vegetarian
+a:quinoa		gluten	vegan vegetarian
+a:dry-couscous	gluten	soy mustard	vegan vegetarian
+a:bulgur	gluten	soy mustard	vegan vegetarian
+a:pasta	gluten	egg soy mustard lupin	vegan vegetarian
+a:spaghetti	gluten	egg soy mustard lupin	vegan vegetarian
+a:elbow-macaroni	gluten	egg soy mustard lupin	vegan vegetarian
+a:penne	gluten	egg soy mustard lupin	vegan vegetarian
+a:fusilli	gluten	egg soy mustard lupin	vegan vegetarian
+a:farfalle	gluten	egg soy mustard lupin	vegan vegetarian
+a:tagliatelle	gluten egg	soy mustard lupin	vegetarian
+a:egg-noodle	gluten egg	soy mustard lupin	vegetarian
+a:dry-whole-wheat-pasta	gluten	egg soy mustard lupin	vegan vegetarian
+a:corn-dry-gluten-free-pasta		egg soy lupin	vegan vegetarian
+a:fresh-egg-pasta	gluten egg	milk soy mustard lupin	vegetarian
+a:gnocchi	gluten	milk egg soy lupin sulphite	vegetarian
+a:ramen-noodles	gluten	egg soy	vegetarian
+a:vermicelli-noodles		gluten	vegan vegetarian
+a:flour	gluten	soy mustard lupin	vegan vegetarian
+a:whole-grain-wheat-flour	gluten	soy mustard lupin	vegan vegetarian
+a:almond-flour	treenut	gluten peanut	vegan vegetarian
+a:cornstarch		gluten	vegan vegetarian
+a:masa-harina		gluten	vegan vegetarian
+a:rice-cakes		gluten soy sesame	vegan vegetarian
+a:puffed-rice		gluten soy	vegan vegetarian
+a:granola	gluten treenut	milk peanut soy sesame sulphite	vegetarian
+a:muesli	gluten treenut	milk peanut soy sesame sulphite	vegetarian
+a:buckwheat		gluten soy	vegan vegetarian
+a:spelt	gluten	soy mustard	vegan vegetarian
+a:polenta		gluten soy	vegan vegetarian
+a:linguine	gluten	egg soy mustard lupin	vegan vegetarian
+a:rigatoni	gluten	egg soy mustard lupin	vegan vegetarian
+a:udon-noodles	gluten	egg soy	vegan vegetarian
+a:dry-japanese-soba-noodle	gluten	egg soy	vegan vegetarian
+a:rice-paper			vegan vegetarian
+a:chickpea-flour		gluten	vegan vegetarian
+a:semolina-flour	gluten	soy mustard lupin	vegan vegetarian
+a:baguette	gluten	milk soy sesame lupin	vegan vegetarian
+a:bread	gluten	milk egg treenut soy sesame lupin	vegetarian
+a:white-bread	gluten	milk egg soy sesame lupin	vegetarian
+a:whole-wheat-bread	gluten	milk egg treenut soy sesame lupin	vegetarian
+a:multigrain-bread	gluten	milk egg treenut soy sesame mustard lupin	vegetarian
+a:rye-bread	gluten	milk treenut soy sesame lupin	vegan vegetarian
+a:sourdough-bread	gluten	milk soy sesame lupin	vegan vegetarian
+a:toast	gluten	milk egg treenut soy sesame lupin	vegetarian
+a:toasted-whole-wheat-bread	gluten	milk egg treenut soy sesame lupin	vegetarian
+a:breadsticks	gluten	milk egg soy sesame pork	
+a:dinner-roll	gluten	milk egg soy sesame lactose	vegetarian
+a:ciabatta	gluten	milk soy sesame lupin	vegan vegetarian
+a:hamburger-bun	gluten	milk egg soy sesame lupin	vegetarian
+a:hot-dog-bun	gluten	milk egg soy sesame lupin	vegetarian
+a:tortilla	gluten	milk soy lupin pork	
+a:pita-bread	gluten	milk soy sesame	vegan vegetarian
+a:naan	gluten milk	egg soy sesame lactose	vegetarian
+a:taco-shells		gluten soy	vegan vegetarian
+a:bagel	gluten	milk egg soy sesame	vegetarian
+a:croissant	gluten milk egg	treenut soy sesame lupin lactose	vegetarian
+a:pain-au-chocolat	gluten milk egg soy	treenut sesame lupin lactose caffeine	vegetarian
+a:muffin	gluten milk egg	treenut soy lupin lactose	vegetarian
+a:brioche	gluten milk egg	treenut soy lupin lactose	vegetarian
+a:milk-snack-cakes	gluten milk egg	treenut soy lupin lactose	vegetarian
+a:waffles	gluten milk egg	treenut soy lupin lactose	vegetarian
+a:crepes	gluten milk egg lactose	treenut soy lupin	vegetarian
+a:panettone	gluten milk egg	treenut soy sulphite lactose alcohol	vegetarian
+a:water-crackers	gluten	milk soy sesame	vegan vegetarian
+a:pizza-dough	gluten	milk soy lupin	vegan vegetarian
+a:puff-pastry	gluten milk	egg soy lactose pork	
+a:breadcrumbs	gluten	milk egg soy sesame	vegetarian
+a:yeast		gluten	vegan vegetarian
+a:baking-powder		gluten	vegan vegetarian
+a:focaccia	gluten	milk soy sesame	vegan vegetarian
+a:olive-oil			vegan vegetarian
+a:sunflower-oil			vegan vegetarian
+a:vegetable-oil			vegan vegetarian
+a:coconut-oil		treenut	vegan vegetarian
+a:avocado-oil			vegan vegetarian
+a:sesame-oil	sesame	peanut treenut	vegan vegetarian
+a:mct-oil			vegan vegetarian
+a:sugar			vegan vegetarian
+a:brown-sugar			vegan vegetarian
+a:honey			vegetarian
+a:jam		sulphite	vegan vegetarian
+a:strawberry-preserves		sulphite	vegan vegetarian
+a:peach-preserves		sulphite	vegan vegetarian
+a:orange-marmalade		sulphite	vegan vegetarian
+a:chocolate-hazelnut-spread	milk treenut soy lactose	gluten peanut caffeine	vegetarian
+a:dark-chocolate	caffeine	gluten milk peanut treenut soy lactose	vegetarian
+a:milk-chocolate	milk lactose caffeine	gluten peanut treenut soy	vegetarian
+a:white-chocolate	milk lactose	gluten peanut treenut soy	vegetarian
+a:cocoa-powder	caffeine	milk	vegan vegetarian
+a:sweet-popcorn		milk peanut treenut soy lactose	vegetarian
+a:tortilla-chips		gluten milk soy	vegan vegetarian
+a:maple-syrup			vegan vegetarian
+a:agave-nectar			vegan vegetarian
+a:stevia			vegan vegetarian
+a:erythritol			vegan vegetarian
+a:jelly		sulphite gelatine	
+a:tomato-sauce		gluten milk celery	vegan vegetarian
+a:crushed-tomatoes			vegan vegetarian
+a:canned-tomatoes			vegan vegetarian
+a:tomato-paste			vegan vegetarian
+a:canned-corn			vegan vegetarian
+a:canned-coconut-milk		milk treenut sulphite	vegan vegetarian
+a:chicken-broth		gluten milk egg soy celery	
+a:beef-broth-bouillon-canned-soup	beef	gluten milk soy celery	
+a:chicken-broth-cube-dry-soup	celery	gluten milk egg soy mustard sulphite lactose beef	
+a:vegetable-broth	celery	gluten milk soy mustard sulphite	vegan vegetarian
+a:fish-broth	fish	gluten milk crustacean mollusc soy celery sulphite	
+a:salt			vegan vegetarian
+a:pink-himalayan-salt			vegan vegetarian
+a:nutritional-yeast		gluten	vegan vegetarian
+a:powdered-sugar		gluten	vegan vegetarian
+a:water			vegan vegetarian
+a:sparkling-water			vegan vegetarian
+a:orange-juice			vegan vegetarian
+a:apple-juice			vegan vegetarian
+a:pineapple-juice			vegan vegetarian
+a:tomato-juice		celery	vegan vegetarian
+a:espresso	caffeine		vegan vegetarian
+a:instant-espresso-powder	caffeine		vegan vegetarian
+a:cold-brew-coffee	caffeine		vegan vegetarian
+a:green-tea	caffeine		vegan vegetarian
+a:black-tea	caffeine		vegan vegetarian
+a:chamomile-tea			vegan vegetarian
+a:peppermint-tea			vegan vegetarian
+a:matcha	caffeine		vegan vegetarian
+a:kombucha	caffeine	alcohol	vegan vegetarian
+a:tonic-water			vegan vegetarian
+a:beer	gluten alcohol	sulphite	
+a:red-wine	sulphite alcohol	milk egg	
+a:white-wine	sulphite alcohol	milk egg	
+a:rose-wine	sulphite alcohol	milk egg	
+a:vermouth	sulphite alcohol	milk egg	
+a:rum	alcohol		vegan vegetarian
+a:vodka	alcohol		vegan vegetarian
+a:gin	alcohol		vegan vegetarian
+a:whiskey	alcohol		vegan vegetarian
+a:brandy	alcohol		vegan vegetarian
+a:ketchup		gluten mustard celery sulphite	vegan vegetarian
+a:mayonnaise	egg	milk soy mustard sulphite	vegetarian
+a:mustard	mustard	gluten sulphite	vegan vegetarian
+a:dijon-mustard	mustard sulphite	gluten alcohol	vegan vegetarian
+a:aioli	egg	milk soy mustard sulphite	vegetarian
+a:soy-sauce	gluten soy	alcohol	vegan vegetarian
+a:hot-sauce		sulphite	vegan vegetarian
+a:sriracha	sulphite		vegan vegetarian
+a:barbecue-sauce		gluten fish soy mustard celery sulphite	
+a:thousand-island-dressing	egg	gluten milk fish soy mustard celery sulphite	
+a:caesar-dressing	milk egg fish	gluten soy mustard sulphite lactose	
+a:honey-mustard-sauce	mustard	gluten milk egg soy sulphite	vegetarian
+a:pesto-refrigerated-sauce	milk treenut	gluten egg peanut soy sulphite lactose	
+a:marinara-sauce		gluten milk celery	vegan vegetarian
+a:salsa		celery sulphite	vegan vegetarian
+a:guacamole		milk sulphite	vegetarian
+a:tzatziki	milk lactose	sulphite	vegetarian
+a:sofrito		celery	vegan vegetarian
+a:chimichurri		sulphite	vegan vegetarian
+a:teriyaki-sauce	gluten soy	sesame sulphite alcohol	vegetarian
+a:sweet-chili-sauce		gluten fish sulphite	vegan vegetarian
+a:sweet-sour-sauce		gluten soy celery sulphite	vegan vegetarian
+a:cheese-sauce	milk lactose	gluten egg soy mustard celery	
+a:vinaigrette		gluten mustard sulphite	vegan vegetarian
+a:balsamic-vinegar	sulphite	alcohol	vegan vegetarian
+a:balsamic-glaze	sulphite	gluten alcohol	vegan vegetarian
+a:apple-cider-vinegar		sulphite alcohol	vegan vegetarian
+a:white-wine-vinegar	sulphite	alcohol	vegan vegetarian
+a:red-wine-vinegar	sulphite	alcohol	vegan vegetarian
+a:tahini	sesame	peanut treenut	vegan vegetarian
+a:capers		sulphite	vegan vegetarian
+a:kimchi	fish crustacean	gluten mollusc soy sesame	
+a:miso-paste	soy	gluten fish alcohol	vegan vegetarian
+a:oyster-sauce	gluten mollusc	soy	
+a:worcestershire-sauce	fish	gluten soy mustard celery sulphite	
+a:hoisin-sauce	gluten soy sesame		vegan vegetarian
+a:tartar-sauce	egg	gluten milk fish soy mustard celery sulphite	
+a:gochujang	gluten soy	alcohol	vegan vegetarian
+a:wasabi-paste	mustard	gluten milk soy sulphite lactose	vegetarian
+a:ranch-dressing	milk egg lactose	gluten soy mustard celery sulphite	vegetarian
+a:rice-vinegar		gluten alcohol	vegan vegetarian
+a:sherry-vinegar	sulphite	alcohol	vegan vegetarian
+a:romesco-sauce	gluten treenut	peanut sulphite	vegan vegetarian
+a:whole-grain-mustard	mustard	gluten sulphite alcohol	vegan vegetarian
+a:sauerkraut		sulphite alcohol	vegan vegetarian
+a:pickled-jalapenos		sulphite	vegan vegetarian
+a:black-pepper		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:white-pepper		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:sweet-paprika		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:hot-paprika		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:cayenne-pepper		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:cumin		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:cinnamon		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:cinnamon-stick			vegan vegetarian
+a:oregano		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:garlic-powder		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:onion-powder		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:curry-powder		gluten peanut treenut soy sesame mustard celery	vegan vegetarian
+a:turmeric		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:ground-ginger		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:ground-nutmeg		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:whole-cloves			vegan vegetarian
+a:chili-powder		gluten peanut treenut soy sesame mustard celery	vegan vegetarian
+a:red-pepper-flakes		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:saffron			vegan vegetarian
+a:bay-leaf			vegan vegetarian
+a:parsley			vegan vegetarian
+a:dried-parsley		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:basil			vegan vegetarian
+a:cilantro			vegan vegetarian
+a:fresh-mint			vegan vegetarian
+a:rosemary		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:thyme		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:dill		gluten peanut treenut soy sesame mustard	vegan vegetarian
+a:chive			vegan vegetarian
+a:herbs-de-provence		gluten peanut treenut soy sesame mustard celery	vegan vegetarian
+a:italian-seasoning		gluten peanut treenut soy sesame mustard celery	vegan vegetarian
+a:vanilla-extract	alcohol		vegan vegetarian

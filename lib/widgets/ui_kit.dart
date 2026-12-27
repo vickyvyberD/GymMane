@@ -6,12 +6,29 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'rolling_text.dart';
 import 'svg_icon.dart';
 
 const kSheetRadius = 28.0;
+
+const kTapSize = 48.0;
+
+bool bigText(BuildContext context) => MediaQuery.textScalerOf(context).scale(100) > 130;
+
+class TapBox extends StatelessWidget {
+  const TapBox({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: kTapSize, minHeight: kTapSize),
+        child: Center(widthFactor: 1, heightFactor: 1, child: child),
+      );
+}
 
 BoxDecoration sheetDecoration(GymColors gc) => BoxDecoration(
       color: gc.bgRaised,
@@ -266,7 +283,7 @@ class SectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
         text.toUpperCase(),
-        maxLines: 1,
+        maxLines: bigText(context) ? 3 : 1,
         overflow: TextOverflow.ellipsis,
         style: kickerStyle(context.gc, color: color),
       );
@@ -351,8 +368,8 @@ class SearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     return Container(
-      height: 48,
-      padding: const EdgeInsets.only(left: 16, right: 6),
+      constraints: const BoxConstraints(minHeight: kTapSize),
+      padding: const EdgeInsetsDirectional.only(start: 16),
       decoration: BoxDecoration(
         color: color ?? gc.bgRaised,
         borderRadius: BorderRadius.circular(100),
@@ -368,7 +385,8 @@ class SearchField extends StatelessWidget {
             style: AppTheme.f(14, weight: FontWeight.w500, color: gc.text),
             cursorColor: gc.accent,
             decoration: InputDecoration(
-              isCollapsed: true,
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(vertical: 16),
               border: InputBorder.none,
               hintText: hint,
               hintStyle: AppTheme.f(14, weight: FontWeight.w500, color: gc.textSecondary),
@@ -389,8 +407,8 @@ class SearchField extends StatelessWidget {
                       onChanged('');
                     },
                     child: SizedBox(
-                      width: 40,
-                      height: 48,
+                      width: kTapSize,
+                      height: kTapSize,
                       child: Center(
                         child: Container(
                           width: 20,
@@ -417,7 +435,9 @@ class TinySwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    return TweenAnimationBuilder<double>(
+    return Semantics(
+      toggled: on,
+      child: TweenAnimationBuilder<double>(
       tween: Tween(end: on ? 1 : 0),
       duration: Duration(milliseconds: still ? 0 : 420),
       curve: const Cubic(0.34, 1.36, 0.64, 1),
@@ -451,6 +471,7 @@ class TinySwitch extends StatelessWidget {
           ]),
         );
       },
+      ),
     );
   }
 }
@@ -506,29 +527,31 @@ class GhostButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    return Pressable(
-      onTap: onTap,
-      child: Container(
-        height: 46,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: highlight ? gc.accentSoft : gc.bgRaised2,
-          borderRadius: BorderRadius.circular(100),
-          border: highlight ? Border.all(color: gc.accent.withValues(alpha: 0.55), width: 1.2) : null,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 16, color: highlight ? gc.accent : gc.ember),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Text(titleCase(label),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.f(13.5, weight: FontWeight.w700, color: highlight ? gc.accent : gc.text)),
-            ),
-          ],
+    final text = Text(titleCase(label),
+        maxLines: bigText(context) ? 3 : 2,
+        textAlign: TextAlign.center,
+        overflow: TextOverflow.ellipsis,
+        style: AppTheme.f(13.5, weight: FontWeight.w700, color: highlight ? gc.accent : gc.text));
+    return Semantics(
+      button: true,
+      child: Pressable(
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: kTapSize),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+          decoration: BoxDecoration(
+            color: highlight ? gc.accentSoft : gc.bgRaised2,
+            borderRadius: BorderRadius.circular(28),
+            border: highlight ? Border.all(color: gc.accent.withValues(alpha: 0.55), width: 1.2) : null,
+          ),
+          child: Align(
+            heightFactor: 1,
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(icon, size: 16, color: highlight ? gc.accent : gc.ember),
+              const SizedBox(width: 8),
+              Flexible(child: text),
+            ]),
+          ),
         ),
       ),
     );
@@ -550,13 +573,13 @@ class LinkButton extends StatelessWidget {
           onTap: onTap,
           scale: 0.94,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 44),
+            constraints: const BoxConstraints(minHeight: kTapSize),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Center(
                 widthFactor: 1,
                 child: Text(label,
-                    maxLines: 2,
+                    maxLines: bigText(context) ? 4 : 2,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: AppTheme.f(size, weight: FontWeight.w700, color: color ?? context.gc.accent, height: 1.25)),
@@ -681,7 +704,7 @@ class _OptionRow extends StatelessWidget {
     final row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 50),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: o.detail == null ? 0 : 11),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: o.detail == null ? 6 : 11),
         child: Row(
           children: [
             if (o.leading != null) ...[
@@ -752,47 +775,74 @@ class RoundAction extends StatelessWidget {
     super.key,
     required this.child,
     required this.onTap,
-    this.label,
+    required this.label,
     this.size = 36,
     this.filled = false,
+    this.selected,
+    this.align = Alignment.center,
   });
 
   final Widget child;
   final VoidCallback onTap;
-  final String? label;
+  final String label;
   final double size;
   final bool filled;
+  final bool? selected;
+  final AlignmentGeometry align;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final button = Pressable(
-      onTap: onTap,
-      scale: 0.9,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          color: filled ? gc.ember : gc.bgRaised,
-          shape: BoxShape.circle,
-          border: Border.all(color: filled ? gc.ember : gc.border),
+    final box = math.max(kTapSize, size);
+    return Semantics(
+      button: true,
+      label: label,
+      selected: selected,
+      child: Pressable(
+        onTap: onTap,
+        scale: 0.9,
+        child: SizedBox(
+          width: box,
+          height: box,
+          child: Align(
+            alignment: align,
+            child: Container(
+              width: size,
+              height: size,
+              decoration: BoxDecoration(
+                color: filled ? gc.ember : gc.bgRaised,
+                shape: BoxShape.circle,
+                border: Border.all(color: filled ? gc.ember : gc.border),
+              ),
+              child: ExcludeSemantics(child: Center(child: child)),
+            ),
+          ),
         ),
-        child: Center(child: child),
       ),
     );
-    return label == null ? button : Semantics(button: true, label: label, child: button);
   }
 }
 
 class RoundBtn extends StatelessWidget {
-  const RoundBtn({super.key, required this.icon, required this.onTap, this.iconColor});
+  const RoundBtn({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.iconColor,
+    this.align = AlignmentDirectional.centerStart,
+  });
   final List<IconPath> icon;
+  final String label;
   final VoidCallback onTap;
+  final AlignmentGeometry align;
   final Color? iconColor;
 
   @override
   Widget build(BuildContext context) => RoundAction(
+        label: label,
         onTap: onTap,
+        align: align,
         child: SvgPathIcon(icon, size: 16, color: iconColor ?? context.gc.text),
       );
 }
@@ -822,8 +872,7 @@ class ScreenHeader extends StatelessWidget {
     final gc = context.gc;
     return Row(
       children: [
-        RoundBtn(icon: Ic.chevronLeft, onTap: onBack),
-        const SizedBox(width: 12),
+        RoundBtn(icon: Ic.chevronLeft, label: t.a11yBack, onTap: onBack),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -917,11 +966,13 @@ class FitText extends StatelessWidget {
   final TextStyle style;
 
   @override
-  Widget build(BuildContext context) => FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: AlignmentDirectional.centerStart,
-        child: Text(text, maxLines: 1, style: style),
-      );
+  Widget build(BuildContext context) => bigText(context) && text.trim().contains(' ')
+      ? Text(text, maxLines: 2, overflow: TextOverflow.ellipsis, style: style)
+      : FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(text, maxLines: 1, style: style),
+        );
 }
 
 String firstUp(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
@@ -942,8 +993,11 @@ class ScreenTitle extends StatelessWidget {
   final double size;
   final double spacing;
   @override
-  Widget build(BuildContext context) =>
-      MarqueeText(titleCase(text), style: AppTheme.f(size, weight: FontWeight.w800, color: context.gc.text));
+  Widget build(BuildContext context) => Semantics(
+        header: true,
+        child: MarqueeText(titleCase(text),
+            style: AppTheme.f(size, weight: FontWeight.w800, color: context.gc.text)),
+      );
 }
 
 class MarqueeText extends StatefulWidget {
@@ -1005,6 +1059,10 @@ class _MarqueeTextState extends State<MarqueeText> with SingleTickerProviderStat
 
   @override
   Widget build(BuildContext context) {
+    if (bigText(context)) {
+      _sync(0, true);
+      return Text(widget.text, maxLines: 2, overflow: TextOverflow.ellipsis, style: widget.style);
+    }
     return LayoutBuilder(builder: (context, box) {
       final tp = TextPainter(
         text: TextSpan(text: widget.text, style: widget.style),
@@ -1017,7 +1075,10 @@ class _MarqueeTextState extends State<MarqueeText> with SingleTickerProviderStat
       final plain = Text(widget.text, maxLines: 1, overflow: TextOverflow.ellipsis, style: widget.style);
       if (fits) return plain;
       final rtl = Directionality.of(context) == TextDirection.rtl;
-      return GestureDetector(
+      return Semantics(
+        label: widget.text,
+        excludeSemantics: true,
+        child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: _toggle,
         child: SizedBox(
@@ -1047,6 +1108,7 @@ class _MarqueeTextState extends State<MarqueeText> with SingleTickerProviderStat
             ),
           ),
         ),
+        ),
       );
     });
   }
@@ -1066,6 +1128,7 @@ class Kicker extends StatelessWidget {
 class StepperControl extends StatelessWidget {
   const StepperControl({
     super.key,
+    required this.label,
     required this.value,
     required this.onDec,
     required this.onInc,
@@ -1078,6 +1141,7 @@ class StepperControl extends StatelessWidget {
     this.btnRadius = 8,
   });
 
+  final String label;
   final String value;
   final VoidCallback onDec;
   final VoidCallback onInc;
@@ -1092,39 +1156,72 @@ class StepperControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    Widget btn(String glyph, VoidCallback onTap, Alignment side) => GestureDetector(
-          behavior: HitTestBehavior.opaque,
+    final reach = math.max(kTapSize, btnSize + gap);
+    final middle = math.max(24.0, minWidth - 2 * (reach - btnSize - gap));
+    final name = sentenceCase(label);
+    Widget btn(String glyph, String hint, VoidCallback onTap, Alignment side) => Semantics(
+          container: true,
+          button: true,
+          label: '$hint, $value',
           onTap: onTap,
-          child: SizedBox(
-            width: btnSize + gap,
-            height: btnSize < 28 ? btnSize : math.max(btnSize, 40),
-            child: Align(
-              alignment: side,
-              child: Container(
-                width: btnSize,
-                height: btnSize,
-                decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(btnRadius)),
-                alignment: Alignment.center,
-                child: Text(glyph, style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w500)),
+          excludeSemantics: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: SizedBox(
+              width: reach,
+              height: kTapSize,
+              child: Align(
+                alignment: side,
+                child: Container(
+                  width: btnSize,
+                  height: btnSize,
+                  decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(btnRadius)),
+                  alignment: Alignment.center,
+                  child: Text(glyph,
+                      textScaler: TextScaler.noScaling,
+                      style: TextStyle(color: gc.text, fontSize: fontSize + 2, height: 1, fontWeight: FontWeight.w500)),
+                ),
               ),
             ),
           ),
         );
-    Widget label = Container(
-      constraints: BoxConstraints(minWidth: minWidth),
-      alignment: Alignment.center,
-      child: RollingText(value, style: AppTheme.f(fontSize, weight: FontWeight.w700, color: gc.text)),
+    Widget middleValue = Container(
+      constraints: onEdit == null
+          ? BoxConstraints(minWidth: middle)
+          : BoxConstraints(minWidth: math.max(middle, kTapSize), minHeight: kTapSize),
+      child: Center(
+        widthFactor: 1,
+        heightFactor: 1,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: RollingText(value, style: AppTheme.f(fontSize, weight: FontWeight.w700, color: gc.text)),
+        ),
+      ),
     );
     if (onEdit != null) {
-      label = GestureDetector(behavior: HitTestBehavior.opaque, onTap: onEdit, onLongPress: onLongPress, child: label);
+      middleValue = GestureDetector(
+          behavior: HitTestBehavior.opaque, onTap: onEdit, onLongPress: onLongPress, child: middleValue);
     }
     return Ltr(
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          btn('–', onDec, Alignment.centerLeft),
-          label,
-          btn('+', onInc, Alignment.centerRight),
+          btn('–', t.a11yDecrease(name), onDec, Alignment.centerLeft),
+          Flexible(
+            child: Semantics(
+              container: true,
+              button: onEdit != null,
+              label: '$name, $value',
+              onTap: onEdit,
+              onLongPress: onEdit == null ? null : onLongPress,
+              onIncrease: onInc,
+              onDecrease: onDec,
+              excludeSemantics: true,
+              child: middleValue,
+            ),
+          ),
+          btn('+', t.a11yIncrease(name), onInc, Alignment.centerRight),
         ],
       ),
     );
@@ -1151,7 +1248,7 @@ class ToolRow extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: LayoutBuilder(
+        child: bigText(context) ? _stacked(gc) : LayoutBuilder(
           builder: (context, box) => Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -1168,6 +1265,18 @@ class ToolRow extends StatelessWidget {
       ),
     );
   }
+
+  Widget _stacked(GymColors gc) => SizedBox(
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(sentenceCase(label), style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text)),
+            const SizedBox(height: 6),
+            control,
+          ],
+        ),
+      );
 }
 
 class ToolGroup extends StatelessWidget {
@@ -1207,62 +1316,98 @@ class SegToggle extends StatelessWidget {
   final double vPad;
   final double fontSize;
 
+  static const _motion = Duration(milliseconds: 320);
+
+  bool _stack(BuildContext context) {
+    if (!bigText(context)) return false;
+    var widest = 0.0;
+    for (final o in options) {
+      final p = TextPainter(
+        text: TextSpan(text: o.label, style: AppTheme.f(fontSize, weight: FontWeight.w600)),
+        textDirection: TextDirection.ltr,
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      widest = math.max(widest, p.width);
+      p.dispose();
+    }
+    return options.length * (widest + 2 * hPad) + 6 > MediaQuery.sizeOf(context).width * 0.5;
+  }
+
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
     final picked = options.indexWhere((o) => o.selected);
-    const motion = Duration(milliseconds: 320);
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(100)),
-      child: IntrinsicWidth(
-        child: Stack(
-          children: [
-            if (picked >= 0)
-              Positioned.fill(
-                child: AnimatedAlign(
-                  duration: motion,
-                  curve: Curves.easeOutCubic,
-                  alignment: AlignmentDirectional(options.length < 2 ? 0 : -1 + 2 * picked / (options.length - 1), 0),
-                  child: FractionallySizedBox(
-                    widthFactor: 1 / options.length,
-                    heightFactor: 1,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(color: gc.ember, borderRadius: BorderRadius.circular(100)),
-                    ),
-                  ),
-                ),
-              ),
-            Row(
-              children: [
-                for (final o in options)
-                  Expanded(
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () {
-                        if (!o.selected) HapticFeedback.selectionClick();
-                        o.onTap();
-                      },
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: hPad, vertical: vPad),
-                        child: AnimatedDefaultTextStyle(
-                          duration: motion,
-                          curve: Curves.easeOutCubic,
-                          textAlign: TextAlign.center,
-                          style: AppTheme.f(fontSize,
-                              weight: FontWeight.w600, color: o.selected ? gc.onEmber : gc.textSecondary),
-                          child: Text(o.label, maxLines: 1, softWrap: false),
-                        ),
+    final column = _stack(context);
+    final line = MediaQuery.textScalerOf(context).scale(fontSize) * 1.15 + 2 * vPad + 6;
+    final inset = column ? 0.0 : math.max(0.0, (kTapSize - line) / 2);
+    final spot = options.length < 2 ? 0.0 : -1 + 2 * picked / (options.length - 1);
+    final share = 1 / math.max(1, options.length);
+    final radius = BorderRadius.circular(column ? 24 : 100);
+    final cells = [for (final o in options) Expanded(child: _option(gc, o, column))];
+    final body = Stack(
+      children: [
+        Positioned.fill(
+          top: inset,
+          bottom: inset,
+          child: Container(
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: radius),
+            child: picked < 0
+                ? null
+                : AnimatedAlign(
+                    duration: _motion,
+                    curve: Curves.easeOutCubic,
+                    alignment: column ? Alignment(0, spot) : AlignmentDirectional(spot, 0),
+                    child: FractionallySizedBox(
+                      widthFactor: column ? 1 : share,
+                      heightFactor: column ? share : 1,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(color: gc.ember, borderRadius: radius),
                       ),
                     ),
                   ),
-              ],
-            ),
-          ],
+          ),
         ),
-      ),
+        if (column)
+          Padding(padding: const EdgeInsets.all(3), child: Column(children: cells))
+        else
+          Padding(padding: const EdgeInsets.symmetric(horizontal: 3), child: Row(children: cells)),
+      ],
     );
+    return IntrinsicWidth(child: column ? IntrinsicHeight(child: body) : body);
   }
+
+  Widget _option(GymColors gc, SegOption o, bool column) => Semantics(
+        container: true,
+        button: true,
+        selected: o.selected,
+        inMutuallyExclusiveGroup: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            if (!o.selected) HapticFeedback.selectionClick();
+            o.onTap();
+          },
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: kTapSize, minHeight: kTapSize),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: hPad),
+              child: Center(
+                heightFactor: 1,
+                child: AnimatedDefaultTextStyle(
+                  duration: _motion,
+                  curve: Curves.easeOutCubic,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.f(fontSize,
+                      weight: FontWeight.w600, color: o.selected ? gc.onEmber : gc.textSecondary),
+                  child: Text(o.label, maxLines: column ? 2 : 1, softWrap: column),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
 }
 
 class DashedRail extends StatelessWidget {
@@ -1321,8 +1466,10 @@ class Pill extends StatelessWidget {
     this.fontSize = 13,
     this.icon,
     this.onLongPress,
+    this.selected,
   });
   final String label;
+  final bool? selected;
   final Color bg;
   final Color fg;
   final VoidCallback onTap;
@@ -1335,7 +1482,7 @@ class Pill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Text(titleCase(label), style: AppTheme.f(fontSize, weight: FontWeight.w600, color: fg));
-    return Pressable(
+    final body = Pressable(
       onTap: onTap,
       onLongPress: onLongPress,
       scale: 0.94,
@@ -1355,6 +1502,7 @@ class Pill extends StatelessWidget {
         ),
       ),
     );
+    return selected == null ? body : Semantics(container: true, button: true, selected: selected, child: body);
   }
 }
 
@@ -1379,13 +1527,15 @@ class PrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final f = fg ?? gc.onEmber;
-    return Pressable(
+    return Semantics(
+      button: true,
+      child: Pressable(
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        height: height,
-        decoration: BoxDecoration(color: bg ?? gc.ember, borderRadius: BorderRadius.circular(100)),
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        constraints: BoxConstraints(minHeight: height),
+        decoration: BoxDecoration(color: bg ?? gc.ember, borderRadius: BorderRadius.circular(math.min(height, 30))),
+        padding: EdgeInsets.symmetric(horizontal: bigText(context) ? 8 : 16, vertical: 6),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -1394,15 +1544,15 @@ class PrimaryButton extends StatelessWidget {
               const SizedBox(width: 9),
             ],
             Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(titleCase(label),
-                    maxLines: 1,
-                    style: AppTheme.f(15.5, weight: FontWeight.w700, color: f, letterSpacing: 0.2)),
-              ),
+              child: Text(titleCase(label),
+                  maxLines: bigText(context) ? 4 : 2,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(15.5, weight: FontWeight.w700, color: f, letterSpacing: 0.2)),
             ),
           ],
         ),
+      ),
       ),
     );
   }

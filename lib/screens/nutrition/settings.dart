@@ -235,6 +235,7 @@ List<ToolRow> _waterRows(BuildContext context) {
   ToolRow row(String label, int ml, int step, int min, int max, void Function(int) set) => ToolRow(
         label: label,
         control: StepperControl(
+          label: label,
           value: fit.waterLabel(ml),
           minWidth: 74,
           onDec: () => set((ml - step).clamp(min, max)),
@@ -246,6 +247,78 @@ List<ToolRow> _waterRows(BuildContext context) {
     row(t.waterDailyGoal, g.waterMl, waterStep, 500, 8000, (v) => fit.setNutritionGoals(g.copyWith(waterMl: v))),
     row(t.glassSize, g.glassMl, glassStep, 30, 1500, (v) => fit.setNutritionGoals(g.copyWith(glassMl: v))),
   ];
+}
+
+String _cutBlockText(CutBlock block) => switch (block) {
+      CutBlock.age => t.goalNoCutAge,
+      CutBlock.lowWeight => t.goalNoCutLowWeight,
+      CutBlock.lowGoal => t.goalNoCutLowGoal,
+      CutBlock.need => t.goalNoCutNeed,
+      CutBlock.older => t.goalNoCutOlder,
+    };
+
+Widget _goalNotes(BuildContext context) {
+  final gc = context.gc;
+  final block = fit.cutBlock;
+  final cut = fit.plannedCut;
+  final own = fit.suggestedGoals;
+  final g = fit.activeGoals;
+  final notes = [
+    if (cut > 0) t.goalCutNote('${fit.energyOf(cut)} ${fit.energyUnit}'),
+    if (fit.goalsNeedReview) t.goalReview,
+    if (block != null && (block == CutBlock.age || fit.aimsLower || fit.goalsNeedReview)) _cutBlockText(block),
+    if (fit.generalProtein && g.protein == own.protein) t.goalGeneralProtein,
+    if (fit.generalWater && g.waterMl == own.waterMl) t.goalGeneralWater,
+  ];
+  return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+    if (notes.isNotEmpty)
+      Container(
+        margin: const EdgeInsets.only(top: 12),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          for (final (i, text) in notes.indexed) ...[
+            if (i > 0) const SizedBox(height: 10),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Icon(PhosphorIconsRegular.info, size: 15, color: gc.textSecondary),
+              ),
+              const SizedBox(width: 10),
+              Expanded(child: Text(text, style: AppTheme.s(12.5, color: gc.text, height: 1.4))),
+            ]),
+          ],
+          if (fit.goalsNeedReview) ...[
+            const SizedBox(height: 12),
+            PrimaryButton(label: t.goalReviewUse, height: 48, onTap: fit.useSteadyGoals),
+          ],
+        ]),
+      ),
+    const SizedBox(height: 12),
+    Pressable(
+      scale: 0.98,
+      onTap: () {
+        Navigator.of(context).pop();
+        fit.pushRoute('preferences/needs');
+      },
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 56),
+        padding: const EdgeInsets.fromLTRB(16, 10, 14, 10),
+        decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
+        child: Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(t.needsTitle, style: AppTheme.f(14.5, weight: FontWeight.w700, color: gc.text)),
+              const SizedBox(height: 2),
+              Text(t.needsHint, style: AppTheme.s(12, color: gc.textSecondary, height: 1.3)),
+            ]),
+          ),
+          const SizedBox(width: 10),
+          Icon(PhosphorIconsBold.caretRight, size: 14, color: gc.textSecondary),
+        ]),
+      ),
+    ),
+  ]);
 }
 
 Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (context) {
@@ -261,7 +334,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
 
       ToolRow row(String label, String value, VoidCallback dec, VoidCallback inc, VoidCallback onEdit) => ToolRow(
             label: label,
-            control: StepperControl(value: value, minWidth: 74, onDec: dec, onInc: inc, onEdit: onEdit),
+            control: StepperControl(label: label, value: value, minWidth: 74, onDec: dec, onInc: inc, onEdit: onEdit),
           );
       ToolRow toggle(String label, bool on, ValueChanged<bool> set) => ToolRow(
             label: label,
@@ -308,6 +381,7 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
         const SizedBox(height: 16),
         if (rest != null) label(t.trainingDays),
         ToolGroup(macroRows(g, fit.setNutritionGoals)),
+        _goalNotes(context),
         const SizedBox(height: 12),
         ToolGroup([
           toggle(t.restDayGoals, rest != null, fit.splitRestGoals),
@@ -373,9 +447,11 @@ Future<void> showGoalsSheet(BuildContext context) => _sheet<void>(context, (cont
         ],
         const SizedBox(height: 16),
         GhostButton(label: t.goalsFromProfile, icon: PhosphorIconsBold.sparkle, onTap: fit.useSuggestedGoals),
-        const SizedBox(height: 10),
-        Text(t.goalsFromProfileHint,
-            textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        if (!fit.generalProtein && !fit.generalWater) ...[
+          const SizedBox(height: 10),
+          Text(t.goalsFromProfileHint,
+              textAlign: TextAlign.center, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.4)),
+        ],
       ]);
     });
 

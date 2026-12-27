@@ -1890,7 +1890,6 @@
   "fastDoneLabel": "লক্ষ্য পূরণ",
   "fastIdle": "শেষ খাবারের পরে শুরু করো",
   "fastLast": "শেষ ফাস্টিং: {time}",
-  "fastStreak": "টানা {n}",
   "fastReached": "লক্ষ্যের চেয়ে {time} বেশি",
   "fastEndsAt": "{time}-এ শেষ",
   "fastSince": "{time} থেকে",

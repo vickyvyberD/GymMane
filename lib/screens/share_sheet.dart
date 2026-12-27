@@ -34,11 +34,11 @@ class _ShareSheet extends StatefulWidget {
 
 class _ShareSheetState extends State<_ShareSheet> {
   final _cards = {for (final k in ShareKind.values) k: GlobalKey()};
-  late ShareKind _kind = widget.initial;
+  late ShareKind _kind = _available.contains(widget.initial) ? widget.initial : ShareKind.body;
   bool _busy = false;
 
   List<ShareKind> get _available => [
-        ShareKind.streak,
+        if (fit.showStreaks) ShareKind.streak,
         ShareKind.body,
         if (fit.comparePair != null) ShareKind.compare,
       ];

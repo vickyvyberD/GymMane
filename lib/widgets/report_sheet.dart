@@ -293,10 +293,7 @@ class _ReportCsvSheetState extends State<_ReportCsvSheet> {
           for (final section in widget.sections)
             OptionItem(
               _label(section),
-              trailing: Semantics(
-                toggled: _selected.contains(section),
-                child: TinySwitch(on: _selected.contains(section)),
-              ),
+              trailing: TinySwitch(on: _selected.contains(section)),
               onTap: () {
                 HapticFeedback.selectionClick();
                 setState(() {

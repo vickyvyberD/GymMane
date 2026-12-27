@@ -1,6 +1,24 @@
 part of 'fit_state.dart';
 
-mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsState, MomentsState, RoutinesState {
+mixin WorkoutState on FitCore, NeedsState, SettingsState, LibraryState, PlacesState, StatsState, MomentsState, RoutinesState {
+  DateTime? _easierOn;
+
+  bool get easierToday => _easierOn == todayDate();
+
+  void setEasierToday(bool v) {
+    if (easierToday == v) return;
+    _easierOn = v ? todayDate() : null;
+    notifyListeners();
+  }
+
+  void easeSession() {
+    final s = session;
+    if (s == null || s.complete) return;
+    _lighten(s);
+    persistNow();
+    notifyListeners();
+  }
+
   final List<String> selectedMuscles = [];
   final Set<String> sessionPicks = {};
   final Set<String> pickSeed = {};
@@ -82,7 +100,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   void startKindWorkout(String kind) {
     trainKind = kind;
     trainStep = 'review';
-    final pool = _kindPool(kind).where((e) => suggests(e.id));
+    final pool = _byFit(_kindPool(kind).where((e) => suggests(e.id) && _canPick(e)));
     final picks = kind == 'cardio'
         ? pool.where((e) => exerciseHistory(e.id).isNotEmpty).take(1)
         : pool.take(_pickTarget);
@@ -147,13 +165,16 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
   static const _pickTarget = 6;
 
   List<Exercise> _defaultPicks(List<String> muscles) {
-    final pool = getFilteredExercises(muscles).where((e) => suggests(e.id)).toList();
+    final pool = getFilteredExercises(muscles).where((e) => suggests(e.id) && _canPick(e)).toList();
     if (pool.length <= _pickTarget) return pool;
 
     int rank(Exercise e) {
-      if (favorites[e.id] == true) return 0;
-      if (exerciseHistory(e.id).isNotEmpty) return 1;
-      return 2;
+      final known = favorites[e.id] == true
+          ? 0
+          : exerciseHistory(e.id).isNotEmpty
+              ? 1
+              : 2;
+      return _fitRank(e) * 3 + known;
     }
 
     final picks = <Exercise>[];
@@ -838,7 +859,10 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         slot: slots?[i],
       ));
     }
-    if (deloadWeek && !s.manual) _lighten(s);
+    if (!s.manual && (deloadWeek || easierToday)) {
+      _lighten(s);
+      _easierOn = null;
+    }
     _restTimer?.cancel();
     _elapsedBefore = 0;
     sessionPaused = false;
@@ -873,12 +897,13 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     for (final e in s.exercises) {
       final working = e.sets.where((st) => st.kind != SetKind.warmup).toList();
       if (working.isEmpty) continue;
-      final keep = (working.length / 2).ceil();
-      final drop = working.sublist(keep).toSet();
+      final todo = working.where((st) => !st.done).toList();
+      final room = math.max(0, (working.length / 2).ceil() - (working.length - todo.length));
+      final drop = Set.of(todo.skip(room));
       e.sets.removeWhere(drop.contains);
       if (modeOf(e.id).isNotEmpty || isRepsOnly(e.id)) continue;
       for (final st in e.sets) {
-        if (st.kind == SetKind.warmup || st.weight <= 0) continue;
+        if (st.done || st.kind == SetKind.warmup || st.weight <= 0) continue;
         final assisted = isAssisted(e.id);
         final light = st.weight * (assisted ? 1.1 : 0.9);
         st.weight = stackFor(e.id) == null
@@ -2297,15 +2322,20 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
             (modeOf(e.id) == 'cardio') == cardio)
         .toList();
     final shared = from.secondary.toSet();
+    int last(Exercise e) => math.max(1, _fitRank(e));
     int score(Exercise e) =>
+        (moveNote(e.id).fit == MoveFit.prefer ? 6 : 0) +
         (fitsHere(e) ? 8 : 0) +
         (favorites[e.id] == true ? 4 : 0) +
         (lastSetsFor(e.id).isNotEmpty ? 3 : 0) +
         (isCustom(e.id) ? 3 : 0) +
         (e.secondary.where(shared.contains).isNotEmpty ? 1 : 0);
     final ranked = [
-      for (var i = 0; i < pool.length; i++) (ex: pool[i], score: score(pool[i]), seat: i),
-    ]..sort((a, b) => a.score == b.score ? a.seat.compareTo(b.seat) : b.score.compareTo(a.score));
+      for (var i = 0; i < pool.length; i++) (ex: pool[i], last: last(pool[i]), score: score(pool[i]), seat: i),
+    ]..sort((a, b) {
+        if (a.last != b.last) return a.last.compareTo(b.last);
+        return a.score == b.score ? a.seat.compareTo(b.seat) : b.score.compareTo(a.score);
+      });
     return [for (final r in ranked.take(n)) r.ex];
   }
 
@@ -2351,18 +2381,18 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final out = <Exercise>[];
     for (final id in ids.take(12)) {
       final ex = exerciseById(id);
-      if (ex != null && !isArchived(id)) out.add(ex);
+      if (ex != null && !isArchived(id) && moveNote(id).fit != MoveFit.avoid) out.add(ex);
     }
-    if (out.isEmpty) {
+    if (out.isEmpty && !picksPaused) {
       final seen = <String>{};
       for (final id in inSession) {
         for (final ex in swapOptions(id).take(6)) {
-          if (!inSession.contains(ex.id) && !isArchived(ex.id) && seen.add(ex.id)) out.add(ex);
+          if (!inSession.contains(ex.id) && !isArchived(ex.id) && _canPick(ex) && seen.add(ex.id)) out.add(ex);
         }
       }
-      return out.take(12).toList();
+      return _byFit(out).take(12).toList();
     }
-    return out;
+    return _byFit(out);
   }
 
   bool inSession(String id) => session?.exercises.any((e) => e.id == id) ?? false;
@@ -2972,7 +3002,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
       if ((levelSeen[e.id] ?? 0) > now || modeOf(e.id).isNotEmpty) continue;
       final from = exerciseById(e.id);
       final to = exerciseById(next);
-      if (from == null || to == null) continue;
+      if (from == null || to == null || !_canPick(to)) continue;
       final reps = kSlowReps.contains(e.id) ? 5 : 8;
       if (!_clearsLevel(e.sets, reps)) continue;
       LoggedExercise? before;

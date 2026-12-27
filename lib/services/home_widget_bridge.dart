@@ -131,7 +131,7 @@ class HomeWidgetBridge {
           (gc) => HeatmapWidgetView(
                 gc: gc,
                 levels: levels,
-                streak: fit.currentStreak,
+                streak: fit.showStreaks ? fit.currentStreak : null,
                 size: heatmapSize,
                 framed: framed,
               ),
@@ -142,7 +142,7 @@ class HomeWidgetBridge {
           statsSize,
           (gc) => StatsWidgetView(
                 gc: gc,
-                streak: fit.currentStreak,
+                streak: fit.showStreaks ? fit.currentStreak : null,
                 sessionsThisWeek: fit.daysDoneThisWeek,
                 goalPct: fit.goalPct,
                 size: statsSize,
@@ -177,7 +177,7 @@ class HomeWidgetBridge {
                 done: fit.todayPlanDone,
                 planned: plannedToday,
                 rest: !plannedToday,
-                streak: fit.currentStreak,
+                streak: fit.showStreaks ? fit.currentStreak : null,
                 label: todayPlan == null ? null : fit.routineTitle(todayPlan),
                 size: todaySize,
                 framed: framed,

@@ -54,7 +54,7 @@ class HeatmapWidgetView extends StatelessWidget {
 
   final GymColors gc;
   final List<int> levels;
-  final int streak;
+  final int? streak;
   final Size size;
   final bool framed;
 
@@ -105,15 +105,17 @@ class HeatmapWidgetView extends StatelessWidget {
                           fontWeight: FontWeight.w800,
                           color: gc.text)),
                 ),
-                Icon(Icons.local_fire_department_rounded, size: 15, color: gc.accent),
-                const SizedBox(width: 3),
-                Text('$streak',
-                    style: TextStyle(
-                        fontFamily: _kDisplay,
-                        fontSize: 15,
-                        height: 1.2,
-                        fontWeight: FontWeight.w700,
-                        color: gc.accent)),
+                if (streak != null) ...[
+                  Icon(Icons.local_fire_department_rounded, size: 15, color: gc.accent),
+                  const SizedBox(width: 3),
+                  Text('$streak',
+                      style: TextStyle(
+                          fontFamily: _kDisplay,
+                          fontSize: 15,
+                          height: 1.2,
+                          fontWeight: FontWeight.w700,
+                          color: gc.accent)),
+                ],
               ],
             ),
           ),
@@ -161,7 +163,7 @@ class StatsWidgetView extends StatelessWidget {
   });
 
   final GymColors gc;
-  final int streak;
+  final int? streak;
   final int sessionsThisWeek;
   final int goalPct;
   final Size size;
@@ -179,9 +181,10 @@ class StatsWidgetView extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.local_fire_department_rounded, size: 16, color: gc.accent),
+              Icon(streak == null ? Icons.check_circle_rounded : Icons.local_fire_department_rounded,
+                  size: 16, color: gc.accent),
               const SizedBox(width: 4),
-              Text(titleCase(t.streakCaps),
+              Text(streak == null ? t.thisWeek : titleCase(t.streakCaps),
                   style: TextStyle(
                       fontFamily: _kDisplay,
                       fontSize: 14,
@@ -197,7 +200,7 @@ class StatsWidgetView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
               children: [
-                Text('$streak',
+                Text('${streak ?? sessionsThisWeek}',
                     style: TextStyle(
                         fontFamily: _kDisplay,
                         fontSize: 46,
@@ -207,7 +210,7 @@ class StatsWidgetView extends StatelessWidget {
                 const SizedBox(width: 6),
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
-                  child: Text(t.daysUnit(streak),
+                  child: Text(t.daysUnit(streak ?? sessionsThisWeek),
                       style: TextStyle(fontFamily: _kBody, fontSize: 14, color: gc.textSecondary)),
                 ),
               ],
@@ -216,8 +219,10 @@ class StatsWidgetView extends StatelessWidget {
           const Spacer(),
           Row(
             children: [
-              _chip(gc, '$sessionsThisWeek', t.thisWeek),
-              const SizedBox(width: 10),
+              if (streak != null) ...[
+                _chip(gc, '$sessionsThisWeek', t.thisWeek),
+                const SizedBox(width: 10),
+              ],
               _chip(gc, '$goalPct%', t.goal),
             ],
           ),
@@ -277,7 +282,7 @@ class TodayWidgetView extends StatelessWidget {
   final bool done;
   final bool planned;
   final bool rest;
-  final int streak;
+  final int? streak;
   final String? label;
   final Size size;
   final bool framed;
